@@ -1,0 +1,1051 @@
+{
+  "format": "jointbution.project",
+  "schema_version": 12,
+  "application_version": "2.42",
+  "project": {
+    "project_id": "example-ecss-9-5-1",
+    "name": "ECSS 7.14.1 and 9.5.1: preloaded M6 bolt",
+    "part_designation": null,
+    "drawing_number": null,
+    "revision": null,
+    "notes": "Source: ECSS-E-HB-32-23A Rev.1, sections 7.14.1 and 9.5.1. M6 bolt, 13.65 N.m, flanges 2 mm and 3 mm. Limit loads 1000 N in tension and 1000 N in shear are entered with the handbook factor 2.3. The handbook gives a preload of 4848 N to 12129 N, a slip margin of -0.04 and 822.6 MPa in bearing of the lower flange; the program shows the same preload and bearing stress. The joint FAILS in slip, as in the handbook, which then treats it as a bearing joint. Differences: slip uses NASA-STD-5020B Eq. 86, bearing uses the bolt diameter instead of the hole, and the shear plane crosses the smooth shank. The flange width of 32 mm and Ftu 475 MPa are made up.",
+    "unit_system": "si"
+  },
+  "input_revision": 0,
+  "embedded_library_snapshots": [
+    {
+      "snapshot_id": "example-values",
+      "library_id": "jointbution-examples",
+      "library_revision": "1",
+      "content_sha256": "37de6b94300dbbbba39ab14f30e1da7121a1d7e32acd2fe4881c7cf7011cc284",
+      "allowables": [
+        {
+          "allowable_id": "7075-Ftu",
+          "property": "Ftu",
+          "basis": "ultimate",
+          "value": {
+            "value": 475.0,
+            "unit": "MPa",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "7075",
+            "product_form": "sheet",
+            "condition": "T7351",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.5,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 20.0,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 277.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 323.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "statistical_basis": null,
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "example-value",
+            "title": "Made-up example value",
+            "revision": "1",
+            "locator": "tools/build_examples.py",
+            "public_url": null,
+            "scope": "Demonstration of the program.",
+            "limitations": [
+              "Not a design allowable."
+            ]
+          }
+        },
+        {
+          "allowable_id": "7075-Fsu",
+          "property": "Fsu",
+          "basis": "ultimate",
+          "value": {
+            "value": 262.0,
+            "unit": "MPa",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "7075",
+            "product_form": "sheet",
+            "condition": "T7351",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.5,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 20.0,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 277.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 323.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "statistical_basis": null,
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "ECSS-E-HB-32-23A-example",
+            "title": "ECSS-E-HB-32-23A Rev.1, Threaded fasteners handbook",
+            "revision": "Rev.1, 6 February 2023",
+            "locator": "worked examples of sections 7.14.1, 9.5.1 and 9.5.2",
+            "public_url": "https://ecss.nl/hbstms/ecss-e-hb-32-23a-rev-1-threaded-fasteners-handbook-6-february-2023/",
+            "scope": "Input values of a worked example.",
+            "limitations": [
+              "Not a design allowable."
+            ]
+          }
+        },
+        {
+          "allowable_id": "7075-Fbry-1.5",
+          "property": "Fbry",
+          "basis": "yield",
+          "value": {
+            "value": 524.0,
+            "unit": "MPa",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "7075",
+            "product_form": "sheet",
+            "condition": "T7351",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.5,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 20.0,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": {
+              "value": 1.5,
+              "unit": "dimensionless",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "temperature_range": {
+              "minimum": {
+                "value": 277.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 323.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "statistical_basis": null,
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "ECSS-E-HB-32-23A-example",
+            "title": "ECSS-E-HB-32-23A Rev.1, Threaded fasteners handbook",
+            "revision": "Rev.1, 6 February 2023",
+            "locator": "worked examples of sections 7.14.1, 9.5.1 and 9.5.2",
+            "public_url": "https://ecss.nl/hbstms/ecss-e-hb-32-23a-rev-1-threaded-fasteners-handbook-6-february-2023/",
+            "scope": "Input values of a worked example.",
+            "limitations": [
+              "Not a design allowable."
+            ]
+          }
+        },
+        {
+          "allowable_id": "7075-Fbry-2.0",
+          "property": "Fbry",
+          "basis": "yield",
+          "value": {
+            "value": 613.0,
+            "unit": "MPa",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "7075",
+            "product_form": "sheet",
+            "condition": "T7351",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.5,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 20.0,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": {
+              "value": 2.0,
+              "unit": "dimensionless",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "temperature_range": {
+              "minimum": {
+                "value": 277.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 323.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "statistical_basis": null,
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "ECSS-E-HB-32-23A-example",
+            "title": "ECSS-E-HB-32-23A Rev.1, Threaded fasteners handbook",
+            "revision": "Rev.1, 6 February 2023",
+            "locator": "worked examples of sections 7.14.1, 9.5.1 and 9.5.2",
+            "public_url": "https://ecss.nl/hbstms/ecss-e-hb-32-23a-rev-1-threaded-fasteners-handbook-6-february-2023/",
+            "scope": "Input values of a worked example.",
+            "limitations": [
+              "Not a design allowable."
+            ]
+          }
+        },
+        {
+          "allowable_id": "7075-Fbru-1.5",
+          "property": "Fbru",
+          "basis": "ultimate",
+          "value": {
+            "value": 689.0,
+            "unit": "MPa",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "7075",
+            "product_form": "sheet",
+            "condition": "T7351",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.5,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 20.0,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": {
+              "value": 1.5,
+              "unit": "dimensionless",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "temperature_range": {
+              "minimum": {
+                "value": 277.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 323.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "statistical_basis": null,
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "ECSS-E-HB-32-23A-example",
+            "title": "ECSS-E-HB-32-23A Rev.1, Threaded fasteners handbook",
+            "revision": "Rev.1, 6 February 2023",
+            "locator": "worked examples of sections 7.14.1, 9.5.1 and 9.5.2",
+            "public_url": "https://ecss.nl/hbstms/ecss-e-hb-32-23a-rev-1-threaded-fasteners-handbook-6-february-2023/",
+            "scope": "Input values of a worked example.",
+            "limitations": [
+              "Not a design allowable."
+            ]
+          }
+        },
+        {
+          "allowable_id": "7075-Fbru-2.0",
+          "property": "Fbru",
+          "basis": "ultimate",
+          "value": {
+            "value": 882.0,
+            "unit": "MPa",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "7075",
+            "product_form": "sheet",
+            "condition": "T7351",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.5,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 20.0,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": {
+              "value": 2.0,
+              "unit": "dimensionless",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "temperature_range": {
+              "minimum": {
+                "value": 277.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 323.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "statistical_basis": null,
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "ECSS-E-HB-32-23A-example",
+            "title": "ECSS-E-HB-32-23A Rev.1, Threaded fasteners handbook",
+            "revision": "Rev.1, 6 February 2023",
+            "locator": "worked examples of sections 7.14.1, 9.5.1 and 9.5.2",
+            "public_url": "https://ecss.nl/hbstms/ecss-e-hb-32-23a-rev-1-threaded-fasteners-handbook-6-february-2023/",
+            "scope": "Input values of a worked example.",
+            "limitations": [
+              "Not a design allowable."
+            ]
+          }
+        },
+        {
+          "allowable_id": "A-286-Fty",
+          "property": "Fty",
+          "basis": "yield",
+          "value": {
+            "value": 950.0,
+            "unit": "MPa",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "steel",
+            "fastener_kind": "bolt",
+            "material_designation": "A-286",
+            "product_form": "bar",
+            "condition": "LN 29949",
+            "direction": "L",
+            "thickness_range": null,
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 277.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 323.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "statistical_basis": null,
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "ECSS-E-HB-32-23A-example",
+            "title": "ECSS-E-HB-32-23A Rev.1, Threaded fasteners handbook",
+            "revision": "Rev.1, 6 February 2023",
+            "locator": "worked examples of sections 7.14.1, 9.5.1 and 9.5.2",
+            "public_url": "https://ecss.nl/hbstms/ecss-e-hb-32-23a-rev-1-threaded-fasteners-handbook-6-february-2023/",
+            "scope": "Input values of a worked example.",
+            "limitations": [
+              "Not a design allowable."
+            ]
+          }
+        },
+        {
+          "allowable_id": "A-286-Ftu",
+          "property": "Ftu",
+          "basis": "ultimate",
+          "value": {
+            "value": 1100.0,
+            "unit": "MPa",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "steel",
+            "fastener_kind": "bolt",
+            "material_designation": "A-286",
+            "product_form": "bar",
+            "condition": "LN 29949",
+            "direction": "L",
+            "thickness_range": null,
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 277.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 323.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "statistical_basis": null,
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "ECSS-E-HB-32-23A-example",
+            "title": "ECSS-E-HB-32-23A Rev.1, Threaded fasteners handbook",
+            "revision": "Rev.1, 6 February 2023",
+            "locator": "worked examples of sections 7.14.1, 9.5.1 and 9.5.2",
+            "public_url": "https://ecss.nl/hbstms/ecss-e-hb-32-23a-rev-1-threaded-fasteners-handbook-6-february-2023/",
+            "scope": "Input values of a worked example.",
+            "limitations": [
+              "Not a design allowable."
+            ]
+          }
+        },
+        {
+          "allowable_id": "A-286-Fsu",
+          "property": "Fsu",
+          "basis": "ultimate",
+          "value": {
+            "value": 655.0,
+            "unit": "MPa",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "steel",
+            "fastener_kind": "bolt",
+            "material_designation": "A-286",
+            "product_form": "bar",
+            "condition": "LN 29949",
+            "direction": "L",
+            "thickness_range": null,
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 277.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 323.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "statistical_basis": null,
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "ECSS-E-HB-32-23A-example",
+            "title": "ECSS-E-HB-32-23A Rev.1, Threaded fasteners handbook",
+            "revision": "Rev.1, 6 February 2023",
+            "locator": "worked examples of sections 7.14.1, 9.5.1 and 9.5.2",
+            "public_url": "https://ecss.nl/hbstms/ecss-e-hb-32-23a-rev-1-threaded-fasteners-handbook-6-february-2023/",
+            "scope": "Input values of a worked example.",
+            "limitations": [
+              "Not a design allowable."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "analysis_settings": {
+    "method_id": "r0",
+    "method_revision": "0.1"
+  },
+  "assessment_settings": {
+    "allowable_basis_mode": "single_value",
+    "required_statistical_basis": null,
+    "check_set": "public_nasa_mil",
+    "shear_out_length_rule": "edge_minus_radius"
+  },
+  "analysis_input": {
+    "fasteners": [
+      {
+        "fastener_id": "F1",
+        "x": {
+          "value": 0.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 0.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      }
+    ],
+    "forces": [],
+    "free_moments": []
+  },
+  "load_cases": [
+    {
+      "case_id": "LC1",
+      "title": "",
+      "forces": [
+        {
+          "load_id": "FQ",
+          "fx": {
+            "value": 2300.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "fy": {
+            "value": 0.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "x": {
+            "value": 0.0,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "y": {
+            "value": 0.0,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          }
+        }
+      ],
+      "free_moments": [],
+      "design_temperature": null,
+      "fastener_tensions": [
+        {
+          "fastener_id": "F1",
+          "tension": {
+            "value": 2300.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          }
+        }
+      ],
+      "out_of_plane": null,
+      "net_section_tensions": []
+    }
+  ],
+  "load_combinations": [],
+  "assessment_input": {
+    "members": [
+      {
+        "member_id": "Upper flange",
+        "material_family": "aluminium_alloy",
+        "material_designation": "7075",
+        "product_form": "sheet",
+        "condition": "T7351",
+        "direction": "L"
+      },
+      {
+        "member_id": "Lower flange",
+        "material_family": "aluminium_alloy",
+        "material_designation": "7075",
+        "product_form": "sheet",
+        "condition": "T7351",
+        "direction": "L"
+      }
+    ],
+    "stack_layers": [
+      {
+        "layer_id": "L1",
+        "member_id": "Upper flange",
+        "thickness": {
+          "value": 2.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        }
+      },
+      {
+        "layer_id": "L2",
+        "member_id": "Lower flange",
+        "thickness": {
+          "value": 3.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        }
+      }
+    ],
+    "shear_planes": [
+      {
+        "shear_plane_id": "P1",
+        "first_layer_id": "L1",
+        "second_layer_id": "L2"
+      }
+    ],
+    "fasteners": [
+      {
+        "fastener_id": "F1",
+        "kind": "bolt",
+        "material_family": "steel",
+        "material_designation": "A-286",
+        "product_form": "bar",
+        "condition": "LN 29949",
+        "direction": "L",
+        "diameter": {
+          "value": 6.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_minor_area": null,
+        "edge_distances": [
+          {
+            "layer_id": "L1",
+            "edge_distance": {
+              "value": 16.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          },
+          {
+            "layer_id": "L2",
+            "edge_distance": {
+              "value": 12.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          }
+        ],
+        "shear_planes": [
+          {
+            "shear_plane_id": "P1",
+            "thread_in_shear_plane": false
+          }
+        ],
+        "hole_diameter": {
+          "value": 6.5,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_tensile_area": {
+          "value": 20.123,
+          "unit": "mm**2",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "preload_max": null,
+        "joint_load_fraction": 0.1345,
+        "preload": {
+          "method": "tightening_torque",
+          "faying_surface": "tested",
+          "scatter_basis": null,
+          "nominal_preload": null,
+          "torque": {
+            "value": 13650.0,
+            "unit": "N*mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "thread_pitch": {
+            "value": 1.0,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "pitch_diameter": {
+            "value": 5.35048,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "under_head_diameter": {
+            "value": 8.25,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "prevailing_torque_min": {
+            "value": 400.0,
+            "unit": "N*mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "prevailing_torque_max": {
+            "value": 2000.0,
+            "unit": "N*mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "creep_loss": {
+            "value": 764.7,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "thermal_gain": {
+            "value": 179.6,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "thermal_loss": {
+            "value": 105.3,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "required_clamp": {
+            "value": 0.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "smallest_bearing_area": {
+            "value": 45.4,
+            "unit": "mm**2",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "torque_tolerance": 0.047619047619047616,
+          "preload_scatter": null,
+          "thread_friction_min": 0.086,
+          "thread_friction_max": 0.176,
+          "under_head_friction_min": 0.179,
+          "under_head_friction_max": 0.296,
+          "relaxation_fraction": 0.0,
+          "faying_friction": 0.3
+        }
+      }
+    ],
+    "design_temperature": {
+      "value": 293.15,
+      "unit": "K",
+      "provenance": "user_provided",
+      "confidence": 1.0,
+      "source": "example",
+      "warnings": []
+    },
+    "net_sections": [
+      {
+        "layer_id": "L1",
+        "geometry": "straight_row",
+        "tension_source": "fastener_load_sum",
+        "reduction_source": "authored",
+        "gross_width": {
+          "value": 32.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "holes_in_row": 1,
+        "net_area": null,
+        "tension_direction_angle": null,
+        "tension_load": null,
+        "reduction_factor": 0.9
+      },
+      {
+        "layer_id": "L2",
+        "geometry": "straight_row",
+        "tension_source": "fastener_load_sum",
+        "reduction_source": "authored",
+        "gross_width": {
+          "value": 32.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "holes_in_row": 1,
+        "net_area": null,
+        "tension_direction_angle": null,
+        "tension_load": null,
+        "reduction_factor": 0.9
+      }
+    ],
+    "heel_axes": [],
+    "preloaded_joint": {
+      "ultimate_to_limit_ratio": 2.3,
+      "fitting_factor": 1.0,
+      "separation_factor": 1.0,
+      "slip_factor": 1.25,
+      "yield_factor": 1.4375,
+      "require_separation": true,
+      "require_slip": true,
+      "require_yield": true,
+      "require_crushing": true,
+      "require_tightening": true
+    }
+  },
+  "legacy_import": null
+}

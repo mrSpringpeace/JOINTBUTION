@@ -91,6 +91,8 @@ BINARY_EXTENSIONS = {
 }
 PROTECTED_ARTIFACT_EXTENSIONS = {".bmp", ".nyt", ".nytx", ".out"}
 SYNTHETIC_FIXTURE_DIR = Path("tests") / "fixtures" / "synthetic"
+# Written by tools/build_examples.py; a test compares them with the generator.
+EXAMPLES_DIR = Path("src") / "jointbution" / "examples"
 # Lists the reviewed images: path, SHA-256, source and license.
 LISTED_IMAGE_EXTENSIONS = {".ico", ".png"}
 IMAGE_MANIFEST = Path("assets") / "manifest.json"
@@ -258,6 +260,9 @@ def _relative_to(root: Path, path: Path) -> Path:
 
 
 def _is_synthetic_fixture(relative: Path) -> bool:
+    # The examples folder is flat, so a file in a subfolder is not one of them.
+    if relative.parent == EXAMPLES_DIR and relative.suffix.lower() == ".nytx":
+        return True
     parts = relative.parts
     return parts[: len(SYNTHETIC_FIXTURE_DIR.parts)] == SYNTHETIC_FIXTURE_DIR.parts
 

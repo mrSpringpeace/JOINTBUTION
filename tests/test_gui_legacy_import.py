@@ -220,6 +220,7 @@ def test_file_menu_has_translated_import_action_not_on_toolbar(
     assert file_names == [
         "action_new",
         "action_open",
+        "action_examples",
         "action_import_nyt",
         "action_save",
         "action_save_as",

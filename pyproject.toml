@@ -34,7 +34,7 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.setuptools.package-data]
-jointbution = ["py.typed", "gui/assets/*.ico", "i18n/locales/*.json"]
+jointbution = ["py.typed", "examples/*.nytx", "gui/assets/*.ico", "i18n/locales/*.json"]
 
 [tool.setuptools.dynamic]
 version = {attr = "jointbution.__version__"}

@@ -1,0 +1,171 @@
+{
+  "format": "jointbution.project",
+  "schema_version": 12,
+  "application_version": "2.42",
+  "project": {
+    "project_id": "example-pure-moment",
+    "name": "Textbook: pure moment on a square group",
+    "part_designation": null,
+    "drawing_number": null,
+    "revision": null,
+    "notes": "Closed-form check. Four equal fasteners at (+-20, +-20) mm and a free moment of +32 N.m, counter-clockwise. By hand: |F| = M / (4*sqrt(2)*a) = 32000/(4*1.4142*20) = 282.8 N on every fastener, perpendicular to its radius. Forces only.",
+    "unit_system": "si"
+  },
+  "input_revision": 0,
+  "embedded_library_snapshots": [],
+  "analysis_settings": {
+    "method_id": "r0",
+    "method_revision": "0.1"
+  },
+  "assessment_settings": {
+    "allowable_basis_mode": "single_value",
+    "required_statistical_basis": null,
+    "check_set": "public_nasa_mil",
+    "shear_out_length_rule": "edge_minus_radius"
+  },
+  "analysis_input": {
+    "fasteners": [
+      {
+        "fastener_id": "NE",
+        "x": {
+          "value": 20.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 20.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "NW",
+        "x": {
+          "value": -20.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 20.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "SW",
+        "x": {
+          "value": -20.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": -20.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "SE",
+        "x": {
+          "value": 20.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": -20.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      }
+    ],
+    "forces": [],
+    "free_moments": []
+  },
+  "load_cases": [
+    {
+      "case_id": "LC1",
+      "title": "",
+      "forces": [],
+      "free_moments": [
+        {
+          "load_id": "M",
+          "mz": {
+            "value": 32000.0,
+            "unit": "N*mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          }
+        }
+      ],
+      "design_temperature": null,
+      "fastener_tensions": [],
+      "out_of_plane": null,
+      "net_section_tensions": []
+    }
+  ],
+  "load_combinations": [],
+  "assessment_input": null,
+  "legacy_import": null
+}

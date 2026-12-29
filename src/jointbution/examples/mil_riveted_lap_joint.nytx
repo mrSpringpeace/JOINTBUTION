@@ -1,0 +1,2321 @@
+{
+  "format": "jointbution.project",
+  "schema_version": 12,
+  "application_version": "2.42",
+  "project": {
+    "project_id": "example-mil-hdbk-5j",
+    "name": "MIL-HDBK-5J: riveted lap joint, two load cases",
+    "part_designation": null,
+    "drawing_number": null,
+    "revision": null,
+    "notes": "Sheet values: MIL-HDBK-5J (2003), Table 3.2.3.0(b1), 2024-T3 sheet, B basis; the handbook is cancelled and superseded by MMPDS. The geometry, the loads and the rivet strength of 260 MPa are made up. Shows load cases, the combination Tension + 0.7 Shear and the envelope of all load sets. The joint passes with the least RF 1.28 in the shear of rivet F8.",
+    "unit_system": "si"
+  },
+  "input_revision": 0,
+  "embedded_library_snapshots": [
+    {
+      "snapshot_id": "mil-hdbk-5j-2024-t3",
+      "library_id": "mil-hdbk-5j-rt-excerpt-2024-t3-l-b",
+      "library_revision": "MIL-HDBK-5J 2003-01-31; transcription 1",
+      "content_sha256": "48728735512cbf2e64165f8f66d8d6f2dfe1f335f9390f138b4aa3ab0675ed55",
+      "allowables": [
+        {
+          "allowable_id": "2024-T3-0p010-0p128-B-Ftu-L-sheet-L",
+          "property": "Ftu",
+          "basis": "ultimate",
+          "value": {
+            "value": 65.0,
+            "unit": "ksi",
+            "provenance": "library",
+            "confidence": 1.0,
+            "source": "2024-T3-0p010-0p128-B-Ftu-L",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "2024",
+            "product_form": "sheet",
+            "condition": "T3",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.01,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Ftu-L",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 0.128,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Ftu-L",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 288.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Ftu-L",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 303.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Ftu-L",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "b_basis",
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "MIL-HDBK-5J-3.2.3.0(b1)",
+            "title": "MIL-HDBK-5J Metallic Materials and Elements for Aerospace Vehicle Structures",
+            "revision": "J (31 January 2003)",
+            "locator": "Table 3.2.3.0(b1), PDF page 373 (printed 3-71), column T3 sheet 0.010-0.128 B",
+            "public_url": "https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/",
+            "scope": "2024 T3; product forms: sheet",
+            "limitations": [
+              "Cancelled handbook superseded by MMPDS; values are not current MMPDS allowables.",
+              "Room temperature only."
+            ]
+          }
+        },
+        {
+          "allowable_id": "2024-T3-0p010-0p128-B-Fty-L-sheet-L",
+          "property": "Fty",
+          "basis": "yield",
+          "value": {
+            "value": 48.0,
+            "unit": "ksi",
+            "provenance": "library",
+            "confidence": 1.0,
+            "source": "2024-T3-0p010-0p128-B-Fty-L",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "2024",
+            "product_form": "sheet",
+            "condition": "T3",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.01,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fty-L",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 0.128,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fty-L",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 288.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fty-L",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 303.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fty-L",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "b_basis",
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "MIL-HDBK-5J-3.2.3.0(b1)",
+            "title": "MIL-HDBK-5J Metallic Materials and Elements for Aerospace Vehicle Structures",
+            "revision": "J (31 January 2003)",
+            "locator": "Table 3.2.3.0(b1), PDF page 373 (printed 3-71), column T3 sheet 0.010-0.128 B",
+            "public_url": "https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/",
+            "scope": "2024 T3; product forms: sheet",
+            "limitations": [
+              "Cancelled handbook superseded by MMPDS; values are not current MMPDS allowables.",
+              "Room temperature only."
+            ]
+          }
+        },
+        {
+          "allowable_id": "2024-T3-0p010-0p128-B-Fcy-L-sheet-L",
+          "property": "Fcy",
+          "basis": "yield",
+          "value": {
+            "value": 40.0,
+            "unit": "ksi",
+            "provenance": "library",
+            "confidence": 1.0,
+            "source": "2024-T3-0p010-0p128-B-Fcy-L",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "2024",
+            "product_form": "sheet",
+            "condition": "T3",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.01,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fcy-L",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 0.128,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fcy-L",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 288.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fcy-L",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 303.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fcy-L",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "b_basis",
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "MIL-HDBK-5J-3.2.3.0(b1)",
+            "title": "MIL-HDBK-5J Metallic Materials and Elements for Aerospace Vehicle Structures",
+            "revision": "J (31 January 2003)",
+            "locator": "Table 3.2.3.0(b1), PDF page 373 (printed 3-71), column T3 sheet 0.010-0.128 B",
+            "public_url": "https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/",
+            "scope": "2024 T3; product forms: sheet",
+            "limitations": [
+              "Cancelled handbook superseded by MMPDS; values are not current MMPDS allowables.",
+              "Room temperature only."
+            ]
+          }
+        },
+        {
+          "allowable_id": "2024-T3-0p010-0p128-B-Fsu-sheet-L",
+          "property": "Fsu",
+          "basis": "ultimate",
+          "value": {
+            "value": 40.0,
+            "unit": "ksi",
+            "provenance": "library",
+            "confidence": 1.0,
+            "source": "2024-T3-0p010-0p128-B-Fsu",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "2024",
+            "product_form": "sheet",
+            "condition": "T3",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.01,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fsu",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 0.128,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fsu",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 288.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fsu",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 303.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fsu",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "b_basis",
+            "joint_configuration": null,
+            "limitations": [
+              "source states no grain direction; value applies to L and LT"
+            ]
+          },
+          "source": {
+            "source_id": "MIL-HDBK-5J-3.2.3.0(b1)",
+            "title": "MIL-HDBK-5J Metallic Materials and Elements for Aerospace Vehicle Structures",
+            "revision": "J (31 January 2003)",
+            "locator": "Table 3.2.3.0(b1), PDF page 373 (printed 3-71), column T3 sheet 0.010-0.128 B",
+            "public_url": "https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/",
+            "scope": "2024 T3; product forms: sheet",
+            "limitations": [
+              "Cancelled handbook superseded by MMPDS; values are not current MMPDS allowables.",
+              "Room temperature only."
+            ]
+          }
+        },
+        {
+          "allowable_id": "2024-T3-0p010-0p128-B-Fbru-ed1p5-sheet-L",
+          "property": "Fbru",
+          "basis": "ultimate",
+          "value": {
+            "value": 106.0,
+            "unit": "ksi",
+            "provenance": "library",
+            "confidence": 1.0,
+            "source": "2024-T3-0p010-0p128-B-Fbru-ed1p5",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "2024",
+            "product_form": "sheet",
+            "condition": "T3",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.01,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fbru-ed1p5",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 0.128,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fbru-ed1p5",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": {
+              "value": 1.5,
+              "unit": "dimensionless",
+              "provenance": "library",
+              "confidence": 1.0,
+              "source": "2024-T3-0p010-0p128-B-Fbru-ed1p5",
+              "warnings": []
+            },
+            "temperature_range": {
+              "minimum": {
+                "value": 288.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fbru-ed1p5",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 303.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fbru-ed1p5",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "b_basis",
+            "joint_configuration": null,
+            "limitations": [
+              "source states no grain direction; value applies to L and LT",
+              "dry-pin bearing value; valid for t/D 0.25-0.50; e/D below 1.5 not covered"
+            ]
+          },
+          "source": {
+            "source_id": "MIL-HDBK-5J-3.2.3.0(b1)",
+            "title": "MIL-HDBK-5J Metallic Materials and Elements for Aerospace Vehicle Structures",
+            "revision": "J (31 January 2003)",
+            "locator": "Table 3.2.3.0(b1), PDF page 373 (printed 3-71), column T3 sheet 0.010-0.128 B",
+            "public_url": "https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/",
+            "scope": "2024 T3; product forms: sheet",
+            "limitations": [
+              "Cancelled handbook superseded by MMPDS; values are not current MMPDS allowables.",
+              "Room temperature only."
+            ]
+          }
+        },
+        {
+          "allowable_id": "2024-T3-0p010-0p128-B-Fbru-ed2p0-sheet-L",
+          "property": "Fbru",
+          "basis": "ultimate",
+          "value": {
+            "value": 131.0,
+            "unit": "ksi",
+            "provenance": "library",
+            "confidence": 1.0,
+            "source": "2024-T3-0p010-0p128-B-Fbru-ed2p0",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "2024",
+            "product_form": "sheet",
+            "condition": "T3",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.01,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fbru-ed2p0",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 0.128,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fbru-ed2p0",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": {
+              "value": 2.0,
+              "unit": "dimensionless",
+              "provenance": "library",
+              "confidence": 1.0,
+              "source": "2024-T3-0p010-0p128-B-Fbru-ed2p0",
+              "warnings": []
+            },
+            "temperature_range": {
+              "minimum": {
+                "value": 288.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fbru-ed2p0",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 303.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fbru-ed2p0",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "b_basis",
+            "joint_configuration": null,
+            "limitations": [
+              "source states no grain direction; value applies to L and LT",
+              "dry-pin bearing value; valid for t/D 0.25-0.50; e/D below 1.5 not covered"
+            ]
+          },
+          "source": {
+            "source_id": "MIL-HDBK-5J-3.2.3.0(b1)",
+            "title": "MIL-HDBK-5J Metallic Materials and Elements for Aerospace Vehicle Structures",
+            "revision": "J (31 January 2003)",
+            "locator": "Table 3.2.3.0(b1), PDF page 373 (printed 3-71), column T3 sheet 0.010-0.128 B",
+            "public_url": "https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/",
+            "scope": "2024 T3; product forms: sheet",
+            "limitations": [
+              "Cancelled handbook superseded by MMPDS; values are not current MMPDS allowables.",
+              "Room temperature only."
+            ]
+          }
+        },
+        {
+          "allowable_id": "2024-T3-0p010-0p128-B-Fbry-ed1p5-sheet-L",
+          "property": "Fbry",
+          "basis": "yield",
+          "value": {
+            "value": 75.0,
+            "unit": "ksi",
+            "provenance": "library",
+            "confidence": 1.0,
+            "source": "2024-T3-0p010-0p128-B-Fbry-ed1p5",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "2024",
+            "product_form": "sheet",
+            "condition": "T3",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.01,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fbry-ed1p5",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 0.128,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fbry-ed1p5",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": {
+              "value": 1.5,
+              "unit": "dimensionless",
+              "provenance": "library",
+              "confidence": 1.0,
+              "source": "2024-T3-0p010-0p128-B-Fbry-ed1p5",
+              "warnings": []
+            },
+            "temperature_range": {
+              "minimum": {
+                "value": 288.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fbry-ed1p5",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 303.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fbry-ed1p5",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "b_basis",
+            "joint_configuration": null,
+            "limitations": [
+              "source states no grain direction; value applies to L and LT",
+              "dry-pin bearing value; valid for t/D 0.25-0.50; e/D below 1.5 not covered"
+            ]
+          },
+          "source": {
+            "source_id": "MIL-HDBK-5J-3.2.3.0(b1)",
+            "title": "MIL-HDBK-5J Metallic Materials and Elements for Aerospace Vehicle Structures",
+            "revision": "J (31 January 2003)",
+            "locator": "Table 3.2.3.0(b1), PDF page 373 (printed 3-71), column T3 sheet 0.010-0.128 B",
+            "public_url": "https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/",
+            "scope": "2024 T3; product forms: sheet",
+            "limitations": [
+              "Cancelled handbook superseded by MMPDS; values are not current MMPDS allowables.",
+              "Room temperature only."
+            ]
+          }
+        },
+        {
+          "allowable_id": "2024-T3-0p010-0p128-B-Fbry-ed2p0-sheet-L",
+          "property": "Fbry",
+          "basis": "yield",
+          "value": {
+            "value": 90.0,
+            "unit": "ksi",
+            "provenance": "library",
+            "confidence": 1.0,
+            "source": "2024-T3-0p010-0p128-B-Fbry-ed2p0",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "2024",
+            "product_form": "sheet",
+            "condition": "T3",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.01,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fbry-ed2p0",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 0.128,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fbry-ed2p0",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": {
+              "value": 2.0,
+              "unit": "dimensionless",
+              "provenance": "library",
+              "confidence": 1.0,
+              "source": "2024-T3-0p010-0p128-B-Fbry-ed2p0",
+              "warnings": []
+            },
+            "temperature_range": {
+              "minimum": {
+                "value": 288.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fbry-ed2p0",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 303.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p010-0p128-B-Fbry-ed2p0",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "b_basis",
+            "joint_configuration": null,
+            "limitations": [
+              "source states no grain direction; value applies to L and LT",
+              "dry-pin bearing value; valid for t/D 0.25-0.50; e/D below 1.5 not covered"
+            ]
+          },
+          "source": {
+            "source_id": "MIL-HDBK-5J-3.2.3.0(b1)",
+            "title": "MIL-HDBK-5J Metallic Materials and Elements for Aerospace Vehicle Structures",
+            "revision": "J (31 January 2003)",
+            "locator": "Table 3.2.3.0(b1), PDF page 373 (printed 3-71), column T3 sheet 0.010-0.128 B",
+            "public_url": "https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/",
+            "scope": "2024 T3; product forms: sheet",
+            "limitations": [
+              "Cancelled handbook superseded by MMPDS; values are not current MMPDS allowables.",
+              "Room temperature only."
+            ]
+          }
+        },
+        {
+          "allowable_id": "2024-T3-0p129-0p249-B-Ftu-L-sheet-L",
+          "property": "Ftu",
+          "basis": "ultimate",
+          "value": {
+            "value": 66.0,
+            "unit": "ksi",
+            "provenance": "library",
+            "confidence": 1.0,
+            "source": "2024-T3-0p129-0p249-B-Ftu-L",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "2024",
+            "product_form": "sheet",
+            "condition": "T3",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.129,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Ftu-L",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 0.249,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Ftu-L",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 288.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Ftu-L",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 303.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Ftu-L",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "b_basis",
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "MIL-HDBK-5J-3.2.3.0(b1)",
+            "title": "MIL-HDBK-5J Metallic Materials and Elements for Aerospace Vehicle Structures",
+            "revision": "J (31 January 2003)",
+            "locator": "Table 3.2.3.0(b1), PDF page 373 (printed 3-71), column T3 sheet 0.129-0.249 B",
+            "public_url": "https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/",
+            "scope": "2024 T3; product forms: sheet",
+            "limitations": [
+              "Cancelled handbook superseded by MMPDS; values are not current MMPDS allowables.",
+              "Room temperature only."
+            ]
+          }
+        },
+        {
+          "allowable_id": "2024-T3-0p129-0p249-B-Fty-L-sheet-L",
+          "property": "Fty",
+          "basis": "yield",
+          "value": {
+            "value": 48.0,
+            "unit": "ksi",
+            "provenance": "library",
+            "confidence": 1.0,
+            "source": "2024-T3-0p129-0p249-B-Fty-L",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "2024",
+            "product_form": "sheet",
+            "condition": "T3",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.129,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fty-L",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 0.249,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fty-L",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 288.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fty-L",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 303.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fty-L",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "b_basis",
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "MIL-HDBK-5J-3.2.3.0(b1)",
+            "title": "MIL-HDBK-5J Metallic Materials and Elements for Aerospace Vehicle Structures",
+            "revision": "J (31 January 2003)",
+            "locator": "Table 3.2.3.0(b1), PDF page 373 (printed 3-71), column T3 sheet 0.129-0.249 B",
+            "public_url": "https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/",
+            "scope": "2024 T3; product forms: sheet",
+            "limitations": [
+              "Cancelled handbook superseded by MMPDS; values are not current MMPDS allowables.",
+              "Room temperature only."
+            ]
+          }
+        },
+        {
+          "allowable_id": "2024-T3-0p129-0p249-B-Fcy-L-sheet-L",
+          "property": "Fcy",
+          "basis": "yield",
+          "value": {
+            "value": 40.0,
+            "unit": "ksi",
+            "provenance": "library",
+            "confidence": 1.0,
+            "source": "2024-T3-0p129-0p249-B-Fcy-L",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "2024",
+            "product_form": "sheet",
+            "condition": "T3",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.129,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fcy-L",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 0.249,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fcy-L",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 288.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fcy-L",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 303.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fcy-L",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "b_basis",
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "MIL-HDBK-5J-3.2.3.0(b1)",
+            "title": "MIL-HDBK-5J Metallic Materials and Elements for Aerospace Vehicle Structures",
+            "revision": "J (31 January 2003)",
+            "locator": "Table 3.2.3.0(b1), PDF page 373 (printed 3-71), column T3 sheet 0.129-0.249 B",
+            "public_url": "https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/",
+            "scope": "2024 T3; product forms: sheet",
+            "limitations": [
+              "Cancelled handbook superseded by MMPDS; values are not current MMPDS allowables.",
+              "Room temperature only."
+            ]
+          }
+        },
+        {
+          "allowable_id": "2024-T3-0p129-0p249-B-Fsu-sheet-L",
+          "property": "Fsu",
+          "basis": "ultimate",
+          "value": {
+            "value": 41.0,
+            "unit": "ksi",
+            "provenance": "library",
+            "confidence": 1.0,
+            "source": "2024-T3-0p129-0p249-B-Fsu",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "2024",
+            "product_form": "sheet",
+            "condition": "T3",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.129,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fsu",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 0.249,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fsu",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 288.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fsu",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 303.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fsu",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "b_basis",
+            "joint_configuration": null,
+            "limitations": [
+              "source states no grain direction; value applies to L and LT"
+            ]
+          },
+          "source": {
+            "source_id": "MIL-HDBK-5J-3.2.3.0(b1)",
+            "title": "MIL-HDBK-5J Metallic Materials and Elements for Aerospace Vehicle Structures",
+            "revision": "J (31 January 2003)",
+            "locator": "Table 3.2.3.0(b1), PDF page 373 (printed 3-71), column T3 sheet 0.129-0.249 B",
+            "public_url": "https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/",
+            "scope": "2024 T3; product forms: sheet",
+            "limitations": [
+              "Cancelled handbook superseded by MMPDS; values are not current MMPDS allowables.",
+              "Room temperature only."
+            ]
+          }
+        },
+        {
+          "allowable_id": "2024-T3-0p129-0p249-B-Fbru-ed1p5-sheet-L",
+          "property": "Fbru",
+          "basis": "ultimate",
+          "value": {
+            "value": 107.0,
+            "unit": "ksi",
+            "provenance": "library",
+            "confidence": 1.0,
+            "source": "2024-T3-0p129-0p249-B-Fbru-ed1p5",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "2024",
+            "product_form": "sheet",
+            "condition": "T3",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.129,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fbru-ed1p5",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 0.249,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fbru-ed1p5",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": {
+              "value": 1.5,
+              "unit": "dimensionless",
+              "provenance": "library",
+              "confidence": 1.0,
+              "source": "2024-T3-0p129-0p249-B-Fbru-ed1p5",
+              "warnings": []
+            },
+            "temperature_range": {
+              "minimum": {
+                "value": 288.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fbru-ed1p5",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 303.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fbru-ed1p5",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "b_basis",
+            "joint_configuration": null,
+            "limitations": [
+              "source states no grain direction; value applies to L and LT",
+              "dry-pin bearing value; valid for t/D 0.25-0.50; e/D below 1.5 not covered"
+            ]
+          },
+          "source": {
+            "source_id": "MIL-HDBK-5J-3.2.3.0(b1)",
+            "title": "MIL-HDBK-5J Metallic Materials and Elements for Aerospace Vehicle Structures",
+            "revision": "J (31 January 2003)",
+            "locator": "Table 3.2.3.0(b1), PDF page 373 (printed 3-71), column T3 sheet 0.129-0.249 B",
+            "public_url": "https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/",
+            "scope": "2024 T3; product forms: sheet",
+            "limitations": [
+              "Cancelled handbook superseded by MMPDS; values are not current MMPDS allowables.",
+              "Room temperature only."
+            ]
+          }
+        },
+        {
+          "allowable_id": "2024-T3-0p129-0p249-B-Fbru-ed2p0-sheet-L",
+          "property": "Fbru",
+          "basis": "ultimate",
+          "value": {
+            "value": 133.0,
+            "unit": "ksi",
+            "provenance": "library",
+            "confidence": 1.0,
+            "source": "2024-T3-0p129-0p249-B-Fbru-ed2p0",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "2024",
+            "product_form": "sheet",
+            "condition": "T3",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.129,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fbru-ed2p0",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 0.249,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fbru-ed2p0",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": {
+              "value": 2.0,
+              "unit": "dimensionless",
+              "provenance": "library",
+              "confidence": 1.0,
+              "source": "2024-T3-0p129-0p249-B-Fbru-ed2p0",
+              "warnings": []
+            },
+            "temperature_range": {
+              "minimum": {
+                "value": 288.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fbru-ed2p0",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 303.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fbru-ed2p0",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "b_basis",
+            "joint_configuration": null,
+            "limitations": [
+              "source states no grain direction; value applies to L and LT",
+              "dry-pin bearing value; valid for t/D 0.25-0.50; e/D below 1.5 not covered"
+            ]
+          },
+          "source": {
+            "source_id": "MIL-HDBK-5J-3.2.3.0(b1)",
+            "title": "MIL-HDBK-5J Metallic Materials and Elements for Aerospace Vehicle Structures",
+            "revision": "J (31 January 2003)",
+            "locator": "Table 3.2.3.0(b1), PDF page 373 (printed 3-71), column T3 sheet 0.129-0.249 B",
+            "public_url": "https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/",
+            "scope": "2024 T3; product forms: sheet",
+            "limitations": [
+              "Cancelled handbook superseded by MMPDS; values are not current MMPDS allowables.",
+              "Room temperature only."
+            ]
+          }
+        },
+        {
+          "allowable_id": "2024-T3-0p129-0p249-B-Fbry-ed1p5-sheet-L",
+          "property": "Fbry",
+          "basis": "yield",
+          "value": {
+            "value": 75.0,
+            "unit": "ksi",
+            "provenance": "library",
+            "confidence": 1.0,
+            "source": "2024-T3-0p129-0p249-B-Fbry-ed1p5",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "2024",
+            "product_form": "sheet",
+            "condition": "T3",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.129,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fbry-ed1p5",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 0.249,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fbry-ed1p5",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": {
+              "value": 1.5,
+              "unit": "dimensionless",
+              "provenance": "library",
+              "confidence": 1.0,
+              "source": "2024-T3-0p129-0p249-B-Fbry-ed1p5",
+              "warnings": []
+            },
+            "temperature_range": {
+              "minimum": {
+                "value": 288.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fbry-ed1p5",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 303.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fbry-ed1p5",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "b_basis",
+            "joint_configuration": null,
+            "limitations": [
+              "source states no grain direction; value applies to L and LT",
+              "dry-pin bearing value; valid for t/D 0.25-0.50; e/D below 1.5 not covered"
+            ]
+          },
+          "source": {
+            "source_id": "MIL-HDBK-5J-3.2.3.0(b1)",
+            "title": "MIL-HDBK-5J Metallic Materials and Elements for Aerospace Vehicle Structures",
+            "revision": "J (31 January 2003)",
+            "locator": "Table 3.2.3.0(b1), PDF page 373 (printed 3-71), column T3 sheet 0.129-0.249 B",
+            "public_url": "https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/",
+            "scope": "2024 T3; product forms: sheet",
+            "limitations": [
+              "Cancelled handbook superseded by MMPDS; values are not current MMPDS allowables.",
+              "Room temperature only."
+            ]
+          }
+        },
+        {
+          "allowable_id": "2024-T3-0p129-0p249-B-Fbry-ed2p0-sheet-L",
+          "property": "Fbry",
+          "basis": "yield",
+          "value": {
+            "value": 90.0,
+            "unit": "ksi",
+            "provenance": "library",
+            "confidence": 1.0,
+            "source": "2024-T3-0p129-0p249-B-Fbry-ed2p0",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "2024",
+            "product_form": "sheet",
+            "condition": "T3",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.129,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fbry-ed2p0",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 0.249,
+                "unit": "in",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fbry-ed2p0",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": {
+              "value": 2.0,
+              "unit": "dimensionless",
+              "provenance": "library",
+              "confidence": 1.0,
+              "source": "2024-T3-0p129-0p249-B-Fbry-ed2p0",
+              "warnings": []
+            },
+            "temperature_range": {
+              "minimum": {
+                "value": 288.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fbry-ed2p0",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 303.15,
+                "unit": "K",
+                "provenance": "library",
+                "confidence": 1.0,
+                "source": "2024-T3-0p129-0p249-B-Fbry-ed2p0",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "b_basis",
+            "joint_configuration": null,
+            "limitations": [
+              "source states no grain direction; value applies to L and LT",
+              "dry-pin bearing value; valid for t/D 0.25-0.50; e/D below 1.5 not covered"
+            ]
+          },
+          "source": {
+            "source_id": "MIL-HDBK-5J-3.2.3.0(b1)",
+            "title": "MIL-HDBK-5J Metallic Materials and Elements for Aerospace Vehicle Structures",
+            "revision": "J (31 January 2003)",
+            "locator": "Table 3.2.3.0(b1), PDF page 373 (printed 3-71), column T3 sheet 0.129-0.249 B",
+            "public_url": "https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/",
+            "scope": "2024 T3; product forms: sheet",
+            "limitations": [
+              "Cancelled handbook superseded by MMPDS; values are not current MMPDS allowables.",
+              "Room temperature only."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "snapshot_id": "example-values",
+      "library_id": "jointbution-examples",
+      "library_revision": "1",
+      "content_sha256": "c88dd7d44b945220c4185b6250610a778bea4a2b3fc75bef3f97749c074f21f9",
+      "allowables": [
+        {
+          "allowable_id": "example rivet-Fsu",
+          "property": "Fsu",
+          "basis": "ultimate",
+          "value": {
+            "value": 260.0,
+            "unit": "MPa",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": "rivet",
+            "material_designation": "example rivet",
+            "product_form": "wire",
+            "condition": "example",
+            "direction": "L",
+            "thickness_range": null,
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 277.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 323.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "b_basis",
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "example-value",
+            "title": "Made-up example value",
+            "revision": "1",
+            "locator": "tools/build_examples.py",
+            "public_url": null,
+            "scope": "Demonstration of the program.",
+            "limitations": [
+              "Not a design allowable."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "analysis_settings": {
+    "method_id": "r0",
+    "method_revision": "0.1"
+  },
+  "assessment_settings": {
+    "allowable_basis_mode": "statistical_basis",
+    "required_statistical_basis": "b_basis",
+    "check_set": "public_nasa_mil",
+    "shear_out_length_rule": "edge_minus_radius"
+  },
+  "analysis_input": {
+    "fasteners": [
+      {
+        "fastener_id": "F1",
+        "x": {
+          "value": -12.5,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": -30.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "F2",
+        "x": {
+          "value": 12.5,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": -30.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "F3",
+        "x": {
+          "value": -12.5,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": -10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "F4",
+        "x": {
+          "value": 12.5,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": -10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "F5",
+        "x": {
+          "value": -12.5,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "F6",
+        "x": {
+          "value": 12.5,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "F7",
+        "x": {
+          "value": -12.5,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 30.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "F8",
+        "x": {
+          "value": 12.5,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 30.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      }
+    ],
+    "forces": [],
+    "free_moments": []
+  },
+  "load_cases": [
+    {
+      "case_id": "Shear",
+      "title": "",
+      "forces": [
+        {
+          "load_id": "Fy",
+          "fx": {
+            "value": 0.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "fy": {
+            "value": -6000.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "x": {
+            "value": 45.0,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "y": {
+            "value": 0.0,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          }
+        }
+      ],
+      "free_moments": [],
+      "design_temperature": null,
+      "fastener_tensions": [],
+      "out_of_plane": null,
+      "net_section_tensions": []
+    },
+    {
+      "case_id": "Tension",
+      "title": "",
+      "forces": [
+        {
+          "load_id": "Fx",
+          "fx": {
+            "value": 14000.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "fy": {
+            "value": 0.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "x": {
+            "value": 0.0,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "y": {
+            "value": 8.0,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          }
+        }
+      ],
+      "free_moments": [],
+      "design_temperature": null,
+      "fastener_tensions": [],
+      "out_of_plane": null,
+      "net_section_tensions": []
+    }
+  ],
+  "load_combinations": [
+    {
+      "combination_id": "Combined",
+      "title": "",
+      "terms": [
+        {
+          "case_id": "Tension",
+          "factor": 1.0
+        },
+        {
+          "case_id": "Shear",
+          "factor": 0.7
+        }
+      ],
+      "design_temperature": null
+    }
+  ],
+  "assessment_input": {
+    "members": [
+      {
+        "member_id": "Skin",
+        "material_family": "aluminium_alloy",
+        "material_designation": "2024",
+        "product_form": "sheet",
+        "condition": "T3",
+        "direction": "L"
+      },
+      {
+        "member_id": "Doubler",
+        "material_family": "aluminium_alloy",
+        "material_designation": "2024",
+        "product_form": "sheet",
+        "condition": "T3",
+        "direction": "L"
+      }
+    ],
+    "stack_layers": [
+      {
+        "layer_id": "L1",
+        "member_id": "Skin",
+        "thickness": {
+          "value": 1.6,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        }
+      },
+      {
+        "layer_id": "L2",
+        "member_id": "Doubler",
+        "thickness": {
+          "value": 2.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        }
+      }
+    ],
+    "shear_planes": [
+      {
+        "shear_plane_id": "P1",
+        "first_layer_id": "L1",
+        "second_layer_id": "L2"
+      }
+    ],
+    "fasteners": [
+      {
+        "fastener_id": "F1",
+        "kind": "rivet",
+        "material_family": "aluminium_alloy",
+        "material_designation": "example rivet",
+        "product_form": "wire",
+        "condition": "example",
+        "direction": "L",
+        "diameter": {
+          "value": 4.8,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_minor_area": null,
+        "edge_distances": [
+          {
+            "layer_id": "L1",
+            "edge_distance": {
+              "value": 12.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          },
+          {
+            "layer_id": "L2",
+            "edge_distance": {
+              "value": 12.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          }
+        ],
+        "shear_planes": [
+          {
+            "shear_plane_id": "P1",
+            "thread_in_shear_plane": false
+          }
+        ],
+        "hole_diameter": {
+          "value": 4.9,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_tensile_area": null,
+        "preload_max": null,
+        "joint_load_fraction": null,
+        "preload": null
+      },
+      {
+        "fastener_id": "F2",
+        "kind": "rivet",
+        "material_family": "aluminium_alloy",
+        "material_designation": "example rivet",
+        "product_form": "wire",
+        "condition": "example",
+        "direction": "L",
+        "diameter": {
+          "value": 4.8,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_minor_area": null,
+        "edge_distances": [
+          {
+            "layer_id": "L1",
+            "edge_distance": {
+              "value": 12.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          },
+          {
+            "layer_id": "L2",
+            "edge_distance": {
+              "value": 12.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          }
+        ],
+        "shear_planes": [
+          {
+            "shear_plane_id": "P1",
+            "thread_in_shear_plane": false
+          }
+        ],
+        "hole_diameter": {
+          "value": 4.9,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_tensile_area": null,
+        "preload_max": null,
+        "joint_load_fraction": null,
+        "preload": null
+      },
+      {
+        "fastener_id": "F3",
+        "kind": "rivet",
+        "material_family": "aluminium_alloy",
+        "material_designation": "example rivet",
+        "product_form": "wire",
+        "condition": "example",
+        "direction": "L",
+        "diameter": {
+          "value": 4.8,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_minor_area": null,
+        "edge_distances": [
+          {
+            "layer_id": "L1",
+            "edge_distance": {
+              "value": 12.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          },
+          {
+            "layer_id": "L2",
+            "edge_distance": {
+              "value": 12.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          }
+        ],
+        "shear_planes": [
+          {
+            "shear_plane_id": "P1",
+            "thread_in_shear_plane": false
+          }
+        ],
+        "hole_diameter": {
+          "value": 4.9,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_tensile_area": null,
+        "preload_max": null,
+        "joint_load_fraction": null,
+        "preload": null
+      },
+      {
+        "fastener_id": "F4",
+        "kind": "rivet",
+        "material_family": "aluminium_alloy",
+        "material_designation": "example rivet",
+        "product_form": "wire",
+        "condition": "example",
+        "direction": "L",
+        "diameter": {
+          "value": 4.8,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_minor_area": null,
+        "edge_distances": [
+          {
+            "layer_id": "L1",
+            "edge_distance": {
+              "value": 12.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          },
+          {
+            "layer_id": "L2",
+            "edge_distance": {
+              "value": 12.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          }
+        ],
+        "shear_planes": [
+          {
+            "shear_plane_id": "P1",
+            "thread_in_shear_plane": false
+          }
+        ],
+        "hole_diameter": {
+          "value": 4.9,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_tensile_area": null,
+        "preload_max": null,
+        "joint_load_fraction": null,
+        "preload": null
+      },
+      {
+        "fastener_id": "F5",
+        "kind": "rivet",
+        "material_family": "aluminium_alloy",
+        "material_designation": "example rivet",
+        "product_form": "wire",
+        "condition": "example",
+        "direction": "L",
+        "diameter": {
+          "value": 4.8,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_minor_area": null,
+        "edge_distances": [
+          {
+            "layer_id": "L1",
+            "edge_distance": {
+              "value": 12.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          },
+          {
+            "layer_id": "L2",
+            "edge_distance": {
+              "value": 12.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          }
+        ],
+        "shear_planes": [
+          {
+            "shear_plane_id": "P1",
+            "thread_in_shear_plane": false
+          }
+        ],
+        "hole_diameter": {
+          "value": 4.9,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_tensile_area": null,
+        "preload_max": null,
+        "joint_load_fraction": null,
+        "preload": null
+      },
+      {
+        "fastener_id": "F6",
+        "kind": "rivet",
+        "material_family": "aluminium_alloy",
+        "material_designation": "example rivet",
+        "product_form": "wire",
+        "condition": "example",
+        "direction": "L",
+        "diameter": {
+          "value": 4.8,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_minor_area": null,
+        "edge_distances": [
+          {
+            "layer_id": "L1",
+            "edge_distance": {
+              "value": 12.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          },
+          {
+            "layer_id": "L2",
+            "edge_distance": {
+              "value": 12.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          }
+        ],
+        "shear_planes": [
+          {
+            "shear_plane_id": "P1",
+            "thread_in_shear_plane": false
+          }
+        ],
+        "hole_diameter": {
+          "value": 4.9,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_tensile_area": null,
+        "preload_max": null,
+        "joint_load_fraction": null,
+        "preload": null
+      },
+      {
+        "fastener_id": "F7",
+        "kind": "rivet",
+        "material_family": "aluminium_alloy",
+        "material_designation": "example rivet",
+        "product_form": "wire",
+        "condition": "example",
+        "direction": "L",
+        "diameter": {
+          "value": 4.8,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_minor_area": null,
+        "edge_distances": [
+          {
+            "layer_id": "L1",
+            "edge_distance": {
+              "value": 12.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          },
+          {
+            "layer_id": "L2",
+            "edge_distance": {
+              "value": 12.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          }
+        ],
+        "shear_planes": [
+          {
+            "shear_plane_id": "P1",
+            "thread_in_shear_plane": false
+          }
+        ],
+        "hole_diameter": {
+          "value": 4.9,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_tensile_area": null,
+        "preload_max": null,
+        "joint_load_fraction": null,
+        "preload": null
+      },
+      {
+        "fastener_id": "F8",
+        "kind": "rivet",
+        "material_family": "aluminium_alloy",
+        "material_designation": "example rivet",
+        "product_form": "wire",
+        "condition": "example",
+        "direction": "L",
+        "diameter": {
+          "value": 4.8,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_minor_area": null,
+        "edge_distances": [
+          {
+            "layer_id": "L1",
+            "edge_distance": {
+              "value": 12.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          },
+          {
+            "layer_id": "L2",
+            "edge_distance": {
+              "value": 12.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          }
+        ],
+        "shear_planes": [
+          {
+            "shear_plane_id": "P1",
+            "thread_in_shear_plane": false
+          }
+        ],
+        "hole_diameter": {
+          "value": 4.9,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_tensile_area": null,
+        "preload_max": null,
+        "joint_load_fraction": null,
+        "preload": null
+      }
+    ],
+    "design_temperature": {
+      "value": 293.15,
+      "unit": "K",
+      "provenance": "user_provided",
+      "confidence": 1.0,
+      "source": "example",
+      "warnings": []
+    },
+    "net_sections": [
+      {
+        "layer_id": "L1",
+        "geometry": "straight_row",
+        "tension_source": "fastener_load_sum",
+        "reduction_source": "authored",
+        "gross_width": {
+          "value": 84.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "holes_in_row": 4,
+        "net_area": null,
+        "tension_direction_angle": null,
+        "tension_load": null,
+        "reduction_factor": 0.9
+      },
+      {
+        "layer_id": "L2",
+        "geometry": "straight_row",
+        "tension_source": "fastener_load_sum",
+        "reduction_source": "authored",
+        "gross_width": {
+          "value": 84.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "holes_in_row": 4,
+        "net_area": null,
+        "tension_direction_angle": null,
+        "tension_load": null,
+        "reduction_factor": 0.9
+      }
+    ],
+    "heel_axes": [],
+    "preloaded_joint": {
+      "ultimate_to_limit_ratio": null,
+      "fitting_factor": null,
+      "separation_factor": null,
+      "slip_factor": null,
+      "yield_factor": null,
+      "require_separation": true,
+      "require_slip": true,
+      "require_yield": true,
+      "require_crushing": true,
+      "require_tightening": true
+    }
+  },
+  "legacy_import": null
+}

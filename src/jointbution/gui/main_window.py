@@ -68,6 +68,7 @@ from jointbution.core import (
     ShearOutLengthRule,
 )
 from jointbution.core.errors import DomainError
+from jointbution.examples import EXAMPLE_NAMES
 from jointbution.gui.allowables_dialog import AllowablesDialog
 from jointbution.gui.canvas import (
     CanvasFastener,
@@ -269,6 +270,12 @@ class MainWindow(QMainWindow):
 
     def open_path(self, path: Path | str) -> None:
         self.session.open_path(path)
+        self.last_legacy_import_summary = None
+        self._sync_all()
+        self._set_status_kind("ready")
+
+    def open_example(self, name: str) -> None:
+        self.session.open_example(name)
         self.last_legacy_import_summary = None
         self._sync_all()
         self._set_status_kind("ready")
@@ -494,6 +501,14 @@ class MainWindow(QMainWindow):
         self._menu_file.setObjectName("menu_file")
         self._menu_file.addAction(self.action_new)
         self._menu_file.addAction(self.action_open)
+        self._menu_examples = self._menu_file.addMenu("")
+        self._menu_examples.setObjectName("menu_examples")
+        self._menu_examples.menuAction().setObjectName("action_examples")
+        for name in EXAMPLE_NAMES:
+            action = self._menu_examples.addAction("")
+            action.setObjectName(f"action_example_{name}")
+            action.setData(name)
+        self._menu_examples.triggered.connect(self._on_example_triggered)
         self._menu_file.addAction(self.action_import_nyt)
         self._menu_file.addAction(self.action_save)
         self._menu_file.addAction(self.action_save_as)
@@ -618,6 +633,11 @@ class MainWindow(QMainWindow):
         project_form.addRow(self._project_name_label, self._project_name_edit)
         project_form.addRow(self._analysis_method_label, self._analysis_method_combo)
         project_form.addRow(self._analysis_method_hint)
+        self._project_notes = QLabel()
+        self._project_notes.setObjectName("project_notes")
+        self._project_notes.setWordWrap(True)
+        self._project_notes.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        project_form.addRow(self._project_notes)
 
         self._fastener_table = self._make_table("fastener_table", 5, c_locale)
         self._fastener_table.itemChanged.connect(self._on_fastener_table_changed)
@@ -898,6 +918,9 @@ class MainWindow(QMainWindow):
         self.action_edit_load_sets.setText(self._tr("gui.action.edit_load_sets"))
         self.action_edit_tension.setText(self._tr("gui.action.edit_tension"))
         self.action_edit_preload.setText(self._tr("gui.action.edit_preload"))
+        self._menu_examples.setTitle(self._tr("gui.menu.examples"))
+        for action in self._menu_examples.actions():
+            action.setText(self._tr(f"gui.example.{action.data()}"))
         self._menu_export.setTitle(self._tr("gui.menu.export"))
         self.action_export_html.setText(self._tr("gui.action.export_html"))
         self.action_export_pdf.setText(self._tr("gui.action.export_pdf"))
@@ -1034,6 +1057,10 @@ class MainWindow(QMainWindow):
         self._loading = True
         self._project_id_edit.setText(self.session.document.project.project_id)
         self._project_name_edit.setText(self.session.document.project.name)
+        self._project_name_edit.setCursorPosition(0)
+        notes = self.session.document.project.notes or ""
+        self._project_notes.setText(notes)
+        self._project_notes.setVisible(notes != "")
         self._sync_method_combo()
         self._load_fastener_table()
         self._load_active_loads()
@@ -1993,6 +2020,14 @@ class MainWindow(QMainWindow):
             return
         try:
             self.open_path(selected)
+        except (GuiError, NytxError, DomainError, OSError) as exc:
+            self._show_error(exc)
+
+    def _on_example_triggered(self, action: QAction) -> None:
+        if not self._confirm_discard():
+            return
+        try:
+            self.open_example(action.data())
         except (GuiError, NytxError, DomainError, OSError) as exc:
             self._show_error(exc)
 

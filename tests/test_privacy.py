@@ -67,6 +67,21 @@ def test_workspace_pytest_basetemp_is_not_part_of_intended_tree(tmp_path: Path) 
     assert scrub.scan_tree(tmp_path) == []
 
 
+def test_project_files_are_allowed_only_as_fixtures_and_examples(tmp_path: Path) -> None:
+    scrub = _load_scrub()
+    examples = tmp_path / "src" / "jointbution" / "examples"
+    for folder in (examples, examples / "deeper", tmp_path / "examples"):
+        folder.mkdir(parents=True)
+        (folder / "one.nytx").write_text("{}", encoding="utf-8")
+    (examples / "old.nyt").write_text("{}", encoding="utf-8")
+    findings = _kinds(scrub.scan_tree(tmp_path), "PROTECTED_SOURCE")
+    assert sorted(item.relative_path.replace("\\", "/") for item in findings) == [
+        "examples/one.nytx",
+        "src/jointbution/examples/deeper/one.nytx",
+        "src/jointbution/examples/old.nyt",
+    ]
+
+
 def test_detects_windows_absolute_path(tmp_path: Path) -> None:
     scrub = _load_scrub()
     payload = "C:" + chr(92) + "Users" + chr(92) + "nobody" + chr(92) + "notes.txt"

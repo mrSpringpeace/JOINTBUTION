@@ -1,0 +1,825 @@
+{
+  "format": "jointbution.project",
+  "schema_version": 12,
+  "application_version": "2.42",
+  "project": {
+    "project_id": "example-double-shear",
+    "name": "Double shear: fork and lug with two bolts",
+    "part_designation": null,
+    "drawing_number": null,
+    "revision": null,
+    "notes": "Made-up example. 60 kN on two 12 mm bolts, so 30 kN per bolt. Two shear planes share it: 15 kN each. The lug takes the whole load, each fork plate one half. By hand: bolt shear RF = 113.1 mm2 * 540 MPa / 15000 N = 4.07, lug bearing RF = 900 MPa * 12 mm * 6 mm / 30000 N = 2.16. The least RF is 2.01 in the net section of the lug.",
+    "unit_system": "si"
+  },
+  "input_revision": 0,
+  "embedded_library_snapshots": [
+    {
+      "snapshot_id": "example-values",
+      "library_id": "jointbution-examples",
+      "library_revision": "1",
+      "content_sha256": "f7516edc23edf10f979903dfc47561cf2300379ee32c93d0d95d7a1dcd60224d",
+      "allowables": [
+        {
+          "allowable_id": "example steel-Ftu",
+          "property": "Ftu",
+          "basis": "ultimate",
+          "value": {
+            "value": 620.0,
+            "unit": "MPa",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "steel",
+            "fastener_kind": null,
+            "material_designation": "example steel",
+            "product_form": "sheet",
+            "condition": "example",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.5,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 20.0,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 277.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 323.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "statistical_basis": null,
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "example-value",
+            "title": "Made-up example value",
+            "revision": "1",
+            "locator": "tools/build_examples.py",
+            "public_url": null,
+            "scope": "Demonstration of the program.",
+            "limitations": [
+              "Not a design allowable."
+            ]
+          }
+        },
+        {
+          "allowable_id": "example steel-Fsu",
+          "property": "Fsu",
+          "basis": "ultimate",
+          "value": {
+            "value": 370.0,
+            "unit": "MPa",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "steel",
+            "fastener_kind": null,
+            "material_designation": "example steel",
+            "product_form": "sheet",
+            "condition": "example",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.5,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 20.0,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 277.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 323.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "statistical_basis": null,
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "example-value",
+            "title": "Made-up example value",
+            "revision": "1",
+            "locator": "tools/build_examples.py",
+            "public_url": null,
+            "scope": "Demonstration of the program.",
+            "limitations": [
+              "Not a design allowable."
+            ]
+          }
+        },
+        {
+          "allowable_id": "example steel-Fbru-1.5",
+          "property": "Fbru",
+          "basis": "ultimate",
+          "value": {
+            "value": 750.0,
+            "unit": "MPa",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "steel",
+            "fastener_kind": null,
+            "material_designation": "example steel",
+            "product_form": "sheet",
+            "condition": "example",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.5,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 20.0,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": {
+              "value": 1.5,
+              "unit": "dimensionless",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "temperature_range": {
+              "minimum": {
+                "value": 277.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 323.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "statistical_basis": null,
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "example-value",
+            "title": "Made-up example value",
+            "revision": "1",
+            "locator": "tools/build_examples.py",
+            "public_url": null,
+            "scope": "Demonstration of the program.",
+            "limitations": [
+              "Not a design allowable."
+            ]
+          }
+        },
+        {
+          "allowable_id": "example steel-Fbru-2.0",
+          "property": "Fbru",
+          "basis": "ultimate",
+          "value": {
+            "value": 900.0,
+            "unit": "MPa",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "steel",
+            "fastener_kind": null,
+            "material_designation": "example steel",
+            "product_form": "sheet",
+            "condition": "example",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.5,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 20.0,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": {
+              "value": 2.0,
+              "unit": "dimensionless",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "temperature_range": {
+              "minimum": {
+                "value": 277.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 323.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "statistical_basis": null,
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "example-value",
+            "title": "Made-up example value",
+            "revision": "1",
+            "locator": "tools/build_examples.py",
+            "public_url": null,
+            "scope": "Demonstration of the program.",
+            "limitations": [
+              "Not a design allowable."
+            ]
+          }
+        },
+        {
+          "allowable_id": "example bolt steel-Fsu",
+          "property": "Fsu",
+          "basis": "ultimate",
+          "value": {
+            "value": 540.0,
+            "unit": "MPa",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "steel",
+            "fastener_kind": "bolt",
+            "material_designation": "example bolt steel",
+            "product_form": "bar",
+            "condition": "example",
+            "direction": "L",
+            "thickness_range": null,
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 277.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 323.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "statistical_basis": null,
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "example-value",
+            "title": "Made-up example value",
+            "revision": "1",
+            "locator": "tools/build_examples.py",
+            "public_url": null,
+            "scope": "Demonstration of the program.",
+            "limitations": [
+              "Not a design allowable."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "analysis_settings": {
+    "method_id": "r0",
+    "method_revision": "0.1"
+  },
+  "assessment_settings": {
+    "allowable_basis_mode": "single_value",
+    "required_statistical_basis": null,
+    "check_set": "public_nasa_mil",
+    "shear_out_length_rule": "edge_minus_radius"
+  },
+  "analysis_input": {
+    "fasteners": [
+      {
+        "fastener_id": "F1",
+        "x": {
+          "value": -20.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 0.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "F2",
+        "x": {
+          "value": 20.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 0.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      }
+    ],
+    "forces": [],
+    "free_moments": []
+  },
+  "load_cases": [
+    {
+      "case_id": "LC1",
+      "title": "",
+      "forces": [
+        {
+          "load_id": "Pull",
+          "fx": {
+            "value": 60000.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "fy": {
+            "value": 0.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "x": {
+            "value": 0.0,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "y": {
+            "value": 0.0,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          }
+        }
+      ],
+      "free_moments": [],
+      "design_temperature": null,
+      "fastener_tensions": [],
+      "out_of_plane": null,
+      "net_section_tensions": []
+    }
+  ],
+  "load_combinations": [],
+  "assessment_input": {
+    "members": [
+      {
+        "member_id": "Fork 1",
+        "material_family": "steel",
+        "material_designation": "example steel",
+        "product_form": "sheet",
+        "condition": "example",
+        "direction": "L"
+      },
+      {
+        "member_id": "Lug",
+        "material_family": "steel",
+        "material_designation": "example steel",
+        "product_form": "sheet",
+        "condition": "example",
+        "direction": "L"
+      },
+      {
+        "member_id": "Fork 2",
+        "material_family": "steel",
+        "material_designation": "example steel",
+        "product_form": "sheet",
+        "condition": "example",
+        "direction": "L"
+      }
+    ],
+    "stack_layers": [
+      {
+        "layer_id": "L1",
+        "member_id": "Fork 1",
+        "thickness": {
+          "value": 4.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        }
+      },
+      {
+        "layer_id": "L2",
+        "member_id": "Lug",
+        "thickness": {
+          "value": 6.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        }
+      },
+      {
+        "layer_id": "L3",
+        "member_id": "Fork 2",
+        "thickness": {
+          "value": 4.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        }
+      }
+    ],
+    "shear_planes": [
+      {
+        "shear_plane_id": "P1",
+        "first_layer_id": "L1",
+        "second_layer_id": "L2"
+      },
+      {
+        "shear_plane_id": "P2",
+        "first_layer_id": "L2",
+        "second_layer_id": "L3"
+      }
+    ],
+    "fasteners": [
+      {
+        "fastener_id": "F1",
+        "kind": "bolt",
+        "material_family": "steel",
+        "material_designation": "example bolt steel",
+        "product_form": "bar",
+        "condition": "example",
+        "direction": "L",
+        "diameter": {
+          "value": 12.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_minor_area": null,
+        "edge_distances": [
+          {
+            "layer_id": "L1",
+            "edge_distance": {
+              "value": 24.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          },
+          {
+            "layer_id": "L2",
+            "edge_distance": {
+              "value": 24.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          },
+          {
+            "layer_id": "L3",
+            "edge_distance": {
+              "value": 24.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          }
+        ],
+        "shear_planes": [
+          {
+            "shear_plane_id": "P1",
+            "thread_in_shear_plane": false
+          },
+          {
+            "shear_plane_id": "P2",
+            "thread_in_shear_plane": false
+          }
+        ],
+        "hole_diameter": {
+          "value": 12.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_tensile_area": null,
+        "preload_max": null,
+        "joint_load_fraction": null,
+        "preload": null
+      },
+      {
+        "fastener_id": "F2",
+        "kind": "bolt",
+        "material_family": "steel",
+        "material_designation": "example bolt steel",
+        "product_form": "bar",
+        "condition": "example",
+        "direction": "L",
+        "diameter": {
+          "value": 12.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_minor_area": null,
+        "edge_distances": [
+          {
+            "layer_id": "L1",
+            "edge_distance": {
+              "value": 24.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          },
+          {
+            "layer_id": "L2",
+            "edge_distance": {
+              "value": 24.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          },
+          {
+            "layer_id": "L3",
+            "edge_distance": {
+              "value": 24.0,
+              "unit": "mm",
+              "provenance": "user_provided",
+              "confidence": 1.0,
+              "source": "example",
+              "warnings": []
+            },
+            "edge_normal_angle": null
+          }
+        ],
+        "shear_planes": [
+          {
+            "shear_plane_id": "P1",
+            "thread_in_shear_plane": false
+          },
+          {
+            "shear_plane_id": "P2",
+            "thread_in_shear_plane": false
+          }
+        ],
+        "hole_diameter": {
+          "value": 12.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_tensile_area": null,
+        "preload_max": null,
+        "joint_load_fraction": null,
+        "preload": null
+      }
+    ],
+    "design_temperature": {
+      "value": 293.15,
+      "unit": "K",
+      "provenance": "user_provided",
+      "confidence": 1.0,
+      "source": "example",
+      "warnings": []
+    },
+    "net_sections": [
+      {
+        "layer_id": "L1",
+        "geometry": "straight_row",
+        "tension_source": "fastener_load_sum",
+        "reduction_source": "authored",
+        "gross_width": {
+          "value": 48.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "holes_in_row": 1,
+        "net_area": null,
+        "tension_direction_angle": null,
+        "tension_load": null,
+        "reduction_factor": 0.9
+      },
+      {
+        "layer_id": "L2",
+        "geometry": "straight_row",
+        "tension_source": "fastener_load_sum",
+        "reduction_source": "authored",
+        "gross_width": {
+          "value": 48.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "holes_in_row": 1,
+        "net_area": null,
+        "tension_direction_angle": null,
+        "tension_load": null,
+        "reduction_factor": 0.9
+      },
+      {
+        "layer_id": "L3",
+        "geometry": "straight_row",
+        "tension_source": "fastener_load_sum",
+        "reduction_source": "authored",
+        "gross_width": {
+          "value": 48.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "holes_in_row": 1,
+        "net_area": null,
+        "tension_direction_angle": null,
+        "tension_load": null,
+        "reduction_factor": 0.9
+      }
+    ],
+    "heel_axes": [],
+    "preloaded_joint": {
+      "ultimate_to_limit_ratio": null,
+      "fitting_factor": null,
+      "separation_factor": null,
+      "slip_factor": null,
+      "yield_factor": null,
+      "require_separation": true,
+      "require_slip": true,
+      "require_yield": true,
+      "require_crushing": true,
+      "require_tightening": true
+    }
+  },
+  "legacy_import": null
+}

@@ -80,6 +80,7 @@ from jointbution.core import (
     UnitSystem,
     match_allowable,
 )
+from jointbution.examples import load_example
 from jointbution.io.allowable_library_json import load_allowable_library
 from jointbution.io.errors import NytxError
 from jointbution.io.project_json import load_nytx, save_nytx
@@ -2125,6 +2126,13 @@ class EditorSession:
         document = load_nytx(target)
         validate_document(document)
         self._adopt(document, target)
+
+    def open_example(self, name: str) -> None:
+        """Start a new project from a packaged example. It has no path yet."""
+
+        document = load_example(name)
+        validate_document(document)
+        self._adopt(document, None)
 
     def save_path(self, path: Path | str) -> None:
         """Atomically write the current document. Dirty/path update only after success."""

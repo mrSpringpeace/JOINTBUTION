@@ -54,6 +54,10 @@ change; older files are migrated when opened.
 - **No silent defaults** — a missing input leaves the check incomplete, and the
   joint cannot be reported as passed.
 - **Reports** — HTML, PDF and CSV, and a JSON report from the command line.
+- **Examples** — ten projects in *File → Examples*: worked examples of ECSS and
+  NASA documents, textbook cases and made-up joints. Each one states its source
+  and the expected result.
+- **Project files** — saved as `.nytx`, a readable JSON text.
 - **Import of older `.nyt` files** for load distribution. The strength values in
   them are kept, but not used as allowables.
 - **Units** — SI and imperial.

@@ -1,0 +1,286 @@
+{
+  "format": "jointbution.project",
+  "schema_version": 12,
+  "application_version": "2.42",
+  "project": {
+    "project_id": "example-ecss-9-5-3",
+    "name": "ECSS 9.5.3: eccentric load on six fasteners",
+    "part_designation": null,
+    "drawing_number": null,
+    "revision": null,
+    "notes": "Source: ECSS-E-HB-32-23A Rev.1, section 9.5.3, Figures 9-28 and 9-29. 20000 N and 10000 N act 75 mm from the centroid of six equal fasteners. The handbook gives 4134 N from the moment on b, c, d and e, and 1452 N on f and g. Fastener c is critical: the program shows Fx = 7204 N, Fy = -3118 N, |F| = 7850 N. The example calculates forces only.",
+    "unit_system": "si"
+  },
+  "input_revision": 0,
+  "embedded_library_snapshots": [],
+  "analysis_settings": {
+    "method_id": "r0",
+    "method_revision": "0.1"
+  },
+  "assessment_settings": {
+    "allowable_basis_mode": "single_value",
+    "required_statistical_basis": null,
+    "check_set": "public_nasa_mil",
+    "shear_out_length_rule": "edge_minus_radius"
+  },
+  "analysis_input": {
+    "fasteners": [
+      {
+        "fastener_id": "b",
+        "x": {
+          "value": -15.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 40.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "c",
+        "x": {
+          "value": 15.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 40.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "f",
+        "x": {
+          "value": -15.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 0.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "g",
+        "x": {
+          "value": 15.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 0.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "e",
+        "x": {
+          "value": -15.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": -40.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "d",
+        "x": {
+          "value": 15.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": -40.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      }
+    ],
+    "forces": [],
+    "free_moments": []
+  },
+  "load_cases": [
+    {
+      "case_id": "LC1",
+      "title": "",
+      "forces": [
+        {
+          "load_id": "H",
+          "fx": {
+            "value": 20000.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "fy": {
+            "value": 0.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "x": {
+            "value": 75.0,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "y": {
+            "value": 0.0,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          }
+        },
+        {
+          "load_id": "V",
+          "fx": {
+            "value": 0.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "fy": {
+            "value": -10000.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "x": {
+            "value": 75.0,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "y": {
+            "value": 0.0,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          }
+        }
+      ],
+      "free_moments": [],
+      "design_temperature": null,
+      "fastener_tensions": [],
+      "out_of_plane": null,
+      "net_section_tensions": []
+    }
+  ],
+  "load_combinations": [],
+  "assessment_input": null,
+  "legacy_import": null
+}

@@ -1,0 +1,153 @@
+{
+  "format": "jointbution.project",
+  "schema_version": 12,
+  "application_version": "2.42",
+  "project": {
+    "project_id": "example-unequal-stiffness",
+    "name": "Textbook: two fasteners of unequal stiffness",
+    "part_designation": null,
+    "drawing_number": null,
+    "revision": null,
+    "notes": "Closed-form check of the stiffness method. Stiffness 1000 and 3000 N/mm at x = -20 and +20 mm, so the stiffness centre is at x = +10 mm. The force of 8000 N acts there: by hand 1/4 = 2000 N and 3/4 = 6000 N, without rotation. Forces only.",
+    "unit_system": "si"
+  },
+  "input_revision": 0,
+  "embedded_library_snapshots": [],
+  "analysis_settings": {
+    "method_id": "r1_scalar_stiffness",
+    "method_revision": "0.1"
+  },
+  "assessment_settings": {
+    "allowable_basis_mode": "single_value",
+    "required_statistical_basis": null,
+    "check_set": "public_nasa_mil",
+    "shear_out_length_rule": "edge_minus_radius"
+  },
+  "analysis_input": {
+    "fasteners": [
+      {
+        "fastener_id": "F1",
+        "x": {
+          "value": -20.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 0.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": {
+          "value": 1000.0,
+          "unit": "N/mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        }
+      },
+      {
+        "fastener_id": "F2",
+        "x": {
+          "value": 20.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 0.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": {
+          "value": 3000.0,
+          "unit": "N/mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        }
+      }
+    ],
+    "forces": [],
+    "free_moments": []
+  },
+  "load_cases": [
+    {
+      "case_id": "LC1",
+      "title": "",
+      "forces": [
+        {
+          "load_id": "Fy",
+          "fx": {
+            "value": 0.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "fy": {
+            "value": 8000.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "x": {
+            "value": 10.0,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "y": {
+            "value": 0.0,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          }
+        }
+      ],
+      "free_moments": [],
+      "design_temperature": null,
+      "fastener_tensions": [],
+      "out_of_plane": null,
+      "net_section_tensions": []
+    }
+  ],
+  "load_combinations": [],
+  "assessment_input": null,
+  "legacy_import": null
+}

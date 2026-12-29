@@ -1,0 +1,568 @@
+{
+  "format": "jointbution.project",
+  "schema_version": 12,
+  "application_version": "2.42",
+  "project": {
+    "project_id": "example-ecss-9-5-2",
+    "name": "ECSS 9.5.2: net section with staggered holes",
+    "part_designation": null,
+    "drawing_number": null,
+    "revision": null,
+    "notes": "Source: ECSS-E-HB-32-23A Rev.1, section 9.5.2, Figure 9-27. Plate 100 x 12.5 mm, Ftu 427 MPa, holes 6 mm, 50 kN with the factor 1.4 = 70 kN. The handbook gives the path B-D, a hole area of 141 mm2, a net area of 1109 mm2 and a margin of 5.07. The program shows RF 6.09, that is a margin of 5.09; the handbook rounds. The handbook states no data for the other checks, so they stay incomplete and the joint has no verdict.",
+    "unit_system": "si"
+  },
+  "input_revision": 0,
+  "embedded_library_snapshots": [
+    {
+      "snapshot_id": "example-values",
+      "library_id": "jointbution-examples",
+      "library_revision": "1",
+      "content_sha256": "95d397c6aebf825d2b895d3d0ddbc25b983aa8041ef98f74a8a9d67867ed8378",
+      "allowables": [
+        {
+          "allowable_id": "ECSS 9.5.2 plate-Ftu",
+          "property": "Ftu",
+          "basis": "ultimate",
+          "value": {
+            "value": 427.0,
+            "unit": "MPa",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "ECSS 9.5.2 plate",
+            "product_form": "sheet",
+            "condition": "example",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.5,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 20.0,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "diameter_range": null,
+            "edge_distance_ratio": null,
+            "temperature_range": {
+              "minimum": {
+                "value": 277.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 323.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "example",
+                "warnings": []
+              }
+            },
+            "statistical_basis": null,
+            "joint_configuration": null,
+            "limitations": []
+          },
+          "source": {
+            "source_id": "ECSS-E-HB-32-23A-example",
+            "title": "ECSS-E-HB-32-23A Rev.1, Threaded fasteners handbook",
+            "revision": "Rev.1, 6 February 2023",
+            "locator": "worked examples of sections 7.14.1, 9.5.1 and 9.5.2",
+            "public_url": "https://ecss.nl/hbstms/ecss-e-hb-32-23a-rev-1-threaded-fasteners-handbook-6-february-2023/",
+            "scope": "Input values of a worked example.",
+            "limitations": [
+              "Not a design allowable."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "analysis_settings": {
+    "method_id": "r0",
+    "method_revision": "0.1"
+  },
+  "assessment_settings": {
+    "allowable_basis_mode": "single_value",
+    "required_statistical_basis": null,
+    "check_set": "public_nasa_mil",
+    "shear_out_length_rule": "edge_minus_radius"
+  },
+  "analysis_input": {
+    "fasteners": [
+      {
+        "fastener_id": "B",
+        "x": {
+          "value": 0.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 0.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "C",
+        "x": {
+          "value": 32.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 25.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "D",
+        "x": {
+          "value": 12.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 50.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "E",
+        "x": {
+          "value": 52.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "y": {
+          "value": 62.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      }
+    ],
+    "forces": [],
+    "free_moments": []
+  },
+  "load_cases": [
+    {
+      "case_id": "LC1",
+      "title": "",
+      "forces": [
+        {
+          "load_id": "F",
+          "fx": {
+            "value": 70000.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "fy": {
+            "value": 0.0,
+            "unit": "N",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "x": {
+            "value": 24.0,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          },
+          "y": {
+            "value": 34.25,
+            "unit": "mm",
+            "provenance": "user_provided",
+            "confidence": 1.0,
+            "source": "example",
+            "warnings": []
+          }
+        }
+      ],
+      "free_moments": [],
+      "design_temperature": null,
+      "fastener_tensions": [],
+      "out_of_plane": null,
+      "net_section_tensions": []
+    }
+  ],
+  "load_combinations": [],
+  "assessment_input": {
+    "members": [
+      {
+        "member_id": "Plate",
+        "material_family": "aluminium_alloy",
+        "material_designation": "ECSS 9.5.2 plate",
+        "product_form": "sheet",
+        "condition": "example",
+        "direction": "L"
+      },
+      {
+        "member_id": "Mating plate",
+        "material_family": "aluminium_alloy",
+        "material_designation": "ECSS 9.5.2 plate",
+        "product_form": "sheet",
+        "condition": "example",
+        "direction": "L"
+      }
+    ],
+    "stack_layers": [
+      {
+        "layer_id": "L1",
+        "member_id": "Plate",
+        "thickness": {
+          "value": 12.5,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        }
+      },
+      {
+        "layer_id": "L2",
+        "member_id": "Mating plate",
+        "thickness": {
+          "value": 12.5,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        }
+      }
+    ],
+    "shear_planes": [
+      {
+        "shear_plane_id": "P1",
+        "first_layer_id": "L1",
+        "second_layer_id": "L2"
+      }
+    ],
+    "fasteners": [
+      {
+        "fastener_id": "B",
+        "kind": "bolt",
+        "material_family": "steel",
+        "material_designation": "example bolt steel",
+        "product_form": "bar",
+        "condition": "example",
+        "direction": "L",
+        "diameter": {
+          "value": 6.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_minor_area": null,
+        "edge_distances": [],
+        "shear_planes": [
+          {
+            "shear_plane_id": "P1",
+            "thread_in_shear_plane": false
+          }
+        ],
+        "hole_diameter": {
+          "value": 6.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_tensile_area": null,
+        "preload_max": null,
+        "joint_load_fraction": null,
+        "preload": null
+      },
+      {
+        "fastener_id": "C",
+        "kind": "bolt",
+        "material_family": "steel",
+        "material_designation": "example bolt steel",
+        "product_form": "bar",
+        "condition": "example",
+        "direction": "L",
+        "diameter": {
+          "value": 6.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_minor_area": null,
+        "edge_distances": [],
+        "shear_planes": [
+          {
+            "shear_plane_id": "P1",
+            "thread_in_shear_plane": false
+          }
+        ],
+        "hole_diameter": {
+          "value": 6.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_tensile_area": null,
+        "preload_max": null,
+        "joint_load_fraction": null,
+        "preload": null
+      },
+      {
+        "fastener_id": "D",
+        "kind": "bolt",
+        "material_family": "steel",
+        "material_designation": "example bolt steel",
+        "product_form": "bar",
+        "condition": "example",
+        "direction": "L",
+        "diameter": {
+          "value": 6.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_minor_area": null,
+        "edge_distances": [],
+        "shear_planes": [
+          {
+            "shear_plane_id": "P1",
+            "thread_in_shear_plane": false
+          }
+        ],
+        "hole_diameter": {
+          "value": 6.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_tensile_area": null,
+        "preload_max": null,
+        "joint_load_fraction": null,
+        "preload": null
+      },
+      {
+        "fastener_id": "E",
+        "kind": "bolt",
+        "material_family": "steel",
+        "material_designation": "example bolt steel",
+        "product_form": "bar",
+        "condition": "example",
+        "direction": "L",
+        "diameter": {
+          "value": 6.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_minor_area": null,
+        "edge_distances": [],
+        "shear_planes": [
+          {
+            "shear_plane_id": "P1",
+            "thread_in_shear_plane": false
+          }
+        ],
+        "hole_diameter": {
+          "value": 6.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "thread_tensile_area": null,
+        "preload_max": null,
+        "joint_load_fraction": null,
+        "preload": null
+      }
+    ],
+    "design_temperature": {
+      "value": 293.15,
+      "unit": "K",
+      "provenance": "user_provided",
+      "confidence": 1.0,
+      "source": "example",
+      "warnings": []
+    },
+    "net_sections": [
+      {
+        "layer_id": "L1",
+        "geometry": "staggered_paths",
+        "tension_source": "authored",
+        "reduction_source": "authored",
+        "gross_width": {
+          "value": 100.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "holes_in_row": null,
+        "net_area": null,
+        "tension_direction_angle": {
+          "value": 0.0,
+          "unit": "deg",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "tension_load": {
+          "value": 70000.0,
+          "unit": "N",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "reduction_factor": 0.9
+      },
+      {
+        "layer_id": "L2",
+        "geometry": "staggered_paths",
+        "tension_source": "authored",
+        "reduction_source": "authored",
+        "gross_width": {
+          "value": 100.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "holes_in_row": null,
+        "net_area": null,
+        "tension_direction_angle": {
+          "value": 0.0,
+          "unit": "deg",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "tension_load": {
+          "value": 70000.0,
+          "unit": "N",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "example",
+          "warnings": []
+        },
+        "reduction_factor": 0.9
+      }
+    ],
+    "heel_axes": [],
+    "preloaded_joint": {
+      "ultimate_to_limit_ratio": null,
+      "fitting_factor": null,
+      "separation_factor": null,
+      "slip_factor": null,
+      "yield_factor": null,
+      "require_separation": true,
+      "require_slip": true,
+      "require_yield": true,
+      "require_crushing": true,
+      "require_tightening": true
+    }
+  },
+  "legacy_import": null
+}
