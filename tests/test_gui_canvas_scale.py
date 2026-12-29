@@ -1,22 +1,46 @@
-"""Scale numbers and fastener dimensions on the joint canvas."""
+"""Scale numbers, load names and coordinates on the joint canvas."""
 
 from __future__ import annotations
 
-import pytest
-from PySide6.QtWidgets import QApplication
+from pathlib import Path
 
+import pytest
+from PySide6.QtCore import QRectF
+from PySide6.QtGui import QAction
+from PySide6.QtWidgets import QApplication, QGraphicsSimpleTextItem, QToolBar
+
+from conftest import isolated_gui_preferences
 from jointbution.gui.canvas import CanvasFastener, CanvasForce, JointCanvas
-from jointbution.gui.canvas_scale import (
-    dimension_rows,
-    grid_step,
-    millimetres,
-    rows,
-    tick_values,
+from jointbution.gui.canvas_scale import grid_step, millimetres, tick_values
+from jointbution.gui.main_window import MainWindow
+
+CORNERS = (
+    CanvasFastener("F1", -25.0, 25.0),
+    CanvasFastener("F2", 25.0, 25.0),
+    CanvasFastener("F3", -25.0, -25.0),
+    CanvasFastener("F4", 25.0, -12.5),
 )
 
 
-def _width(text: str) -> float:
-    return 7.0 * len(text)
+def _labels(canvas: JointCanvas) -> dict[str, QRectF]:
+    """Text of every label with its place in viewport pixels."""
+
+    view = canvas.viewportTransform()
+    return {
+        item.text(): item.deviceTransform(view).mapRect(item.boundingRect())
+        for item in canvas.scene().items()
+        if isinstance(item, QGraphicsSimpleTextItem)
+    }
+
+
+def _shown(qapp: QApplication, *forces: CanvasForce, coordinates: bool = False) -> JointCanvas:
+    canvas = JointCanvas()
+    canvas.set_scene_data(CORNERS, forces, ())
+    canvas.set_show_coordinates(coordinates)
+    canvas.resize(500, 450)
+    canvas.show()
+    qapp.processEvents()
+    return canvas
 
 
 @pytest.mark.parametrize(
@@ -44,60 +68,8 @@ def test_numbers_have_no_trailing_zeros() -> None:
     ]
 
 
-def test_equal_coordinates_are_one_row() -> None:
-    assert rows([10.0, -10.0, 10.0 + 1e-9, -10.0]) == [-10.0, 10.0]
-
-
-def test_uneven_pitch_gives_the_chain_and_the_total() -> None:
-    assert dimension_rows([0.0, 20.0, 50.0, 0.0], 10.0, _width) == [
-        [(0.0, 20.0, "20"), (20.0, 50.0, "30")],
-        [(0.0, 50.0, "50")],
-    ]
-
-
-def test_two_rows_need_only_one_dimension() -> None:
-    assert dimension_rows([-25.0, 25.0, 25.0], 4.0, _width) == [[(-25.0, 25.0, "50")]]
-
-
-def test_one_row_has_no_dimension() -> None:
-    assert dimension_rows([5.0, 5.0], 4.0, _width) == []
-
-
-def test_crowded_chain_leaves_only_the_total() -> None:
-    crowded = dimension_rows([0.0, 1.0, 50.0], 10.0, _width)
-    assert crowded == [[(0.0, 50.0, "50")]]
-    assert len(dimension_rows([0.0, 1.0, 50.0], 40.0, _width)) == 2
-
-
-def test_fitted_view_keeps_the_dimensions_beside_the_scale(qapp: QApplication) -> None:
-    canvas = JointCanvas()
-    fasteners = tuple(
-        CanvasFastener(f"F{index}", x, y)
-        for index, (x, y) in enumerate(((-25.0, 25.0), (25.0, 25.0), (25.0, 0.0), (-25.0, -25.0)))
-    )
-    canvas.set_scene_data(fasteners, (CanvasForce("L1", 0.0, -100.0, 60.0, 0.0),), ())
-    canvas.resize(700, 600)
-    canvas.show()
-    qapp.processEvents()
-    corner = canvas.view_point(-25.0, -25.0)
-    radius_px = canvas.fastener_radius_mm() * canvas.transform().m11()
-    # Two rows of dimensions, 30 px and 50 px outside the fastener circle.
-    assert corner.x() - radius_px - 50.0 > 40.0
-    assert corner.y() + radius_px + 50.0 < canvas.viewport().height() - 20.0
-    right = canvas.view_point(60.0, 25.0)
-    assert right.x() < canvas.viewport().width()
-    assert right.y() > 0.0
-    canvas.close()
-
-
 def test_scale_follows_the_zoom(qapp: QApplication) -> None:
-    canvas = JointCanvas()
-    canvas.set_scene_data(
-        (CanvasFastener("F1", 0.0, 0.0), CanvasFastener("F2", 50.0, 40.0)), (), ()
-    )
-    canvas.resize(700, 600)
-    canvas.show()
-    qapp.processEvents()
+    canvas = _shown(qapp)
     fitted = grid_step(canvas.transform().m11())
     before = canvas.grab().toImage()
     canvas._user_view = True
@@ -106,3 +78,81 @@ def test_scale_follows_the_zoom(qapp: QApplication) -> None:
     assert grid_step(canvas.transform().m11()) < fitted
     assert canvas.grab().toImage() != before
     canvas.close()
+
+
+def test_loads_have_names_and_a_zero_load_has_none(qapp: QApplication) -> None:
+    canvas = _shown(
+        qapp, CanvasForce("L1", 0.0, -100.0, 40.0, 0.0), CanvasForce("L2", 0.0, 0.0, 0.0, 0.0)
+    )
+    labels = _labels(canvas)
+    assert set(labels) == {"+X", "+Y", "F1", "F2", "F3", "F4", "L1"}
+    # The load points down, so its name stands above the point where it acts.
+    start = canvas.view_point(40.0, 0.0)
+    assert labels["L1"].bottom() < start.y()
+    assert labels["L1"].center().x() == pytest.approx(start.x(), abs=1.0)
+    canvas.close()
+
+
+@pytest.mark.parametrize(
+    ("fx", "fy"), [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (1, -1)]
+)
+@pytest.mark.parametrize("coordinates", [False, True])
+def test_load_on_a_fastener_does_not_cover_its_name(
+    qapp: QApplication, fx: int, fy: int, coordinates: bool
+) -> None:
+    canvas = _shown(
+        qapp, CanvasForce("L1", 100.0 * fx, 100.0 * fy, 25.0, 25.0), coordinates=coordinates
+    )
+    labels = _labels(canvas)
+    load = next(rect for text, rect in labels.items() if text.startswith("L1"))
+    fastener = next(rect for text, rect in labels.items() if text.startswith("F2"))
+    assert not load.intersects(fastener)
+    canvas.close()
+
+
+def test_coordinates_are_shown_on_request_and_fit_in_the_view(qapp: QApplication) -> None:
+    load = CanvasForce("L1", 100.0, 0.0, -33.333333, 0.0)
+    canvas = _shown(qapp, load, coordinates=True)
+    labels = _labels(canvas)
+    assert set(labels) == {
+        "+X",
+        "+Y",
+        "F1\n[-25; 25]",
+        "F2\n[25; 25]",
+        "F3\n[-25; -25]",
+        "F4\n[25; -12.5]",
+        "L1\n[-33.333; 0]",
+    }
+    inside = QRectF(canvas.viewport().rect()).adjusted(40.0, 0.0, 0.0, -20.0)
+    assert all(inside.contains(rect) for rect in labels.values())
+    canvas.set_show_coordinates(False)
+    assert "L1" in _labels(canvas)
+    canvas.close()
+
+
+def test_coordinates_keep_a_zoomed_view(qapp: QApplication) -> None:
+    canvas = _shown(qapp)
+    canvas._user_view = True
+    canvas.scale(3.0, 3.0)
+    zoomed = canvas.transform()
+    canvas.set_show_coordinates(True)
+    assert canvas.transform() == zoomed
+    canvas.close()
+
+
+def test_toolbar_button_switches_the_coordinates(qapp: QApplication, tmp_path: Path) -> None:
+    window = MainWindow(preferences=isolated_gui_preferences(tmp_path))
+    action = window.findChild(QAction, "action_coordinates")
+    toolbar = window.findChild(QToolBar, "main_toolbar")
+    assert action is not None
+    assert toolbar is not None
+    assert action in toolbar.actions()
+    assert action.text() == "Show coordinates"
+    assert not action.isChecked()
+    window.canvas.set_scene_data(CORNERS, (), ())
+    action.trigger()
+    assert "F1\n[-25; 25]" in _labels(window.canvas)
+    action.trigger()
+    assert "F1" in _labels(window.canvas)
+    window._confirm_discard = lambda: True
+    window.close()

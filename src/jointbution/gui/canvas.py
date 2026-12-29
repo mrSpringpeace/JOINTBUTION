@@ -7,8 +7,8 @@ display preference: recoloring must not change zoom or authored scene data.
 The drawing fills the view until the user zooms or drags it. From then on a
 resize or an edit keeps their view; ``fit_to_view`` or a double click returns
 to the fitted one. Labels have a fixed size on screen, so they are anchored
-to a model point and shifted in pixels, never in millimetres. The scale and the
-dimensions between fasteners come from ``canvas_scale``.
+to a model point and shifted in pixels, never in millimetres. The scale comes
+from ``canvas_scale``.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from PySide6.QtCore import QLineF, QPointF, QRect, QRectF, Qt
+from PySide6.QtCore import QLineF, QMarginsF, QPointF, QRect, QRectF, QSizeF, Qt
 from PySide6.QtGui import (
     QColor,
     QFont,
@@ -36,20 +36,18 @@ from PySide6.QtWidgets import (
 )
 
 from jointbution.gui.canvas_scale import (
-    DIMENSION_ROOM_PX,
     RULER_BOTTOM_PX,
     RULER_LEFT_PX,
-    draw_dimensions,
     draw_scale,
     grid_step,
+    millimetres,
     tick_values,
 )
 from jointbution.gui.theme import GREY_COLORS, ThemeColors
 
-# Room for labels that stick out of the model bounds, in screen pixels.
+# Least room around the model bounds, in screen pixels. Longer labels get more.
 _FIT_MARGIN_PX = 26.0
-_LEFT_ROOM_PX = RULER_LEFT_PX + DIMENSION_ROOM_PX
-_BOTTOM_ROOM_PX = RULER_BOTTOM_PX + DIMENSION_ROOM_PX
+_LABEL_GAP_PX = 4.0
 
 
 @dataclass(frozen=True, slots=True)
@@ -103,6 +101,8 @@ class JointCanvas(QGraphicsView):
         self._results: tuple[CanvasResultArrow, ...] = ()
         self._label_font = QFont("Segoe UI", 8)
         self._arrow_bounds = QRectF()
+        self._room = self._least_room()
+        self._show_coordinates = False
 
     def apply_theme(self, colors: ThemeColors) -> None:
         """Recolor the current scene without touching zoom or project data.
@@ -125,6 +125,12 @@ class JointCanvas(QGraphicsView):
         self._results = results
         self._rebuild(preserve_view=self._user_view)
 
+    def set_show_coordinates(self, shown: bool) -> None:
+        """Write X and Y in mm under the name of every fastener and load."""
+
+        self._show_coordinates = shown
+        self._rebuild(preserve_view=self._user_view)
+
     def fit_to_view(self) -> None:
         """Show the whole joint and follow later resizes again."""
 
@@ -133,8 +139,9 @@ class JointCanvas(QGraphicsView):
 
     def _fit(self) -> None:
         rect = self._scene.sceneRect()
-        width = self.viewport().width() - _LEFT_ROOM_PX - _FIT_MARGIN_PX
-        height = self.viewport().height() - _BOTTOM_ROOM_PX - _FIT_MARGIN_PX
+        room = self._room
+        width = self.viewport().width() - room.left() - room.right()
+        height = self.viewport().height() - room.top() - room.bottom()
         if rect.isEmpty() or width <= 0.0 or height <= 0.0:
             return
         factor = min(width / rect.width(), height / rect.height())
@@ -143,17 +150,26 @@ class JointCanvas(QGraphicsView):
         self.centerOn(self.sceneRect().center())
 
     def _reserve_room(self) -> None:
-        """Extend the visible area by the room for the scale and the dimensions."""
+        """Extend the visible area by the room for the scale and the labels."""
 
         factor = self.transform().m11()
         # One pixel less than the fit leaves free, so no scroll bar appears.
         self.setSceneRect(
             self._scene.sceneRect().adjusted(
-                -(_LEFT_ROOM_PX - 1.0) / factor,
-                -(_FIT_MARGIN_PX - 1.0) / factor,
-                (_FIT_MARGIN_PX - 1.0) / factor,
-                (_BOTTOM_ROOM_PX - 1.0) / factor,
+                -(self._room.left() - 1.0) / factor,
+                -(self._room.top() - 1.0) / factor,
+                (self._room.right() - 1.0) / factor,
+                (self._room.bottom() - 1.0) / factor,
             )
+        )
+
+    @staticmethod
+    def _least_room() -> QMarginsF:
+        return QMarginsF(
+            RULER_LEFT_PX + _FIT_MARGIN_PX,
+            _FIT_MARGIN_PX,
+            _FIT_MARGIN_PX,
+            RULER_BOTTOM_PX + _FIT_MARGIN_PX,
         )
 
     def view_point(self, x_mm: float, y_mm: float) -> QPointF:
@@ -187,15 +203,6 @@ class JointCanvas(QGraphicsView):
         seen = inverse.mapRect(view)
         painter.save()
         painter.resetTransform()
-        draw_dimensions(
-            painter,
-            [QPointF(fastener.x_mm, fastener.y_mm) for fastener in self._fasteners],
-            self.fastener_radius_mm() * pixels_per_mm,
-            pixels_per_mm,
-            self.view_point,
-            self._colors,
-            self._label_font,
-        )
         draw_scale(
             painter,
             view,
@@ -262,6 +269,7 @@ class JointCanvas(QGraphicsView):
         self._scene.clear()
         bounds = self.bounding_rect_mm()
         self._arrow_bounds = QRectF()
+        self._room = self._least_room()
         self._draw_axes(bounds)
         max_load = self._max_arrow_magnitude()
         arrow_span = max(bounds.width(), bounds.height()) * 0.22
@@ -288,6 +296,8 @@ class JointCanvas(QGraphicsView):
         radius = self.fastener_radius_mm()
         for fastener in self._fasteners:
             self._draw_fastener(fastener, radius)
+        for force in self._forces:
+            self._label_force(force, radius)
         scene_rect = QRectF(
             bounds.left(),
             -bounds.bottom(),
@@ -323,8 +333,8 @@ class JointCanvas(QGraphicsView):
         self._scene.addLine(x0, 0.0, x1, 0.0, pen)
         self._scene.addLine(0.0, -y0, 0.0, -y1, pen)
         # Beside the axis ends: X below its line, Y right of its line.
-        self._add_label(x1, 0.0, "+X", dx_px=-20.0, dy_px=3.0)
-        self._add_label(0.0, -y1, "+Y", dx_px=5.0, dy_px=-2.0)
+        self._add_label(x1, 0.0, "+X", dx_px=-20.0, dy_px=3.0, color=self._colors.axis)
+        self._add_label(0.0, -y1, "+Y", dx_px=5.0, dy_px=-2.0, color=self._colors.axis)
 
     def _draw_fastener(self, fastener: CanvasFastener, radius: float) -> None:
         point = _scene_point(fastener.x_mm, fastener.y_mm)
@@ -342,8 +352,63 @@ class JointCanvas(QGraphicsView):
         self._scene.addLine(point.x() - radius, point.y(), point.x() + radius, point.y(), pen)
         self._scene.addLine(point.x(), point.y() - radius, point.x(), point.y() + radius, pen)
         self._add_label(
-            point.x() + radius, point.y() + radius, fastener.fastener_id, dx_px=2.0, dy_px=-2.0
+            point.x() + radius,
+            point.y() + radius,
+            self._label_text(fastener.fastener_id, fastener.x_mm, fastener.y_mm),
+            dx_px=2.0,
+            dy_px=-2.0,
         )
+
+    def _label_text(self, name: str, x_mm: float, y_mm: float) -> str:
+        if not self._show_coordinates:
+            return name
+        return f"{name}\n[{millimetres(x_mm)}; {millimetres(y_mm)}]"
+
+    def _label_force(self, force: CanvasForce, radius: float) -> None:
+        """Name a load behind the start of its arrow, where the load acts.
+
+        A zero load has no arrow and no name.
+        """
+
+        magnitude = math.hypot(force.fx_n, force.fy_n)
+        if magnitude == 0.0 or not math.isfinite(magnitude):
+            return
+        point = _scene_point(force.x_mm, force.y_mm)
+        text = self._label_text(force.load_id, force.x_mm, force.y_mm)
+        size = self._text_size(text)
+        on_fastener = any(
+            math.hypot(item.x_mm - force.x_mm, item.y_mm - force.y_mm) < radius
+            for item in self._fasteners
+        )
+        if on_fastener:
+            # The fastener has its name below right. The load goes above the symbol,
+            # to the side that its arrow does not point to.
+            on_right = force.fx_n < 0.0
+            self._add_label(
+                point.x() + (radius if on_right else -radius),
+                point.y() - radius,
+                text,
+                dx_px=2.0 if on_right else -size.width() - 2.0,
+                dy_px=-size.height(),
+                color=self._colors.force,
+            )
+            return
+        # Away from the arrow, in scene directions (+y is down).
+        away_x = -force.fx_n / magnitude
+        away_y = force.fy_n / magnitude
+        self._add_label(
+            point.x(),
+            point.y(),
+            text,
+            dx_px=away_x * (0.5 * size.width() + _LABEL_GAP_PX) - 0.5 * size.width(),
+            dy_px=away_y * (0.5 * size.height() + _LABEL_GAP_PX) - 0.5 * size.height(),
+            color=self._colors.force,
+        )
+
+    def _text_size(self, text: str) -> QSizeF:
+        item = QGraphicsSimpleTextItem(text)
+        item.setFont(self._label_font)
+        return item.boundingRect().size()
 
     def _draw_arrow(
         self,
@@ -394,14 +459,21 @@ class JointCanvas(QGraphicsView):
         *,
         dx_px: float,
         dy_px: float,
+        color: str | None = None,
     ) -> None:
         """Put text at a scene point, shifted by screen pixels."""
 
         item = QGraphicsSimpleTextItem(text)
         item.setFont(self._label_font)
-        brush = self._colors.axis if text in {"+X", "+Y"} else self._colors.fastener
-        item.setBrush(QColor(brush))
+        item.setBrush(QColor(color or self._colors.fastener))
         item.setPos(x_scene, y_scene)
         item.setFlag(QGraphicsSimpleTextItem.GraphicsItemFlag.ItemIgnoresTransformations, True)
         item.setTransform(QTransform.fromTranslate(dx_px, dy_px))
         self._scene.addItem(item)
+        size = item.boundingRect().size()
+        self._room = QMarginsF(
+            max(self._room.left(), RULER_LEFT_PX - dx_px),
+            max(self._room.top(), -dy_px),
+            max(self._room.right(), dx_px + size.width()),
+            max(self._room.bottom(), RULER_BOTTOM_PX + dy_px + size.height()),
+        )

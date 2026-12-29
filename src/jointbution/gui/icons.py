@@ -24,6 +24,7 @@ ICON_NAMES = (
     "members",
     "allowables",
     "fit",
+    "coordinates",
 )
 
 
@@ -101,6 +102,13 @@ def _draw(painter: QPainter, name: str, tint: QColor) -> None:
         _line(painter, (15, 4), (20, 4), (20, 9))
         _line(painter, (20, 15), (20, 20), (15, 20))
         _line(painter, (9, 20), (4, 20), (4, 15))
+    elif name == "coordinates":
+        _line(painter, (4, 4), (4, 20), (20, 20))
+        painter.setBrush(tint)
+        painter.drawEllipse(QPointF(15.5, 8.5), 2.6, 2.6)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        _line(painter, (7, 8.5), (10, 8.5))
+        _line(painter, (15.5, 14), (15.5, 17))
     else:
         raise ValueError(f"Unknown icon {name!r}.")
 

@@ -429,6 +429,10 @@ class MainWindow(QMainWindow):
         self.action_fit = QAction(self)
         self.action_fit.setObjectName("action_fit")
         self.action_fit.triggered.connect(self._on_fit)
+        self.action_coordinates = QAction(self)
+        self.action_coordinates.setObjectName("action_coordinates")
+        self.action_coordinates.setCheckable(True)
+        self.action_coordinates.toggled.connect(self._on_coordinates)
         self.action_edit_allowables = QAction(self)
         self.action_edit_allowables.setObjectName("action_edit_allowables")
         self.action_edit_allowables.triggered.connect(self._on_edit_allowables)
@@ -501,6 +505,7 @@ class MainWindow(QMainWindow):
         self._menu_edit.addAction(self.action_redo)
         self._menu_edit.addSeparator()
         self._menu_edit.addAction(self.action_fit)
+        self._menu_edit.addAction(self.action_coordinates)
         self._menu_analysis = self.menuBar().addMenu("")
         self._menu_analysis.setObjectName("menu_analysis")
         self._menu_analysis.addAction(self.action_edit_load_sets)
@@ -535,7 +540,12 @@ class MainWindow(QMainWindow):
         for action in (self.action_new, self.action_open, self.action_save):
             toolbar.addAction(action)
         toolbar.addSeparator()
-        for action in (self.action_undo, self.action_redo, self.action_fit):
+        for action in (
+            self.action_undo,
+            self.action_redo,
+            self.action_fit,
+            self.action_coordinates,
+        ):
             toolbar.addAction(action)
         toolbar.addSeparator()
         self._load_set_label = QLabel()
@@ -889,6 +899,7 @@ class MainWindow(QMainWindow):
         self.action_undo.setText(self._tr("gui.action.undo"))
         self.action_redo.setText(self._tr("gui.action.redo"))
         self.action_fit.setText(self._tr("gui.action.fit"))
+        self.action_coordinates.setText(self._tr("gui.action.coordinates"))
         self.action_run.setText(self._tr("gui.action.run"))
         self._run_button.setText(self._tr("gui.button.run"))
         self._load_set_label.setText(self._tr("gui.label.load_set"))
@@ -1136,6 +1147,9 @@ class MainWindow(QMainWindow):
 
     def _on_fit(self) -> None:
         self.canvas.fit_to_view()
+
+    def _on_coordinates(self, shown: bool) -> None:
+        self.canvas.set_show_coordinates(shown)
 
     def _show_assessment_view(self, index: int) -> None:
         """0 is the envelope over all load sets, 1 the selected load set."""
@@ -2098,6 +2112,7 @@ class MainWindow(QMainWindow):
             ("undo", self.action_undo),
             ("redo", self.action_redo),
             ("fit", self.action_fit),
+            ("coordinates", self.action_coordinates),
         )
         for name, target in targets:
             target.setIcon(

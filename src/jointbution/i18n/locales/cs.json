@@ -37,6 +37,7 @@
   "cli.report.error.unwritable_target": "Protokol se nepodařilo zapsat.",
   "cli.report.ok": "Protokol zapsán.",
   "cli.validate.ok": "V pořádku",
+  "gui.action.coordinates": "Zobrazit souřadnice",
   "gui.action.edit_allowables": "Dovolené hodnoty…",
   "gui.action.edit_load_sets": "Zatěžovací stavy a kombinace…",
   "gui.action.edit_preload": "Předepjatý šroub…",

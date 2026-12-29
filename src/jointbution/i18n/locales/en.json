@@ -37,6 +37,7 @@
   "cli.report.error.unwritable_target": "The report could not be written.",
   "cli.report.ok": "Report written.",
   "cli.validate.ok": "OK",
+  "gui.action.coordinates": "Show coordinates",
   "gui.action.edit_allowables": "Allowables…",
   "gui.action.edit_load_sets": "Load cases and combinations…",
   "gui.action.edit_preload": "Bolt preload checks…",
