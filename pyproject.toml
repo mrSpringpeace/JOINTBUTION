@@ -58,3 +58,8 @@ python_version = "3.13"
 strict = true
 mypy_path = "src"
 packages = ["jointbution"]
+
+[[tool.mypy.overrides]]
+# Needed only to typeset the manuals; the checks must run without it.
+module = "typst"
+ignore_missing_imports = true
