@@ -2,43 +2,63 @@
 
 **Desktop application for load distribution in fastener groups and strength
 checks of riveted, bolted and stud joints** in aluminium alloy and steel
-structures.
+structures. It gives the force in every fastener and a reserve factor for every
+check, and names the governing load case.
 
-Python 3.13 · PySide6 · NumPy · Pint. The window and reports are in English and
-Czech; the technical documentation is in Czech.
+Python 3.13 · PySide6 · NumPy · Pint.
 
-Version **2.42**, in development. The project file format may still change; older
-files are migrated when opened.
+Current version: **2.42**, in development. The project file format may still
+change; older files are migrated when opened.
 
-> ### Disclaimer
+[![Discord](https://img.shields.io/badge/Discord-join%20the%20chat-5865F2?logo=discord&logoColor=white)](https://discord.gg/qHYEwrkfWm)
+
+> ⚠️ This repository is **read-only**. Issues are welcome, but external pull
+> requests are not accepted at this time.
+>
+> 💬 Questions, feedback or ideas? Join the
+> [Discord server](https://discord.gg/qHYEwrkfWm), shared with BEAMER.
+
+![JOINTBUTION 2.42 – riveted lap joint under an eccentric load: loads, forces in the rivets and the joint checks](assets/screenshot.png)
+
+> ### ⚠️ Disclaimer
 >
 > JOINTBUTION is an **engineering aid**, not a certified design tool. It is
 > provided **as is**, without any warranty (see [LICENSE](LICENSE)). Results may
 > contain errors and are not a proof of strength. **Always verify any result with
 > an independent method** before using it in design, analysis or certification.
+> The authors accept no responsibility for decisions made on the basis of its
+> output.
 
-## What it does
+---
 
-- **Load distribution** in a planar fastener group: a rigid group with relative
-  weights, or connectors with a stated stiffness in N/mm.
-- **Load cases and combinations** with free factors, and an envelope that names
-  the lowest reserve factor and the governing case of every check.
-- **Joint checks**:
-  - fastener shear, tension and shear-tension interaction (NASA-STD-5020B),
-  - member bearing (MIL-HDBK-5J, ECSS-E-HB-32-23A),
-  - edge shear-out and net-section tension (ECSS-E-HB-32-23A).
-- **Preloaded bolts**: separation, slip, bolt yield, crushing under the head and
+## Features
+
+- **Load distribution** — planar fastener group under in-plane forces and
+  moments: a rigid group with relative weights, or connectors with a stated
+  stiffness in N/mm, which also gives displacements.
+- **Load cases, combinations & envelope** — combinations with free factors, and
+  an envelope that names the lowest **reserve factor (RF)** and the governing
+  case of every check.
+- **Fastener checks** — shear, tension and shear-tension interaction
+  (NASA-STD-5020B).
+- **Member checks** — bearing (MIL-HDBK-5J, ECSS-E-HB-32-23A), edge shear-out
+  and net-section tension (ECSS-E-HB-32-23A).
+- **Preloaded bolts** — separation, slip, bolt yield, crushing under the head and
   stress at tightening. The preload is given by force and scatter, or by torque
   and friction. This is not a proof to EN 17976 or VDI 2230.
-- **Material library** transcribed from MIL-HDBK-5J, and import of your own.
+- **Material library** — sheet, strip, plate and tubing values transcribed from
+  MIL-HDBK-5J, and import of your own library.
+- **No silent defaults** — a missing input leaves the check incomplete, and the
+  joint cannot be reported as passed.
+- **Reports** — HTML, PDF and CSV, and a JSON report from the command line.
 - **Import of older `.nyt` files** for load distribution. The strength values in
   them are kept, but not used as allowables.
-- **Reports** in HTML, PDF and CSV, and a JSON report from the command line.
-- SI and imperial units.
+- **Units** — SI and imperial.
+- **Bilingual UI** — English / Czech, with light, grey and dark themes.
 
-A missing input is never replaced by a default: the check stays incomplete and
-cannot be reported as passed. Loads are ultimate loads. Bolt bending and fatigue
-are not assessed.
+Loads are entered as ultimate loads. Bolt bending and fatigue are not assessed.
+
+---
 
 ## Installation (from source)
 
@@ -76,10 +96,27 @@ the verdict is inside the report.
 - [material library](libraries/README.md)
 - [rules for the code](AGENTS.md)
 
+---
+
+## How it works (short)
+
+The joined parts are taken as rigid in the plane of the joint. The load is moved
+to the center of the fastener group; each fastener then carries a share of the
+force and of the moment according to its weight or stiffness, and the two parts
+are added as vectors. The checks compare these forces with the allowable values
+of the fastener and of each sheet: RF is the number that multiplies the load up
+to the limit, so RF ≥ 1 means the check passes.
+
 ## Tests
 
+The tests compare the results with worked examples from the public handbooks,
+hand calculations, and general properties such as equilibrium, rotation of the
+joint and a change of units. The cases are listed in
+[validation](docs/VALIDACE_A_PLAN.md).
+
+
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q --basetemp .pytest_tmp\full
+.\.venv\Scripts\python.exe -m pytest -q --basetemp .pytest_tmp
 .\.venv\Scripts\python.exe -m ruff check src tests tools
 .\.venv\Scripts\python.exe -m mypy --strict src tools
 ```

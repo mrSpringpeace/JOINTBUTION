@@ -90,6 +90,8 @@ BINARY_EXTENSIONS = {
 }
 PROTECTED_ARTIFACT_EXTENSIONS = {".bmp", ".nyt", ".nytx", ".out"}
 SYNTHETIC_FIXTURE_DIR = Path("tests") / "fixtures" / "synthetic"
+# Lists the reviewed images: file name, SHA-256, source and license.
+IMAGE_MANIFEST = Path("assets") / "manifest.json"
 
 def _windows_abs_path_regex() -> re.Pattern[str]:
     """Build the path pattern at runtime so this file is not a self-hit.
@@ -387,6 +389,26 @@ def scan_internal_only(root: Path) -> list[Finding]:
     return findings
 
 
+def _is_listed_image(root: Path, relative: Path) -> bool:
+    """True for a PNG in ``assets`` whose bytes match its manifest record.
+
+    A person looks at an image before it is listed, because the scan cannot read
+    text inside it. A changed image has another SHA-256 and is refused again.
+    """
+
+    if relative.parent != IMAGE_MANIFEST.parent or relative.suffix.lower() != ".png":
+        return False
+    try:
+        manifest = json.loads((root / IMAGE_MANIFEST).read_text(encoding="utf-8"))
+        record = manifest[relative.name]
+        listed_hash = record["sha256"]
+        described = bool(record["source"]) and bool(record["license"])
+        actual_hash = hashlib.sha256((root / relative).read_bytes()).hexdigest()
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+    return described and listed_hash == actual_hash
+
+
 def scan_tree(root: Path, denylist_path: Path | None = None) -> list[Finding]:
     """Scan ``root`` and return findings. Raises if configuration is unusable."""
 
@@ -413,6 +435,8 @@ def scan_tree(root: Path, denylist_path: Path | None = None) -> list[Finding]:
             )
             continue
         if suffix in BINARY_EXTENSIONS:
+            if _is_listed_image(resolved_root, relative):
+                continue
             _add(
                 findings,
                 "BINARY",

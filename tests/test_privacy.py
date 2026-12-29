@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import sys
@@ -96,6 +97,41 @@ def test_only_the_license_texts_may_hold_addresses(tmp_path: Path) -> None:
         "docs/THIRD_PARTY_LICENSES.txt"
     ]
     assert len(_kinds(findings, "WINDOWS_PATH")) == 2
+
+
+def test_only_an_unchanged_listed_image_is_accepted(tmp_path: Path) -> None:
+    scrub = _load_scrub()
+    assets = tmp_path / "assets"
+    assets.mkdir()
+    image = b"\x89PNG synthetic image"
+    record = {
+        "sha256": hashlib.sha256(image).hexdigest(),
+        "source": "synthetic",
+        "license": "Apache-2.0",
+    }
+    names = ("listed.png", "changed.png", "no_license.png", "unlisted.png", "listed.pdf")
+    for name in names:
+        (assets / name).write_bytes(image)
+    (assets / "changed.png").write_bytes(image + b"!")
+    (tmp_path / "listed.png").write_bytes(image)
+    manifest = {
+        "listed.png": record,
+        "changed.png": record,
+        "no_license.png": {**record, "license": ""},
+        "listed.pdf": record,
+    }
+    (assets / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    refused = [item.relative_path for item in _kinds(scrub.scan_tree(tmp_path), "BINARY")]
+    assert refused == [
+        "assets/changed.png",
+        "assets/listed.pdf",
+        "assets/no_license.png",
+        "assets/unlisted.png",
+        "listed.png",
+    ]
+    (assets / "manifest.json").unlink()
+    refused = [item.relative_path for item in _kinds(scrub.scan_tree(tmp_path), "BINARY")]
+    assert "assets/listed.png" in refused
 
 
 def test_detects_protected_local_source_reference(tmp_path: Path) -> None:
