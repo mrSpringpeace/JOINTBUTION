@@ -7,7 +7,8 @@ display preference: recoloring must not change zoom or authored scene data.
 The drawing fills the view until the user zooms or drags it. From then on a
 resize or an edit keeps their view; ``fit_to_view`` or a double click returns
 to the fitted one. Labels have a fixed size on screen, so they are anchored
-to a model point and shifted in pixels, never in millimetres.
+to a model point and shifted in pixels, never in millimetres. The scale and the
+dimensions between fasteners come from ``canvas_scale``.
 """
 
 from __future__ import annotations
@@ -15,7 +16,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from PySide6.QtCore import QLineF, QPointF, QRectF, Qt
+from PySide6.QtCore import QLineF, QPointF, QRect, QRectF, Qt
 from PySide6.QtGui import (
     QColor,
     QFont,
@@ -34,10 +35,21 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from jointbution.gui.canvas_scale import (
+    DIMENSION_ROOM_PX,
+    RULER_BOTTOM_PX,
+    RULER_LEFT_PX,
+    draw_dimensions,
+    draw_scale,
+    grid_step,
+    tick_values,
+)
 from jointbution.gui.theme import GREY_COLORS, ThemeColors
 
 # Room for labels that stick out of the model bounds, in screen pixels.
 _FIT_MARGIN_PX = 26.0
+_LEFT_ROOM_PX = RULER_LEFT_PX + DIMENSION_ROOM_PX
+_BOTTOM_ROOM_PX = RULER_BOTTOM_PX + DIMENSION_ROOM_PX
 
 
 @dataclass(frozen=True, slots=True)
@@ -81,6 +93,8 @@ class JointCanvas(QGraphicsView):
         self.setDragMode(QGraphicsView.DragMode.ScrollHandDrag)
         self.setTransformationAnchor(QGraphicsView.ViewportAnchor.AnchorUnderMouse)
         self.setResizeAnchor(QGraphicsView.ViewportAnchor.AnchorViewCenter)
+        # The scale stays in place, so a drag must repaint more than the moved strip.
+        self.setViewportUpdateMode(QGraphicsView.ViewportUpdateMode.FullViewportUpdate)
         self._colors = GREY_COLORS
         self._user_view = False
         self.setBackgroundBrush(QColor(self._colors.canvas_background))
@@ -119,13 +133,79 @@ class JointCanvas(QGraphicsView):
 
     def _fit(self) -> None:
         rect = self._scene.sceneRect()
-        width = self.viewport().width() - 2.0 * _FIT_MARGIN_PX
-        height = self.viewport().height() - 2.0 * _FIT_MARGIN_PX
+        width = self.viewport().width() - _LEFT_ROOM_PX - _FIT_MARGIN_PX
+        height = self.viewport().height() - _BOTTOM_ROOM_PX - _FIT_MARGIN_PX
         if rect.isEmpty() or width <= 0.0 or height <= 0.0:
             return
         factor = min(width / rect.width(), height / rect.height())
         self.setTransform(QTransform.fromScale(factor, factor))
-        self.centerOn(rect.center())
+        self._reserve_room()
+        self.centerOn(self.sceneRect().center())
+
+    def _reserve_room(self) -> None:
+        """Extend the visible area by the room for the scale and the dimensions."""
+
+        factor = self.transform().m11()
+        # One pixel less than the fit leaves free, so no scroll bar appears.
+        self.setSceneRect(
+            self._scene.sceneRect().adjusted(
+                -(_LEFT_ROOM_PX - 1.0) / factor,
+                -(_FIT_MARGIN_PX - 1.0) / factor,
+                (_FIT_MARGIN_PX - 1.0) / factor,
+                (_BOTTOM_ROOM_PX - 1.0) / factor,
+            )
+        )
+
+    def view_point(self, x_mm: float, y_mm: float) -> QPointF:
+        """Model point in viewport pixels, not rounded."""
+
+        return self.viewportTransform().map(_scene_point(x_mm, y_mm))
+
+    def fastener_radius_mm(self) -> float:
+        """Radius of the drawn symbol. It is not the hole or shank size."""
+
+        bounds = self.bounding_rect_mm()
+        return max(1.6, 0.03 * max(bounds.width(), bounds.height()))
+
+    def drawBackground(self, painter: QPainter, rect: QRectF | QRect) -> None:
+        super().drawBackground(painter, rect)
+        area = QRectF(rect)
+        step = grid_step(self.transform().m11())
+        pen = QPen(QColor(self._colors.grid))
+        pen.setWidthF(0.0)
+        painter.setPen(pen)
+        for x in tick_values(area.left(), area.right(), step):
+            painter.drawLine(QLineF(x, area.top(), x, area.bottom()))
+        for y in tick_values(area.top(), area.bottom(), step):
+            painter.drawLine(QLineF(area.left(), y, area.right(), y))
+
+    def drawForeground(self, painter: QPainter, rect: QRectF | QRect) -> None:
+        super().drawForeground(painter, rect)
+        pixels_per_mm = self.transform().m11()
+        view = QRectF(self.viewport().rect())
+        inverse, _ = self.viewportTransform().inverted()
+        seen = inverse.mapRect(view)
+        painter.save()
+        painter.resetTransform()
+        draw_dimensions(
+            painter,
+            [QPointF(fastener.x_mm, fastener.y_mm) for fastener in self._fasteners],
+            self.fastener_radius_mm() * pixels_per_mm,
+            pixels_per_mm,
+            self.view_point,
+            self._colors,
+            self._label_font,
+        )
+        draw_scale(
+            painter,
+            view,
+            QRectF(seen.left(), -seen.bottom(), seen.width(), seen.height()),
+            grid_step(pixels_per_mm),
+            self.view_point,
+            self._colors,
+            self._label_font,
+        )
+        painter.restore()
 
     def resizeEvent(self, event: QResizeEvent) -> None:
         super().resizeEvent(event)
@@ -182,7 +262,6 @@ class JointCanvas(QGraphicsView):
         self._scene.clear()
         bounds = self.bounding_rect_mm()
         self._arrow_bounds = QRectF()
-        self._draw_grid(bounds)
         self._draw_axes(bounds)
         max_load = self._max_arrow_magnitude()
         arrow_span = max(bounds.width(), bounds.height()) * 0.22
@@ -206,7 +285,7 @@ class JointCanvas(QGraphicsView):
                 max_load,
                 arrow_span,
             )
-        radius = max(1.6, 0.03 * max(bounds.width(), bounds.height()))
+        radius = self.fastener_radius_mm()
         for fastener in self._fasteners:
             self._draw_fastener(fastener, radius)
         scene_rect = QRectF(
@@ -219,6 +298,7 @@ class JointCanvas(QGraphicsView):
         self._scene.setSceneRect(scene_rect.united(self._arrow_bounds))
         if preserve_view:
             self.setTransform(view_transform)
+            self._reserve_room()
             self.horizontalScrollBar().setValue(horizontal)
             self.verticalScrollBar().setValue(vertical)
             return
@@ -245,19 +325,6 @@ class JointCanvas(QGraphicsView):
         # Beside the axis ends: X below its line, Y right of its line.
         self._add_label(x1, 0.0, "+X", dx_px=-20.0, dy_px=3.0)
         self._add_label(0.0, -y1, "+Y", dx_px=5.0, dy_px=-2.0)
-
-    def _draw_grid(self, bounds: QRectF) -> None:
-        """Lines at a round spacing of about a tenth of the drawing."""
-
-        raw = max(bounds.width(), bounds.height()) / 10.0
-        decade = 10.0 ** math.floor(math.log10(raw))
-        step = next(size * decade for size in (1.0, 2.0, 5.0, 10.0) if size * decade >= raw)
-        pen = QPen(QColor(self._colors.grid))
-        pen.setWidthF(0.0)
-        for index in range(math.ceil(bounds.left() / step), math.floor(bounds.right() / step) + 1):
-            self._scene.addLine(index * step, -bounds.top(), index * step, -bounds.bottom(), pen)
-        for index in range(math.ceil(bounds.top() / step), math.floor(bounds.bottom() / step) + 1):
-            self._scene.addLine(bounds.left(), -index * step, bounds.right(), -index * step, pen)
 
     def _draw_fastener(self, fastener: CanvasFastener, radius: float) -> None:
         point = _scene_point(fastener.x_mm, fastener.y_mm)

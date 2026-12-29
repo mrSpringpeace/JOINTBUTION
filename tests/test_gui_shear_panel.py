@@ -175,12 +175,13 @@ def test_accepted_double_shear_then_edit_never_shows_a_stale_panel(
     assert force_table is not None
     assert cs_action is not None
     assert en_action is not None
-    # The assessment is the first tab; forces and their identity share the second.
+    # Forces and their identity share the first tab; the assessment is the second.
     tabs = window.findChild(QTabWidget, "right_tabs")
     assert tabs is not None
-    assert tabs.widget(0) is shear_group.parentWidget()
-    assert tabs.widget(1) is result_group.parentWidget()
+    assert tabs.widget(1) is shear_group.parentWidget()
+    assert tabs.widget(0) is result_group.parentWidget()
     assert result_group.parentWidget() is summary_group.parentWidget()
+    assert [tabs.tabText(index) for index in range(2)] == ["Forces", "Assessment (RF)"]
     assert tabs.currentIndex() == 0
     assert shear.rowCount() == 0
     assert summary.text() == "No accepted result"

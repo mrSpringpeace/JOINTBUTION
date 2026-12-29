@@ -809,8 +809,8 @@ class MainWindow(QMainWindow):
 
         self._right_tabs = QTabWidget()
         self._right_tabs.setObjectName("right_tabs")
-        self._right_tabs.addTab(assessment_page, "")
         self._right_tabs.addTab(forces_page, "")
+        self._right_tabs.addTab(assessment_page, "")
         self._show_assessment_view(1)
         right = QWidget()
         right.setObjectName("right_pane")
@@ -900,8 +900,8 @@ class MainWindow(QMainWindow):
         self._combination_notice.setText(self._tr("gui.hint.combination_read_only"))
         self._envelope_button.setText(self._tr("gui.button.view_envelope"))
         self._selected_button.setText(self._tr("gui.button.view_selected"))
-        self._right_tabs.setTabText(0, self._tr("gui.tab.assessment"))
-        self._right_tabs.setTabText(1, self._tr("gui.tab.forces"))
+        self._right_tabs.setTabText(0, self._tr("gui.tab.forces"))
+        self._right_tabs.setTabText(1, self._tr("gui.tab.assessment"))
         for name, button in self._page_buttons.items():
             button.setToolTip(self._tr(f"gui.page.{name}"))
             self._page_titles[name].setText(self._tr(f"gui.page.{name}"))

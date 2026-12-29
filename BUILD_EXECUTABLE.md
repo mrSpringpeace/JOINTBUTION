@@ -16,10 +16,11 @@ If no C compiler is installed, Nuitka downloads one on the first build.
 
 ## 2. Build
 
-Run `build_exe_nuitka.bat`, or this command on one line:
+Run `build_exe_nuitka.bat`; it takes the version for the file name from the package.
+Or run this command on one line and replace X.XX with the version:
 
 ```powershell
-.\.venv\Scripts\python.exe -m nuitka --onefile --assume-yes-for-downloads --enable-plugin=pyside6 --windows-console-mode=disable --windows-icon-from-ico=src\jointbution\gui\assets\jointbution.ico --include-package-data=jointbution --nofollow-import-to=pytest,tkinter --include-data-files=LICENSE=LICENSE --include-data-files=THIRD_PARTY_LICENSES.txt=THIRD_PARTY_LICENSES.txt --output-dir=build --output-filename=JOINTBUTION.exe src\jointbution\gui\__main__.py
+.\.venv\Scripts\python.exe -m nuitka --onefile --assume-yes-for-downloads --enable-plugin=pyside6 --windows-console-mode=disable --windows-icon-from-ico=src\jointbution\gui\assets\jointbution.ico --include-package-data=jointbution --nofollow-import-to=pytest,tkinter --include-data-files=LICENSE=LICENSE --include-data-files=THIRD_PARTY_LICENSES.txt=THIRD_PARTY_LICENSES.txt --output-dir=build --output-filename=JOINTBUTION_vX.XX.exe src\jointbution\gui\__main__.py
 ```
 
 - `--onefile` – bundle everything into a single `.exe`,
@@ -31,7 +32,7 @@ Run `build_exe_nuitka.bat`, or this command on one line:
 
 ## 3. Check
 
-Start `build\JOINTBUTION.exe` from another folder on a computer without Python.
+Start `build\JOINTBUTION_vX.XX.exe` from another folder on a computer without Python.
 Switch the language, open and calculate a project and export an HTML and a PDF
 report.
 
