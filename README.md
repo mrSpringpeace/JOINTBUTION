@@ -68,6 +68,13 @@ Loads are entered as ultimate loads. Bolt bending and fatigue are not assessed.
 
 ---
 
+## Download
+
+The [latest release](../../releases/latest)
+has a single-file Windows `.exe`. No Python or installation is needed. The file is
+not code-signed, so Windows SmartScreen may show a warning; click
+**More info → Run anyway**.
+
 ## Installation (from source)
 
 Requires **Python 3.13** on Windows. From the project folder:
