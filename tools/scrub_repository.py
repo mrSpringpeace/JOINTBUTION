@@ -78,6 +78,7 @@ BINARY_EXTENSIONS = {
     ".dll",
     ".exe",
     ".gif",
+    ".ico",
     ".jpeg",
     ".jpg",
     ".msi",
@@ -90,7 +91,8 @@ BINARY_EXTENSIONS = {
 }
 PROTECTED_ARTIFACT_EXTENSIONS = {".bmp", ".nyt", ".nytx", ".out"}
 SYNTHETIC_FIXTURE_DIR = Path("tests") / "fixtures" / "synthetic"
-# Lists the reviewed images: file name, SHA-256, source and license.
+# Lists the reviewed images: path, SHA-256, source and license.
+LISTED_IMAGE_EXTENSIONS = {".ico", ".png"}
 IMAGE_MANIFEST = Path("assets") / "manifest.json"
 
 def _windows_abs_path_regex() -> re.Pattern[str]:
@@ -390,17 +392,17 @@ def scan_internal_only(root: Path) -> list[Finding]:
 
 
 def _is_listed_image(root: Path, relative: Path) -> bool:
-    """True for a PNG in ``assets`` whose bytes match its manifest record.
+    """True for an image whose path and bytes match its manifest record.
 
     A person looks at an image before it is listed, because the scan cannot read
     text inside it. A changed image has another SHA-256 and is refused again.
     """
 
-    if relative.parent != IMAGE_MANIFEST.parent or relative.suffix.lower() != ".png":
+    if relative.suffix.lower() not in LISTED_IMAGE_EXTENSIONS:
         return False
     try:
         manifest = json.loads((root / IMAGE_MANIFEST).read_text(encoding="utf-8"))
-        record = manifest[relative.name]
+        record = manifest[relative.as_posix()]
         listed_hash = record["sha256"]
         described = bool(record["source"]) and bool(record["license"])
         actual_hash = hashlib.sha256((root / relative).read_bytes()).hexdigest()

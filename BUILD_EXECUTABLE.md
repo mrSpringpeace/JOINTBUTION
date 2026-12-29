@@ -19,12 +19,14 @@ If no C compiler is installed, Nuitka downloads one on the first build.
 Run `build_exe_nuitka.bat`, or this command on one line:
 
 ```powershell
-.\.venv\Scripts\python.exe -m nuitka --onefile --assume-yes-for-downloads --enable-plugin=pyside6 --windows-console-mode=disable --include-package-data=jointbution --nofollow-import-to=pytest,tkinter --include-data-files=LICENSE=LICENSE --include-data-files=THIRD_PARTY_LICENSES.txt=THIRD_PARTY_LICENSES.txt --output-dir=build --output-filename=JOINTBUTION.exe src\jointbution\gui\__main__.py
+.\.venv\Scripts\python.exe -m nuitka --onefile --assume-yes-for-downloads --enable-plugin=pyside6 --windows-console-mode=disable --windows-icon-from-ico=src\jointbution\gui\assets\jointbution.ico --include-package-data=jointbution --nofollow-import-to=pytest,tkinter --include-data-files=LICENSE=LICENSE --include-data-files=THIRD_PARTY_LICENSES.txt=THIRD_PARTY_LICENSES.txt --output-dir=build --output-filename=JOINTBUTION.exe src\jointbution\gui\__main__.py
 ```
 
 - `--onefile` – bundle everything into a single `.exe`,
 - `--enable-plugin=pyside6` – include the Qt parts the app needs,
-- `--include-package-data=jointbution` – include the English and Czech texts,
+- `--include-package-data=jointbution` – include the English and Czech texts and
+  the window icon,
+- `--windows-icon-from-ico=…` – the icon of the `.exe` file,
 - `--include-data-files=…` – include the license texts.
 
 ## 3. Check

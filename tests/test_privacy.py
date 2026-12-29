@@ -109,16 +109,25 @@ def test_only_an_unchanged_listed_image_is_accepted(tmp_path: Path) -> None:
         "source": "synthetic",
         "license": "Apache-2.0",
     }
-    names = ("listed.png", "changed.png", "no_license.png", "unlisted.png", "listed.pdf")
+    names = (
+        "listed.png",
+        "listed.ico",
+        "changed.png",
+        "no_license.png",
+        "unlisted.png",
+        "unlisted.ico",
+        "listed.pdf",
+    )
     for name in names:
         (assets / name).write_bytes(image)
     (assets / "changed.png").write_bytes(image + b"!")
     (tmp_path / "listed.png").write_bytes(image)
     manifest = {
-        "listed.png": record,
-        "changed.png": record,
-        "no_license.png": {**record, "license": ""},
-        "listed.pdf": record,
+        "assets/listed.png": record,
+        "assets/listed.ico": record,
+        "assets/changed.png": record,
+        "assets/no_license.png": {**record, "license": ""},
+        "assets/listed.pdf": record,
     }
     (assets / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     refused = [item.relative_path for item in _kinds(scrub.scan_tree(tmp_path), "BINARY")]
@@ -126,6 +135,7 @@ def test_only_an_unchanged_listed_image_is_accepted(tmp_path: Path) -> None:
         "assets/changed.png",
         "assets/listed.pdf",
         "assets/no_license.png",
+        "assets/unlisted.ico",
         "assets/unlisted.png",
         "listed.png",
     ]

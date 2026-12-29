@@ -1,4 +1,7 @@
-# JOINTBUTION
+<h1>
+  <img src="assets/icon.png" alt="" width="44" valign="middle">
+  JOINTBUTION
+</h1>
 
 **Desktop application for load distribution in fastener groups and strength
 checks of riveted, bolted and stud joints** in aluminium alloy and steel

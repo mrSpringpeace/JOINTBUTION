@@ -1,7 +1,17 @@
 {
-  "screenshot.png": {
+  "assets/icon.png": {
+    "sha256": "e8111582e744e83b44de9a5a8254e12ae7de36919c66cba7df9189e733a076be",
+    "source": "Drawn by tools/draw_icon.py",
+    "license": "Apache-2.0"
+  },
+  "assets/screenshot.png": {
     "sha256": "652b2e6d3c6e3bb652900bfd6df4a7b869da26732058aba3a3d991a4395ae32c",
     "source": "Screenshot of JOINTBUTION 2.42 with a made-up example joint",
+    "license": "Apache-2.0"
+  },
+  "src/jointbution/gui/assets/jointbution.ico": {
+    "sha256": "e2db13bcc8a4a2bfa6fd1946884d456050d525ab4d4d032bac1251d5fc4c8ba4",
+    "source": "Drawn by tools/draw_icon.py",
     "license": "Apache-2.0"
   }
 }
