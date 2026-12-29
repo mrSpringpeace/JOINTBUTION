@@ -1,0 +1,171 @@
+{
+  "format": "jointbution.project",
+  "schema_version": 13,
+  "application_version": "0.20",
+  "project": {
+    "project_id": "synthetic-project-0003",
+    "name": "Synthetic future schema",
+    "part_designation": null,
+    "drawing_number": null,
+    "revision": null,
+    "notes": null,
+    "unit_system": "si"
+  },
+  "input_revision": 0,
+  "embedded_library_snapshots": [],
+  "analysis_settings": {
+    "method_id": "r0",
+    "method_revision": "0.1"
+  },
+  "analysis_input": {
+    "fasteners": [
+      {
+        "fastener_id": "F1",
+        "x": {
+          "value": -10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "y": {
+          "value": -10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        }
+      },
+      {
+        "fastener_id": "F2",
+        "x": {
+          "value": -10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "y": {
+          "value": 10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        }
+      },
+      {
+        "fastener_id": "F3",
+        "x": {
+          "value": 10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "y": {
+          "value": -10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        }
+      },
+      {
+        "fastener_id": "F4",
+        "x": {
+          "value": 10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "y": {
+          "value": 10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        }
+      }
+    ],
+    "forces": [
+      {
+        "load_id": "L1",
+        "fx": {
+          "value": 10000.0,
+          "unit": "N",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "fy": {
+          "value": 0.0,
+          "unit": "N",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "x": {
+          "value": 0.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "y": {
+          "value": 0.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        }
+      }
+    ],
+    "free_moments": []
+  },
+  "legacy_import": null
+}

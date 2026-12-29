@@ -1,0 +1,117 @@
+value_id,table,pdf_page,printed_page,source_column,property,statistical_basis,value,unit,material_family,designation,product_forms,condition,directions,thickness_min,thickness_max,thickness_unit,edge_distance_ratio,note
+2024-T3-0p010-0p128-A-Ftu-L,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 A,Ftu,a_basis,64,ksi,aluminium_alloy,2024,sheet,T3,L,0.010,0.128,in,,
+2024-T3-0p010-0p128-A-Ftu-LT,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 A,Ftu,a_basis,63,ksi,aluminium_alloy,2024,sheet,T3,LT,0.010,0.128,in,,
+2024-T3-0p010-0p128-A-Fty-L,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 A,Fty,a_basis,47,ksi,aluminium_alloy,2024,sheet,T3,L,0.010,0.128,in,,
+2024-T3-0p010-0p128-A-Fty-LT,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 A,Fty,a_basis,42,ksi,aluminium_alloy,2024,sheet,T3,LT,0.010,0.128,in,,
+2024-T3-0p010-0p128-A-Fcy-L,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 A,Fcy,a_basis,39,ksi,aluminium_alloy,2024,sheet,T3,L,0.010,0.128,in,,
+2024-T3-0p010-0p128-A-Fcy-LT,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 A,Fcy,a_basis,45,ksi,aluminium_alloy,2024,sheet,T3,LT,0.010,0.128,in,,
+2024-T3-0p010-0p128-A-Fsu,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 A,Fsu,a_basis,39,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.010,0.128,in,,source states no grain direction; value applies to L and LT
+2024-T3-0p010-0p128-A-Fbru-ed1p5,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 A,Fbru,a_basis,104,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.010,0.128,in,1.5,source states no grain direction; value applies to L and LT
+2024-T3-0p010-0p128-A-Fbru-ed2p0,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 A,Fbru,a_basis,129,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.010,0.128,in,2.0,source states no grain direction; value applies to L and LT
+2024-T3-0p010-0p128-A-Fbry-ed1p5,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 A,Fbry,a_basis,73,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.010,0.128,in,1.5,source states no grain direction; value applies to L and LT
+2024-T3-0p010-0p128-A-Fbry-ed2p0,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 A,Fbry,a_basis,88,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.010,0.128,in,2.0,source states no grain direction; value applies to L and LT
+2024-T3-0p010-0p128-B-Ftu-L,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 B,Ftu,b_basis,65,ksi,aluminium_alloy,2024,sheet,T3,L,0.010,0.128,in,,
+2024-T3-0p010-0p128-B-Ftu-LT,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 B,Ftu,b_basis,64,ksi,aluminium_alloy,2024,sheet,T3,LT,0.010,0.128,in,,
+2024-T3-0p010-0p128-B-Fty-L,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 B,Fty,b_basis,48,ksi,aluminium_alloy,2024,sheet,T3,L,0.010,0.128,in,,
+2024-T3-0p010-0p128-B-Fty-LT,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 B,Fty,b_basis,43,ksi,aluminium_alloy,2024,sheet,T3,LT,0.010,0.128,in,,
+2024-T3-0p010-0p128-B-Fcy-L,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 B,Fcy,b_basis,40,ksi,aluminium_alloy,2024,sheet,T3,L,0.010,0.128,in,,
+2024-T3-0p010-0p128-B-Fcy-LT,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 B,Fcy,b_basis,46,ksi,aluminium_alloy,2024,sheet,T3,LT,0.010,0.128,in,,
+2024-T3-0p010-0p128-B-Fsu,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 B,Fsu,b_basis,40,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.010,0.128,in,,source states no grain direction; value applies to L and LT
+2024-T3-0p010-0p128-B-Fbru-ed1p5,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 B,Fbru,b_basis,106,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.010,0.128,in,1.5,source states no grain direction; value applies to L and LT
+2024-T3-0p010-0p128-B-Fbru-ed2p0,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 B,Fbru,b_basis,131,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.010,0.128,in,2.0,source states no grain direction; value applies to L and LT
+2024-T3-0p010-0p128-B-Fbry-ed1p5,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 B,Fbry,b_basis,75,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.010,0.128,in,1.5,source states no grain direction; value applies to L and LT
+2024-T3-0p010-0p128-B-Fbry-ed2p0,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.010-0.128 B,Fbry,b_basis,90,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.010,0.128,in,2.0,source states no grain direction; value applies to L and LT
+2024-T3-0p129-0p249-A-Ftu-L,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 A,Ftu,a_basis,65,ksi,aluminium_alloy,2024,sheet,T3,L,0.129,0.249,in,,
+2024-T3-0p129-0p249-A-Ftu-LT,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 A,Ftu,a_basis,64,ksi,aluminium_alloy,2024,sheet,T3,LT,0.129,0.249,in,,
+2024-T3-0p129-0p249-A-Fty-L,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 A,Fty,a_basis,47,ksi,aluminium_alloy,2024,sheet,T3,L,0.129,0.249,in,,
+2024-T3-0p129-0p249-A-Fty-LT,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 A,Fty,a_basis,42,ksi,aluminium_alloy,2024,sheet,T3,LT,0.129,0.249,in,,
+2024-T3-0p129-0p249-A-Fcy-L,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 A,Fcy,a_basis,39,ksi,aluminium_alloy,2024,sheet,T3,L,0.129,0.249,in,,
+2024-T3-0p129-0p249-A-Fcy-LT,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 A,Fcy,a_basis,45,ksi,aluminium_alloy,2024,sheet,T3,LT,0.129,0.249,in,,
+2024-T3-0p129-0p249-A-Fsu,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 A,Fsu,a_basis,40,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.129,0.249,in,,source states no grain direction; value applies to L and LT
+2024-T3-0p129-0p249-A-Fbru-ed1p5,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 A,Fbru,a_basis,106,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.129,0.249,in,1.5,source states no grain direction; value applies to L and LT
+2024-T3-0p129-0p249-A-Fbru-ed2p0,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 A,Fbru,a_basis,131,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.129,0.249,in,2.0,source states no grain direction; value applies to L and LT
+2024-T3-0p129-0p249-A-Fbry-ed1p5,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 A,Fbry,a_basis,73,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.129,0.249,in,1.5,source states no grain direction; value applies to L and LT
+2024-T3-0p129-0p249-A-Fbry-ed2p0,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 A,Fbry,a_basis,88,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.129,0.249,in,2.0,source states no grain direction; value applies to L and LT
+2024-T3-0p129-0p249-B-Ftu-L,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 B,Ftu,b_basis,66,ksi,aluminium_alloy,2024,sheet,T3,L,0.129,0.249,in,,
+2024-T3-0p129-0p249-B-Ftu-LT,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 B,Ftu,b_basis,65,ksi,aluminium_alloy,2024,sheet,T3,LT,0.129,0.249,in,,
+2024-T3-0p129-0p249-B-Fty-L,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 B,Fty,b_basis,48,ksi,aluminium_alloy,2024,sheet,T3,L,0.129,0.249,in,,
+2024-T3-0p129-0p249-B-Fty-LT,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 B,Fty,b_basis,43,ksi,aluminium_alloy,2024,sheet,T3,LT,0.129,0.249,in,,
+2024-T3-0p129-0p249-B-Fcy-L,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 B,Fcy,b_basis,40,ksi,aluminium_alloy,2024,sheet,T3,L,0.129,0.249,in,,
+2024-T3-0p129-0p249-B-Fcy-LT,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 B,Fcy,b_basis,46,ksi,aluminium_alloy,2024,sheet,T3,LT,0.129,0.249,in,,
+2024-T3-0p129-0p249-B-Fsu,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 B,Fsu,b_basis,41,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.129,0.249,in,,source states no grain direction; value applies to L and LT
+2024-T3-0p129-0p249-B-Fbru-ed1p5,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 B,Fbru,b_basis,107,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.129,0.249,in,1.5,source states no grain direction; value applies to L and LT
+2024-T3-0p129-0p249-B-Fbru-ed2p0,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 B,Fbru,b_basis,133,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.129,0.249,in,2.0,source states no grain direction; value applies to L and LT
+2024-T3-0p129-0p249-B-Fbry-ed1p5,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 B,Fbry,b_basis,75,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.129,0.249,in,1.5,source states no grain direction; value applies to L and LT
+2024-T3-0p129-0p249-B-Fbry-ed2p0,Table 3.2.3.0(b1),373,3-71,T3 sheet 0.129-0.249 B,Fbry,b_basis,90,ksi,aluminium_alloy,2024,sheet,T3,L|LT,0.129,0.249,in,2.0,source states no grain direction; value applies to L and LT
+7075-T6-0p012-0p039-A-Ftu-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 A,Ftu,a_basis,76,ksi,aluminium_alloy,7075,sheet,T6,L,0.012,0.039,in,,
+7075-T6-0p012-0p039-A-Ftu-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 A,Ftu,a_basis,76,ksi,aluminium_alloy,7075,sheet,T6,LT,0.012,0.039,in,,
+7075-T6-0p012-0p039-A-Fty-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 A,Fty,a_basis,69,ksi,aluminium_alloy,7075,sheet,T6,L,0.012,0.039,in,,
+7075-T6-0p012-0p039-A-Fty-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 A,Fty,a_basis,67,ksi,aluminium_alloy,7075,sheet,T6,LT,0.012,0.039,in,,
+7075-T6-0p012-0p039-A-Fcy-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 A,Fcy,a_basis,68,ksi,aluminium_alloy,7075,sheet,T6,L,0.012,0.039,in,,
+7075-T6-0p012-0p039-A-Fcy-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 A,Fcy,a_basis,71,ksi,aluminium_alloy,7075,sheet,T6,LT,0.012,0.039,in,,
+7075-T6-0p012-0p039-A-Fsu,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 A,Fsu,a_basis,46,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.012,0.039,in,,source states no grain direction; value applies to L and LT
+7075-T6-0p012-0p039-A-Fbru-ed1p5,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 A,Fbru,a_basis,118,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.012,0.039,in,1.5,source states no grain direction; value applies to L and LT
+7075-T6-0p012-0p039-A-Fbru-ed2p0,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 A,Fbru,a_basis,152,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.012,0.039,in,2.0,source states no grain direction; value applies to L and LT
+7075-T6-0p012-0p039-A-Fbry-ed1p5,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 A,Fbry,a_basis,100,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.012,0.039,in,1.5,source states no grain direction; value applies to L and LT
+7075-T6-0p012-0p039-A-Fbry-ed2p0,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 A,Fbry,a_basis,117,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.012,0.039,in,2.0,source states no grain direction; value applies to L and LT
+7075-T6-0p012-0p039-B-Ftu-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 B,Ftu,b_basis,78,ksi,aluminium_alloy,7075,sheet,T6,L,0.012,0.039,in,,
+7075-T6-0p012-0p039-B-Ftu-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 B,Ftu,b_basis,78,ksi,aluminium_alloy,7075,sheet,T6,LT,0.012,0.039,in,,
+7075-T6-0p012-0p039-B-Fty-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 B,Fty,b_basis,72,ksi,aluminium_alloy,7075,sheet,T6,L,0.012,0.039,in,,
+7075-T6-0p012-0p039-B-Fty-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 B,Fty,b_basis,70,ksi,aluminium_alloy,7075,sheet,T6,LT,0.012,0.039,in,,
+7075-T6-0p012-0p039-B-Fcy-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 B,Fcy,b_basis,71,ksi,aluminium_alloy,7075,sheet,T6,L,0.012,0.039,in,,
+7075-T6-0p012-0p039-B-Fcy-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 B,Fcy,b_basis,74,ksi,aluminium_alloy,7075,sheet,T6,LT,0.012,0.039,in,,
+7075-T6-0p012-0p039-B-Fsu,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 B,Fsu,b_basis,47,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.012,0.039,in,,source states no grain direction; value applies to L and LT
+7075-T6-0p012-0p039-B-Fbru-ed1p5,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 B,Fbru,b_basis,121,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.012,0.039,in,1.5,source states no grain direction; value applies to L and LT
+7075-T6-0p012-0p039-B-Fbru-ed2p0,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 B,Fbru,b_basis,156,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.012,0.039,in,2.0,source states no grain direction; value applies to L and LT
+7075-T6-0p012-0p039-B-Fbry-ed1p5,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 B,Fbry,b_basis,105,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.012,0.039,in,1.5,source states no grain direction; value applies to L and LT
+7075-T6-0p012-0p039-B-Fbry-ed2p0,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.012-0.039 B,Fbry,b_basis,122,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.012,0.039,in,2.0,source states no grain direction; value applies to L and LT
+7075-T6-0p040-0p125-A-Ftu-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 A,Ftu,a_basis,78,ksi,aluminium_alloy,7075,sheet,T6,L,0.040,0.125,in,,
+7075-T6-0p040-0p125-A-Ftu-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 A,Ftu,a_basis,78,ksi,aluminium_alloy,7075,sheet,T6,LT,0.040,0.125,in,,
+7075-T6-0p040-0p125-A-Fty-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 A,Fty,a_basis,70,ksi,aluminium_alloy,7075,sheet,T6,L,0.040,0.125,in,,
+7075-T6-0p040-0p125-A-Fty-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 A,Fty,a_basis,68,ksi,aluminium_alloy,7075,sheet,T6,LT,0.040,0.125,in,,
+7075-T6-0p040-0p125-A-Fcy-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 A,Fcy,a_basis,69,ksi,aluminium_alloy,7075,sheet,T6,L,0.040,0.125,in,,
+7075-T6-0p040-0p125-A-Fcy-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 A,Fcy,a_basis,72,ksi,aluminium_alloy,7075,sheet,T6,LT,0.040,0.125,in,,
+7075-T6-0p040-0p125-A-Fsu,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 A,Fsu,a_basis,47,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.040,0.125,in,,source states no grain direction; value applies to L and LT
+7075-T6-0p040-0p125-A-Fbru-ed1p5,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 A,Fbru,a_basis,121,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.040,0.125,in,1.5,source states no grain direction; value applies to L and LT
+7075-T6-0p040-0p125-A-Fbru-ed2p0,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 A,Fbru,a_basis,156,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.040,0.125,in,2.0,source states no grain direction; value applies to L and LT
+7075-T6-0p040-0p125-A-Fbry-ed1p5,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 A,Fbry,a_basis,102,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.040,0.125,in,1.5,source states no grain direction; value applies to L and LT
+7075-T6-0p040-0p125-A-Fbry-ed2p0,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 A,Fbry,a_basis,119,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.040,0.125,in,2.0,source states no grain direction; value applies to L and LT
+7075-T6-0p040-0p125-B-Ftu-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 B,Ftu,b_basis,80,ksi,aluminium_alloy,7075,sheet,T6,L,0.040,0.125,in,,
+7075-T6-0p040-0p125-B-Ftu-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 B,Ftu,b_basis,80,ksi,aluminium_alloy,7075,sheet,T6,LT,0.040,0.125,in,,
+7075-T6-0p040-0p125-B-Fty-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 B,Fty,b_basis,72,ksi,aluminium_alloy,7075,sheet,T6,L,0.040,0.125,in,,
+7075-T6-0p040-0p125-B-Fty-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 B,Fty,b_basis,70,ksi,aluminium_alloy,7075,sheet,T6,LT,0.040,0.125,in,,
+7075-T6-0p040-0p125-B-Fcy-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 B,Fcy,b_basis,71,ksi,aluminium_alloy,7075,sheet,T6,L,0.040,0.125,in,,
+7075-T6-0p040-0p125-B-Fcy-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 B,Fcy,b_basis,74,ksi,aluminium_alloy,7075,sheet,T6,LT,0.040,0.125,in,,
+7075-T6-0p040-0p125-B-Fsu,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 B,Fsu,b_basis,48,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.040,0.125,in,,source states no grain direction; value applies to L and LT
+7075-T6-0p040-0p125-B-Fbru-ed1p5,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 B,Fbru,b_basis,124,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.040,0.125,in,1.5,source states no grain direction; value applies to L and LT
+7075-T6-0p040-0p125-B-Fbru-ed2p0,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 B,Fbru,b_basis,160,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.040,0.125,in,2.0,source states no grain direction; value applies to L and LT
+7075-T6-0p040-0p125-B-Fbry-ed1p5,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 B,Fbry,b_basis,105,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.040,0.125,in,1.5,source states no grain direction; value applies to L and LT
+7075-T6-0p040-0p125-B-Fbry-ed2p0,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.040-0.125 B,Fbry,b_basis,122,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.040,0.125,in,2.0,source states no grain direction; value applies to L and LT
+7075-T6-0p126-0p249-A-Ftu-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 A,Ftu,a_basis,78,ksi,aluminium_alloy,7075,sheet,T6,L,0.126,0.249,in,,
+7075-T6-0p126-0p249-A-Ftu-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 A,Ftu,a_basis,78,ksi,aluminium_alloy,7075,sheet,T6,LT,0.126,0.249,in,,
+7075-T6-0p126-0p249-A-Fty-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 A,Fty,a_basis,71,ksi,aluminium_alloy,7075,sheet,T6,L,0.126,0.249,in,,
+7075-T6-0p126-0p249-A-Fty-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 A,Fty,a_basis,69,ksi,aluminium_alloy,7075,sheet,T6,LT,0.126,0.249,in,,
+7075-T6-0p126-0p249-A-Fcy-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 A,Fcy,a_basis,70,ksi,aluminium_alloy,7075,sheet,T6,L,0.126,0.249,in,,
+7075-T6-0p126-0p249-A-Fcy-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 A,Fcy,a_basis,73,ksi,aluminium_alloy,7075,sheet,T6,LT,0.126,0.249,in,,
+7075-T6-0p126-0p249-A-Fsu,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 A,Fsu,a_basis,47,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.126,0.249,in,,source states no grain direction; value applies to L and LT
+7075-T6-0p126-0p249-A-Fbru-ed1p5,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 A,Fbru,a_basis,121,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.126,0.249,in,1.5,source states no grain direction; value applies to L and LT
+7075-T6-0p126-0p249-A-Fbru-ed2p0,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 A,Fbru,a_basis,156,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.126,0.249,in,2.0,source states no grain direction; value applies to L and LT
+7075-T6-0p126-0p249-A-Fbry-ed1p5,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 A,Fbry,a_basis,103,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.126,0.249,in,1.5,source states no grain direction; value applies to L and LT
+7075-T6-0p126-0p249-A-Fbry-ed2p0,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 A,Fbry,a_basis,121,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.126,0.249,in,2.0,source states no grain direction; value applies to L and LT
+7075-T6-0p126-0p249-B-Ftu-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 B,Ftu,b_basis,80,ksi,aluminium_alloy,7075,sheet,T6,L,0.126,0.249,in,,
+7075-T6-0p126-0p249-B-Ftu-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 B,Ftu,b_basis,80,ksi,aluminium_alloy,7075,sheet,T6,LT,0.126,0.249,in,,
+7075-T6-0p126-0p249-B-Fty-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 B,Fty,b_basis,73,ksi,aluminium_alloy,7075,sheet,T6,L,0.126,0.249,in,,
+7075-T6-0p126-0p249-B-Fty-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 B,Fty,b_basis,71,ksi,aluminium_alloy,7075,sheet,T6,LT,0.126,0.249,in,,
+7075-T6-0p126-0p249-B-Fcy-L,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 B,Fcy,b_basis,72,ksi,aluminium_alloy,7075,sheet,T6,L,0.126,0.249,in,,
+7075-T6-0p126-0p249-B-Fcy-LT,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 B,Fcy,b_basis,75,ksi,aluminium_alloy,7075,sheet,T6,LT,0.126,0.249,in,,
+7075-T6-0p126-0p249-B-Fsu,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 B,Fsu,b_basis,48,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.126,0.249,in,,source states no grain direction; value applies to L and LT
+7075-T6-0p126-0p249-B-Fbru-ed1p5,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 B,Fbru,b_basis,124,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.126,0.249,in,1.5,source states no grain direction; value applies to L and LT
+7075-T6-0p126-0p249-B-Fbru-ed2p0,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 B,Fbru,b_basis,160,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.126,0.249,in,2.0,source states no grain direction; value applies to L and LT
+7075-T6-0p126-0p249-B-Fbry-ed1p5,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 B,Fbry,b_basis,106,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.126,0.249,in,1.5,source states no grain direction; value applies to L and LT
+7075-T6-0p126-0p249-B-Fbry-ed2p0,Table 3.7.6.0(b1),673,3-371,T6 and T62 sheet 0.126-0.249 B,Fbry,b_basis,124,ksi,aluminium_alloy,7075,sheet,T6,L|LT,0.126,0.249,in,2.0,source states no grain direction; value applies to L and LT
+4130-NT-0p000-0p188-S-Ftu,Table 2.3.1.0(c1),71,2-17,AISI 4130 <=0.188 S,Ftu,s_basis,95,ksi,steel,AISI 4130,sheet|strip|plate|tubing,normalized and tempered,L|LT,0.000,0.188,in,,source states no grain direction; value applies to L and LT
+4130-NT-0p000-0p188-S-Fty,Table 2.3.1.0(c1),71,2-17,AISI 4130 <=0.188 S,Fty,s_basis,75,ksi,steel,AISI 4130,sheet|strip|plate|tubing,normalized and tempered,L|LT,0.000,0.188,in,,source states no grain direction; value applies to L and LT
+4130-NT-0p000-0p188-S-Fcy,Table 2.3.1.0(c1),71,2-17,AISI 4130 <=0.188 S,Fcy,s_basis,75,ksi,steel,AISI 4130,sheet|strip|plate|tubing,normalized and tempered,L|LT,0.000,0.188,in,,source states no grain direction; value applies to L and LT
+4130-NT-0p000-0p188-S-Fsu,Table 2.3.1.0(c1),71,2-17,AISI 4130 <=0.188 S,Fsu,s_basis,57,ksi,steel,AISI 4130,sheet|strip|plate|tubing,normalized and tempered,L|LT,0.000,0.188,in,,source states no grain direction; value applies to L and LT
+4130-NT-0p000-0p188-S-Fbru-ed2p0,Table 2.3.1.0(c1),71,2-17,AISI 4130 <=0.188 S,Fbru,s_basis,200,ksi,steel,AISI 4130,sheet|strip|plate|tubing,normalized and tempered,L|LT,0.000,0.188,in,2.0,source states no grain direction; value applies to L and LT
+4130-NT-0p000-0p188-S-Fbry-ed2p0,Table 2.3.1.0(c1),71,2-17,AISI 4130 <=0.188 S,Fbry,s_basis,129,ksi,steel,AISI 4130,sheet|strip|plate|tubing,normalized and tempered,L|LT,0.000,0.188,in,2.0,source states no grain direction; value applies to L and LT

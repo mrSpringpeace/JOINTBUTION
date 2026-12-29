@@ -1,0 +1,181 @@
+{
+  "format": "jointbution.project",
+  "schema_version": 7,
+  "application_version": "2.00",
+  "project": {
+    "project_id": "synthetic-project-0001",
+    "name": "Synthetic minimal joint",
+    "part_designation": null,
+    "drawing_number": null,
+    "revision": null,
+    "notes": null,
+    "unit_system": "si"
+  },
+  "input_revision": 0,
+  "embedded_library_snapshots": [],
+  "analysis_settings": {
+    "method_id": "r0",
+    "method_revision": "0.1"
+  },
+  "assessment_settings": {
+    "allowable_basis_mode": "single_value",
+    "required_statistical_basis": null,
+    "check_set": "public_nasa_mil"
+  },
+  "analysis_input": {
+    "fasteners": [
+      {
+        "fastener_id": "F1",
+        "x": {
+          "value": -10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "y": {
+          "value": -10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "F2",
+        "x": {
+          "value": -10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "y": {
+          "value": 10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "F3",
+        "x": {
+          "value": 10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "y": {
+          "value": -10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "F4",
+        "x": {
+          "value": 10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "y": {
+          "value": 10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      }
+    ],
+    "forces": [
+      {
+        "load_id": "L1",
+        "fx": {
+          "value": 10000.0,
+          "unit": "N",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "fy": {
+          "value": 0.0,
+          "unit": "N",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "x": {
+          "value": 0.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "y": {
+          "value": 0.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        }
+      }
+    ],
+    "free_moments": []
+  },
+  "assessment_input": null,
+  "legacy_import": null
+}

@@ -1,0 +1,392 @@
+{
+  "format": "jointbution.project",
+  "schema_version": 3,
+  "application_version": "1.10",
+  "project": {
+    "project_id": "synthetic-project-0001",
+    "name": "Synthetic minimal joint",
+    "part_designation": null,
+    "drawing_number": null,
+    "revision": null,
+    "notes": null,
+    "unit_system": "si"
+  },
+  "input_revision": 0,
+  "embedded_library_snapshots": [
+    {
+      "snapshot_id": "snap-1",
+      "library_id": "synthetic-controlled-library",
+      "library_revision": "r1",
+      "content_sha256": "9292883029472268f9e3d74a6864281732349295946aa1ecc8e1fe99b7d0dc2c",
+      "allowables": [
+        {
+          "allowable_id": "all-1",
+          "property": "Fsu",
+          "basis": "ultimate",
+          "value": {
+            "value": 241.0,
+            "unit": "MPa",
+            "provenance": "library",
+            "confidence": 1.0,
+            "source": "synthetic Fsu",
+            "warnings": []
+          },
+          "applicability": {
+            "material_family": "steel",
+            "fastener_kind": "bolt",
+            "material_designation": "synthetic-fastener-steel",
+            "product_form": "bar",
+            "condition": "synthetic-HT",
+            "direction": "L",
+            "thickness_range": {
+              "minimum": {
+                "value": 1.0,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "synthetic topology",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 10.0,
+                "unit": "mm",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "synthetic topology",
+                "warnings": []
+              }
+            },
+            "temperature_range": {
+              "minimum": {
+                "value": 219.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "synthetic topology",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 366.15,
+                "unit": "K",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "synthetic topology",
+                "warnings": []
+              }
+            },
+            "statistical_basis": "B-basis",
+            "joint_configuration": "single_shear",
+            "limitations": [
+              "Synthetic applicability window for contract tests."
+            ]
+          },
+          "source": {
+            "source_id": "synthetic-source-1",
+            "title": "Synthetic controlled allowable snapshot",
+            "revision": "test",
+            "locator": "contract test only; not a public table",
+            "public_url": null,
+            "scope": "Authorized snapshot identity for topology tests; not MMPDS.",
+            "limitations": [
+              "No numerical production table is stored in the repository."
+            ]
+          }
+        },
+        {
+          "allowable_id": "all-2",
+          "property": "Fbru",
+          "basis": "ultimate",
+          "value": {
+            "value": 80.0,
+            "unit": "ksi",
+            "provenance": "library",
+            "confidence": 0.9,
+            "source": "synthetic imperial Fbru",
+            "warnings": [
+              "authored ksi Fbru"
+            ]
+          },
+          "applicability": {
+            "material_family": "aluminium_alloy",
+            "fastener_kind": null,
+            "material_designation": "synthetic-alloy-A",
+            "product_form": "sheet",
+            "condition": "synthetic-T",
+            "direction": "LT",
+            "thickness_range": {
+              "minimum": {
+                "value": 0.04,
+                "unit": "in",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "synthetic topology",
+                "warnings": []
+              },
+              "maximum": {
+                "value": 0.25,
+                "unit": "in",
+                "provenance": "user_provided",
+                "confidence": 1.0,
+                "source": "synthetic topology",
+                "warnings": []
+              }
+            },
+            "temperature_range": null,
+            "statistical_basis": "A-basis",
+            "joint_configuration": "symmetric_double_shear",
+            "limitations": []
+          },
+          "source": {
+            "source_id": "synthetic-source-1",
+            "title": "Synthetic controlled allowable snapshot",
+            "revision": "test",
+            "locator": "contract test only; not a public table",
+            "public_url": null,
+            "scope": "Authorized snapshot identity for topology tests; not MMPDS.",
+            "limitations": [
+              "No numerical production table is stored in the repository."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "analysis_settings": {
+    "method_id": "r0",
+    "method_revision": "0.1"
+  },
+  "analysis_input": {
+    "fasteners": [
+      {
+        "fastener_id": "F1",
+        "x": {
+          "value": -10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "y": {
+          "value": -10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "F2",
+        "x": {
+          "value": -10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "y": {
+          "value": 10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "F3",
+        "x": {
+          "value": 10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "y": {
+          "value": -10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      },
+      {
+        "fastener_id": "F4",
+        "x": {
+          "value": 10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "y": {
+          "value": 10.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "relative_weight": {
+          "value": 1.0,
+          "unit": "dimensionless",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "scalar_stiffness": null
+      }
+    ],
+    "forces": [
+      {
+        "load_id": "L1",
+        "fx": {
+          "value": 10000.0,
+          "unit": "N",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "fy": {
+          "value": 0.0,
+          "unit": "N",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "x": {
+          "value": 0.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        },
+        "y": {
+          "value": 0.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": null,
+          "warnings": []
+        }
+      }
+    ],
+    "free_moments": []
+  },
+  "assessment_input": {
+    "members": [
+      {
+        "member_id": "M1",
+        "material_family": "aluminium_alloy",
+        "material_designation": "synthetic-alloy-A",
+        "product_form": "sheet",
+        "condition": "synthetic-T",
+        "direction": "L"
+      },
+      {
+        "member_id": "M2",
+        "material_family": "steel",
+        "material_designation": "synthetic-steel-A",
+        "product_form": "sheet",
+        "condition": "synthetic-T",
+        "direction": "L"
+      }
+    ],
+    "stack_layers": [
+      {
+        "layer_id": "L1",
+        "member_id": "M1",
+        "thickness": {
+          "value": 2.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "synthetic topology",
+          "warnings": []
+        }
+      },
+      {
+        "layer_id": "L2",
+        "member_id": "M2",
+        "thickness": {
+          "value": 3.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "synthetic topology",
+          "warnings": []
+        }
+      }
+    ],
+    "shear_planes": [
+      {
+        "shear_plane_id": "P1",
+        "first_layer_id": "L1",
+        "second_layer_id": "L2"
+      }
+    ],
+    "fasteners": [
+      {
+        "fastener_id": "AF1",
+        "kind": "bolt",
+        "material_family": "steel",
+        "material_designation": "synthetic-fastener-steel",
+        "product_form": "bar",
+        "condition": "synthetic-HT",
+        "direction": "L",
+        "diameter": {
+          "value": 6.0,
+          "unit": "mm",
+          "provenance": "user_provided",
+          "confidence": 1.0,
+          "source": "synthetic topology",
+          "warnings": []
+        },
+        "shear_planes": [
+          {
+            "shear_plane_id": "P1",
+            "thread_in_shear_plane": false
+          }
+        ]
+      }
+    ],
+    "design_temperature": null
+  },
+  "legacy_import": null
+}

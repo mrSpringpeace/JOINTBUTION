@@ -1,0 +1,50 @@
+# Python / tools
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Workspace-local test and build output
+.pytest_tmp*/
+.pytest_basetemp*/
+.harness_tmp_*/
+.harness_pytest_*/
+.tmp/
+build/
+dist/
+*.log
+*.crash
+nuitka-crash-report.xml
+
+# IDE / OS / machine-local
+.idea/
+.vscode/
+*.user
+Thumbs.db
+desktop.ini
+
+# Private and real project data: never track
+.private/
+private_data/
+validation_private/
+*.nyt
+*.nytx
+*.out
+*.bmp
+
+# Pouze explicitně anonymizované/syntetické fixture smějí být verzované
+!tests/fixtures/synthetic/*.nyt
+!tests/fixtures/synthetic/*.nytx
+!tests/fixtures/synthetic/*.out
+
+# Generated reports and packaged artifacts
+output/
+reports/
+*.exe
+*.msi
+*.zip
