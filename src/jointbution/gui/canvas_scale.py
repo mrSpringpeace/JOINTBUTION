@@ -28,6 +28,20 @@ def grid_step(pixels_per_mm: float) -> float:
     return next(size * decade for size in (1.0, 2.0, 5.0, 10.0) if size * decade >= raw)
 
 
+def drawn_size(value: float, largest: float, least: float, most: float) -> float:
+    """Size of a load symbol between ``least`` and ``most``.
+
+    The largest value gets ``most`` and a value near zero gets ``least``, evenly in
+    between. So a small load stays visible beside a large one and a larger load is
+    never drawn smaller. The size is not proportional to the value; the numbers are
+    in the tables. Zero has no size.
+    """
+
+    if value <= 0.0 or largest <= 0.0 or not math.isfinite(value / largest):
+        return 0.0
+    return least + (most - least) * min(value / largest, 1.0)
+
+
 def tick_values(first: float, last: float, step: float) -> list[float]:
     """Multiples of ``step`` from ``first`` to ``last``."""
 

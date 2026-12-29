@@ -22,6 +22,7 @@ from PySide6.QtGui import (
     QFont,
     QMouseEvent,
     QPainter,
+    QPainterPath,
     QPen,
     QPolygonF,
     QResizeEvent,
@@ -39,6 +40,7 @@ from jointbution.gui.canvas_scale import (
     RULER_BOTTOM_PX,
     RULER_LEFT_PX,
     draw_scale,
+    drawn_size,
     grid_step,
     millimetres,
     tick_values,
@@ -48,6 +50,17 @@ from jointbution.gui.theme import GREY_COLORS, ThemeColors
 # Least room around the model bounds, in screen pixels. Longer labels get more.
 _FIT_MARGIN_PX = 26.0
 _LABEL_GAP_PX = 4.0
+
+# Sizes of the load symbols as a part of the longer side of the model bounds.
+# The shortest arrow still reaches out of the fastener symbol (0.03).
+_ARROW_LEAST = 0.08
+_ARROW_MOST = 0.22
+_ARROW_HEAD = 0.035
+_MOMENT_LEAST = 0.07
+_MOMENT_MOST = 0.12
+_MOMENT_STEP = 0.02
+# A fastener force below this part of the largest one is rounding noise of the solver.
+_NOISE = 1.0e-9
 
 
 @dataclass(frozen=True, slots=True)
@@ -64,6 +77,12 @@ class CanvasForce:
     fy_n: float
     x_mm: float
     y_mm: float
+
+
+@dataclass(frozen=True, slots=True)
+class CanvasMoment:
+    load_id: str
+    mz_n_mm: float
 
 
 @dataclass(frozen=True, slots=True)
@@ -99,6 +118,7 @@ class JointCanvas(QGraphicsView):
         self._fasteners: tuple[CanvasFastener, ...] = ()
         self._forces: tuple[CanvasForce, ...] = ()
         self._results: tuple[CanvasResultArrow, ...] = ()
+        self._moments: tuple[CanvasMoment, ...] = ()
         self._label_font = QFont("Segoe UI", 8)
         self._arrow_bounds = QRectF()
         self._room = self._least_room()
@@ -119,10 +139,12 @@ class JointCanvas(QGraphicsView):
         fasteners: tuple[CanvasFastener, ...],
         forces: tuple[CanvasForce, ...],
         results: tuple[CanvasResultArrow, ...],
+        moments: tuple[CanvasMoment, ...] = (),
     ) -> None:
         self._fasteners = fasteners
         self._forces = forces
         self._results = results
+        self._moments = moments
         self._rebuild(preserve_view=self._user_view)
 
     def set_show_coordinates(self, shown: bool) -> None:
@@ -272,7 +294,7 @@ class JointCanvas(QGraphicsView):
         self._room = self._least_room()
         self._draw_axes(bounds)
         max_load = self._max_arrow_magnitude()
-        arrow_span = max(bounds.width(), bounds.height()) * 0.22
+        extent = max(bounds.width(), bounds.height())
         for force in self._forces:
             self._draw_arrow(
                 force.x_mm,
@@ -281,9 +303,12 @@ class JointCanvas(QGraphicsView):
                 force.fy_n,
                 QColor(self._colors.force),
                 max_load,
-                arrow_span,
+                extent,
             )
+        self._draw_moments(extent)
         for result in self._results:
+            if math.hypot(result.qx_n, result.qy_n) < _NOISE * max_load:
+                continue
             self._draw_arrow(
                 result.x_mm,
                 result.y_mm,
@@ -291,7 +316,7 @@ class JointCanvas(QGraphicsView):
                 result.qy_n,
                 QColor(self._colors.result),
                 max_load,
-                arrow_span,
+                extent,
             )
         radius = self.fastener_radius_mm()
         for fastener in self._fasteners:
@@ -418,15 +443,15 @@ class JointCanvas(QGraphicsView):
         vy: float,
         color: QColor,
         max_magnitude: float,
-        arrow_span: float,
+        extent: float,
     ) -> None:
         magnitude = math.hypot(vx, vy)
         if magnitude == 0.0 or not math.isfinite(magnitude) or max_magnitude <= 0.0:
             return
         if not math.isfinite(x_mm) or not math.isfinite(y_mm):
             return
-        length = arrow_span * (magnitude / max_magnitude)
-        if length == 0.0 or not math.isfinite(length):
+        length = drawn_size(magnitude, max_magnitude, _ARROW_LEAST * extent, _ARROW_MOST * extent)
+        if length == 0.0:
             return
         ux = vx / magnitude
         uy = vy / magnitude
@@ -439,8 +464,13 @@ class JointCanvas(QGraphicsView):
         dx_scene = end.x() - start.x()
         dy_scene = end.y() - start.y()
         heading = math.atan2(dy_scene, dx_scene)
-        # Never longer than the arrow, so a small force keeps its direction.
-        head = min(0.16 * arrow_span, 0.6 * length)
+        self._draw_head(end, heading, _ARROW_HEAD * extent, color)
+
+    def _draw_head(self, end: QPointF, heading: float, head: float, color: QColor) -> None:
+        """Arrow head with its tip at ``end``. The heading is a scene angle in radians."""
+
+        pen = QPen(color, 2.0)
+        pen.setCosmetic(True)
         left = QPointF(
             end.x() - head * math.cos(heading - 0.4),
             end.y() - head * math.sin(heading - 0.4),
@@ -450,6 +480,56 @@ class JointCanvas(QGraphicsView):
             end.y() - head * math.sin(heading + 0.4),
         )
         self._scene.addPolygon(QPolygonF([end, left, right]), pen, color)
+
+    def _draw_moments(self, extent: float) -> None:
+        """Arc arrows around the origin; positive Mz turns counter-clockwise.
+
+        A free moment has no point of action, so the origin is only a place to draw
+        it. Several moments get separate radii, the largest moment outside.
+        """
+
+        shown = sorted(
+            (item for item in self._moments if item.mz_n_mm != 0.0 and math.isfinite(item.mz_n_mm)),
+            key=lambda item: abs(item.mz_n_mm),
+        )
+        if not shown:
+            return
+        color = QColor(self._colors.force)
+        pen = QPen(color, 2.0)
+        pen.setCosmetic(True)
+        head = _ARROW_HEAD * extent
+        largest = abs(shown[-1].mz_n_mm)
+        radius = 0.0
+        for item in shown:
+            size = drawn_size(
+                abs(item.mz_n_mm), largest, _MOMENT_LEAST * extent, _MOMENT_MOST * extent
+            )
+            radius = max(size, radius + _MOMENT_STEP * extent) if radius else size
+            turn = 1.0 if item.mz_n_mm > 0.0 else -1.0
+            # Qt measures arc angles counter-clockwise on screen. The gap is at +X.
+            start_deg = 45.0 * turn
+            sweep_deg = 270.0 * turn
+            circle = QRectF(-radius, -radius, 2.0 * radius, 2.0 * radius)
+            path = QPainterPath()
+            path.arcMoveTo(circle, start_deg)
+            path.arcTo(circle, start_deg, sweep_deg)
+            self._scene.addPath(path, pen)
+            self._arrow_bounds = self._arrow_bounds.united(circle)
+            # The arc ends 45 degrees below or above +X, heading back to the gap.
+            along = QPointF(math.sqrt(0.5), -turn * math.sqrt(0.5))
+            tip = path.currentPosition() + along * head
+            self._draw_head(tip, math.atan2(along.y(), along.x()), head, color)
+        corner = -radius * math.sqrt(0.5)
+        for index, item in enumerate(shown):
+            size_px = self._text_size(item.load_id)
+            self._add_label(
+                corner,
+                corner,
+                item.load_id,
+                dx_px=-size_px.width() - 2.0,
+                dy_px=-size_px.height() * (index + 1),
+                color=self._colors.force,
+            )
 
     def _add_label(
         self,

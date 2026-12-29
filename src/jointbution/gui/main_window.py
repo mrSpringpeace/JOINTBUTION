@@ -69,7 +69,13 @@ from jointbution.core import (
 )
 from jointbution.core.errors import DomainError
 from jointbution.gui.allowables_dialog import AllowablesDialog
-from jointbution.gui.canvas import CanvasFastener, CanvasForce, CanvasResultArrow, JointCanvas
+from jointbution.gui.canvas import (
+    CanvasFastener,
+    CanvasForce,
+    CanvasMoment,
+    CanvasResultArrow,
+    JointCanvas,
+)
 from jointbution.gui.icons import line_icon
 from jointbution.gui.legacy_import import (
     LegacyImportRequest,
@@ -1286,6 +1292,13 @@ class MainWindow(QMainWindow):
                 for item in self.session.authored_forces()
             ),
             results=results,
+            moments=tuple(
+                CanvasMoment(
+                    load_id=item.load_id,
+                    mz_n_mm=item.mz.convert_to("N*mm").value,
+                )
+                for item in self.session.authored_moments()
+            ),
         )
         self._load_result_table()
         self._load_shear_check()
