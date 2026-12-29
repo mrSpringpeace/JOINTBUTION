@@ -72,13 +72,15 @@ def test_project_files_are_allowed_only_as_fixtures_and_examples(tmp_path: Path)
     examples = tmp_path / "src" / "jointbution" / "examples"
     for folder in (examples, examples / "deeper", tmp_path / "examples"):
         folder.mkdir(parents=True)
-        (folder / "one.nytx").write_text("{}", encoding="utf-8")
+        (folder / "one.joint").write_text("{}", encoding="utf-8")
     (examples / "old.nyt").write_text("{}", encoding="utf-8")
+    (examples / "old.nytx").write_text("{}", encoding="utf-8")
     findings = _kinds(scrub.scan_tree(tmp_path), "PROTECTED_SOURCE")
     assert sorted(item.relative_path.replace("\\", "/") for item in findings) == [
-        "examples/one.nytx",
-        "src/jointbution/examples/deeper/one.nytx",
+        "examples/one.joint",
+        "src/jointbution/examples/deeper/one.joint",
         "src/jointbution/examples/old.nyt",
+        "src/jointbution/examples/old.nytx",
     ]
 
 

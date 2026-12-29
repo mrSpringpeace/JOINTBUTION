@@ -71,9 +71,9 @@ def _reserve_factors(assessment: JointAssessment) -> dict[str, float]:
 def test_files_are_what_the_generator_writes() -> None:
     builders = _builder().BUILDERS
     assert tuple(builders) == EXAMPLE_NAMES
-    assert {path.stem for path in EXAMPLES_DIR.glob("*.nytx")} == set(EXAMPLE_NAMES)
+    assert {path.stem for path in EXAMPLES_DIR.glob("*.joint")} == set(EXAMPLE_NAMES)
     for name, build in builders.items():
-        text = (EXAMPLES_DIR / f"{name}.nytx").read_text(encoding="utf-8")
+        text = (EXAMPLES_DIR / f"{name}.joint").read_text(encoding="utf-8")
         assert text == dumps_nytx(build()), f"run tools/build_examples.py: {name}"
 
 

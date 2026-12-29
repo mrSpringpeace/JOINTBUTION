@@ -57,7 +57,8 @@ change; older files are migrated when opened.
 - **Examples** — ten projects in *File → Examples*: worked examples of ECSS and
   NASA documents, textbook cases and made-up joints. Each one states its source
   and the expected result.
-- **Project files** — saved as `.nytx`, a readable JSON text.
+- **Project files** — saved as `.joint`, a readable JSON text. Files named
+  `.nytx` by earlier versions still open.
 - **Import of older `.nyt` files** for load distribution. The strength values in
   them are kept, but not used as allowables.
 - **Units** — SI and imperial.
@@ -83,12 +84,12 @@ Then start `JOINTBUTION_GUI.bat`. To build an `.exe`, see
 ## Command line
 
 ```powershell
-.\.venv\Scripts\python.exe -m jointbution validate tests\fixtures\synthetic\minimal_valid.nytx
-.\.venv\Scripts\python.exe -m jointbution solve PROJECT.nytx
-.\.venv\Scripts\python.exe -m jointbution assess PROJECT.nytx
-.\.venv\Scripts\python.exe -m jointbution --language cs report PROJECT.nytx --output REPORT.html
-.\.venv\Scripts\python.exe -m jointbution import-library SOURCE.nytx LIBRARY.json --output TARGET.nytx --snapshot-id SNAPSHOT
-.\.venv\Scripts\python.exe -m jointbution import-nyt SOURCE.nyt --output TARGET.nytx --project-id ID
+.\.venv\Scripts\python.exe -m jointbution validate src\jointbution\examples\double_shear_bolts.joint
+.\.venv\Scripts\python.exe -m jointbution solve PROJECT.joint
+.\.venv\Scripts\python.exe -m jointbution assess PROJECT.joint
+.\.venv\Scripts\python.exe -m jointbution --language cs report PROJECT.joint --output REPORT.html
+.\.venv\Scripts\python.exe -m jointbution import-library SOURCE.joint LIBRARY.json --output TARGET.joint --snapshot-id SNAPSHOT
+.\.venv\Scripts\python.exe -m jointbution import-nyt SOURCE.nyt --output TARGET.joint --project-id ID
 ```
 
 `assess` prints a JSON report. The exit code is 0 whenever a report is produced;

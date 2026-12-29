@@ -1,4 +1,4 @@
-"""Minimal immutable project root for authored .nytx documents.
+"""Minimal immutable project root for authored documents.
 
 Physics results are intentionally absent. Authored distribution inputs,
 optional assessment topology and frozen allowable snapshots remain explicit.

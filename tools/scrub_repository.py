@@ -48,6 +48,7 @@ TEXT_EXTENSIONS = {
     ".html",
     ".in",
     ".ini",
+    ".joint",
     ".json",
     ".md",
     ".nyt",
@@ -89,7 +90,7 @@ BINARY_EXTENSIONS = {
     ".whl",
     ".zip",
 }
-PROTECTED_ARTIFACT_EXTENSIONS = {".bmp", ".nyt", ".nytx", ".out"}
+PROTECTED_ARTIFACT_EXTENSIONS = {".bmp", ".joint", ".nyt", ".nytx", ".out"}
 SYNTHETIC_FIXTURE_DIR = Path("tests") / "fixtures" / "synthetic"
 # Written by tools/build_examples.py; a test compares them with the generator.
 EXAMPLES_DIR = Path("src") / "jointbution" / "examples"
@@ -141,7 +142,7 @@ LICENSE_TEXTS = Path("THIRD_PARTY_LICENSES.txt")
 # Written in two parts so that this file is not a self-hit.
 INTERNAL_ONLY = re.compile("company" + r"[\s_-]?" + "rivet", re.IGNORECASE)
 PATH_LIKE = re.compile(r"[^\s\"'<>()[\]]*[\\/][^\s\"'<>()[\]]*")
-PROTECTED_SUFFIXES = (".nyt", ".nytx")
+PROTECTED_SUFFIXES = (".joint", ".nyt", ".nytx")
 
 
 class ScrubConfigError(Exception):
@@ -261,7 +262,7 @@ def _relative_to(root: Path, path: Path) -> Path:
 
 def _is_synthetic_fixture(relative: Path) -> bool:
     # The examples folder is flat, so a file in a subfolder is not one of them.
-    if relative.parent == EXAMPLES_DIR and relative.suffix.lower() == ".nytx":
+    if relative.parent == EXAMPLES_DIR and relative.suffix.lower() == ".joint":
         return True
     parts = relative.parts
     return parts[: len(SYNTHETIC_FIXTURE_DIR.parts)] == SYNTHETIC_FIXTURE_DIR.parts

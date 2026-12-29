@@ -95,10 +95,10 @@ GUI: Allowables… → Import…
 CLI, z kořene pracovního stromu:
 
 ```powershell
-.\.venv\Scripts\python.exe -m jointbution import-library SOURCE.nytx libraries\mil_hdbk_5j_rt.json --output TARGET.nytx --snapshot-id SNAPSHOT
+.\.venv\Scripts\python.exe -m jointbution import-library SOURCE.joint libraries\mil_hdbk_5j_rt.json --output TARGET.joint --snapshot-id SNAPSHOT
 ```
 
-Příkaz vloží ověřený snímek do jiného `.nytx`. Zdrojový projekt ani knihovna
+Příkaz vloží ověřený snímek do jiného `.joint`. Zdrojový projekt ani knihovna
 se nepřepisují. Import neprovádí pevnostní kontrolu.
 
 ## Rozhodnutí uživatele

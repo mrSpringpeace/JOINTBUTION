@@ -140,6 +140,7 @@ from jointbution.gui.theme import (
 from jointbution.gui.topology_editor_dialog import TopologyEditorDialog
 from jointbution.gui.worker import R0SolveWorker
 from jointbution.i18n import SUPPORTED_LOCALES, MissingMessageKeyError, translate
+from jointbution.io import PROJECT_SUFFIX
 from jointbution.io.atomic import write_bytes_atomically
 from jointbution.io.errors import LegacyNytError, NytxError
 from jointbution.orchestration import LoadSetRun, load_set_ids
@@ -295,7 +296,7 @@ class MainWindow(QMainWindow):
         self._set_status_kind("ready")
 
     def import_legacy_path(self, request: LegacyImportRequest) -> None:
-        """Import, save and adopt a ``.nytx`` target. Skips dirty confirmation."""
+        """Import, save and adopt a project target. Skips dirty confirmation."""
 
         self.last_legacy_import_summary = None
         outcome = run_legacy_import(request)
@@ -2014,7 +2015,7 @@ class MainWindow(QMainWindow):
             self,
             self._tr("gui.dialog.open_title"),
             "",
-            self._tr("gui.filter.nytx"),
+            self._tr("gui.filter.project_open"),
         )
         if selected == "":
             return
@@ -2049,8 +2050,8 @@ class MainWindow(QMainWindow):
         target_text, _filter = QFileDialog.getSaveFileName(
             self,
             self._tr("gui.dialog.import_nyt_target_title"),
-            str(source.with_suffix(".nytx")),
-            self._tr("gui.filter.nytx"),
+            str(source.with_suffix(PROJECT_SUFFIX)),
+            self._tr("gui.filter.project"),
         )
         if target_text == "":
             return
@@ -2086,11 +2087,12 @@ class MainWindow(QMainWindow):
             self._show_error(exc)
 
     def _on_save_as_triggered(self) -> None:
+        path = self.session.path
         selected, _filter = QFileDialog.getSaveFileName(
             self,
             self._tr("gui.dialog.save_title"),
-            "",
-            self._tr("gui.filter.nytx"),
+            "" if path is None else str(path.with_suffix(PROJECT_SUFFIX)),
+            self._tr("gui.filter.project"),
         )
         if selected == "":
             return

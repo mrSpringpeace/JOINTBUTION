@@ -34,13 +34,14 @@ private_data/
 validation_private/
 *.nyt
 *.nytx
+*.joint
 *.out
 *.bmp
 
 # Pouze explicitně anonymizované/syntetické fixture smějí být verzované
 !tests/fixtures/synthetic/*.nyt
 !tests/fixtures/synthetic/*.nytx
-!src/jointbution/examples/*.nytx
+!src/jointbution/examples/*.joint
 !tests/fixtures/synthetic/*.out
 
 # Generated reports and packaged artifacts

@@ -61,7 +61,7 @@ from jointbution.core import (
     StatisticalBasis,
     UnitSystem,
 )
-from jointbution.io import dumps_nytx, loads_allowable_library
+from jointbution.io import PROJECT_SUFFIX, dumps_nytx, loads_allowable_library
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES_DIR = ROOT / "src" / "jointbution" / "examples"
@@ -842,7 +842,7 @@ BUILDERS = {
 def main() -> int:
     EXAMPLES_DIR.mkdir(exist_ok=True)
     for name, build in BUILDERS.items():
-        path = EXAMPLES_DIR / f"{name}.nytx"
+        path = EXAMPLES_DIR / f"{name}{PROJECT_SUFFIX}"
         path.write_text(dumps_nytx(build()), encoding="utf-8", newline="\n")
         print(path.name)
     return 0

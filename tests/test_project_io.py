@@ -108,6 +108,18 @@ def test_save_refuses_nyt_suffix_and_does_not_change_existing_bytes(
     assert target.read_bytes() == original
 
 
+@pytest.mark.parametrize("name", ["model.joint", "model.JOINT", "model.nytx"])
+def test_current_and_former_suffix_hold_the_same_content(
+    minimal_document: ProjectDocument,
+    tmp_path: Path,
+    name: str,
+) -> None:
+    target = tmp_path / name
+    save_nytx(minimal_document, target)
+    assert target.read_text(encoding="utf-8") == dumps_nytx(minimal_document)
+    assert load_nytx(target) == minimal_document
+
+
 def test_save_refuses_non_nytx_suffix(
     minimal_document: ProjectDocument,
     tmp_path: Path,

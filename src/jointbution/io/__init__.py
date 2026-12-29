@@ -40,6 +40,7 @@ from jointbution.io.legacy_nyt import (
 )
 from jointbution.io.project_json import (
     FORMAT_ID,
+    PROJECT_SUFFIX,
     SCHEMA_VERSION,
     AssessmentIdentity,
     LibrarySnapshotIdentity,
@@ -65,6 +66,7 @@ __all__ = [
     "FORMAT_ID",
     "LIBRARY_FORMAT_ID",
     "LIBRARY_SCHEMA_VERSION",
+    "PROJECT_SUFFIX",
     "RESULT_FORMAT_ID",
     "RESULT_SCHEMA_VERSION",
     "SCHEMA_VERSION",

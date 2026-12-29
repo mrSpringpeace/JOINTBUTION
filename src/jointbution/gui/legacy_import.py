@@ -1,4 +1,4 @@
-"""Qt-free desktop workflow for importing a legacy ``.nyt`` file to ``.nytx``.
+"""Qt-free desktop workflow for importing a legacy ``.nyt`` file to a project.
 
 This module does not parse legacy lines or reproduce mapping equations.
 Byte decoding, grammar and conversion stay in ``import_legacy_nyt``; atomic
@@ -108,7 +108,7 @@ def _summarize(imported: LegacyNytImportResult) -> LegacyImportSummary:
 
 
 def run_legacy_import(request: LegacyImportRequest) -> LegacyImportOutcome:
-    """Import in memory, then atomically save only the ``.nytx`` target.
+    """Import in memory, then atomically save only the project target.
 
     Identical resolved source and target are refused before any read or write
     so a ``.nyt`` path cannot be used as the save destination by accident.

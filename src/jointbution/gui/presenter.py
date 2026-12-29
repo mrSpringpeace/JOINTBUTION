@@ -2120,7 +2120,7 @@ class EditorSession:
         self._adopt(make_default_si_r0_document(), None)
 
     def open_path(self, path: Path | str) -> None:
-        """Load and validate a ``.nytx`` file. The source file is not written."""
+        """Load and validate a project file. The source file is not written."""
 
         target = Path(path)
         document = load_nytx(target)

@@ -296,8 +296,8 @@ def test_dialog_cancellations_and_dirty_guard_are_noops(
     qapp.processEvents()
     assert option_calls == ["options"]
     assert len(save_calls) == 1
-    assert save_calls[0][1] == str(source.with_suffix(".nytx"))
-    assert save_calls[0][2] == "JOINTBUTION project (*.nytx)"
+    assert save_calls[0][1] == str(source.with_suffix(".joint"))
+    assert save_calls[0][2] == "JOINTBUTION project (*.joint)"
     assert _snapshot(window) == before
     assert source.read_bytes() == original
     assert not target.exists()

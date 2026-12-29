@@ -1,4 +1,4 @@
-"""Allowable-library JSON. The snapshot hash rule is the ``.nytx`` rule.
+"""Allowable-library JSON. The snapshot hash rule is the project-file rule.
 
 The file is one library, not a project. ``content_sha256`` is the lowercase
 SHA-256 of the compact UTF-8 JSON of ``library_id``, ``library_revision``

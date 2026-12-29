@@ -10,7 +10,7 @@ from __future__ import annotations
 from importlib import resources
 
 from jointbution.core import ProjectDocument
-from jointbution.io import loads_nytx
+from jointbution.io import PROJECT_SUFFIX, loads_nytx
 
 # Menu order: worked examples of public sources first, then made-up ones.
 EXAMPLE_NAMES = (
@@ -32,5 +32,5 @@ def load_example(name: str) -> ProjectDocument:
 
     if name not in EXAMPLE_NAMES:
         raise ValueError(f"Unknown example: {name}")
-    file = resources.files("jointbution.examples").joinpath(f"{name}.nytx")
+    file = resources.files("jointbution.examples").joinpath(f"{name}{PROJECT_SUFFIX}")
     return loads_nytx(file.read_text(encoding="utf-8"))

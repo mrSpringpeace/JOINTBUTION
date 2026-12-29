@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 from PySide6.QtGui import QAction
-from PySide6.QtWidgets import QApplication, QLabel, QMenu
+from PySide6.QtWidgets import QApplication, QFileDialog, QLabel, QMenu
 
 from conftest import isolated_gui_preferences
 from jointbution.examples import EXAMPLE_NAMES
@@ -55,3 +55,27 @@ def test_unsaved_work_is_kept_when_the_user_declines(window: MainWindow) -> None
     window._confirm_discard = lambda: False  # type: ignore[method-assign]
     _action(window, "overloaded_joint").trigger()
     assert window.session.document is before
+
+
+def test_save_as_offers_the_joint_suffix_and_open_accepts_the_former_one(
+    window: MainWindow, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls: list[tuple[str, str]] = []
+
+    def answer(*args: object) -> tuple[str, str]:
+        calls.append((str(args[2]), str(args[3])))
+        return "", ""
+
+    monkeypatch.setattr(QFileDialog, "getSaveFileName", answer)
+    monkeypatch.setattr(QFileDialog, "getOpenFileName", answer)
+    window.action_language_en.trigger()
+    window.action_save_as.trigger()
+    former = tmp_path / "bracket.nytx"
+    window.save_path(former)
+    window.action_save_as.trigger()
+    window.action_open.trigger()
+    assert calls == [
+        ("", "JOINTBUTION project (*.joint)"),
+        (str(tmp_path / "bracket.joint"), "JOINTBUTION project (*.joint)"),
+        ("", "JOINTBUTION project (*.joint *.nytx)"),
+    ]

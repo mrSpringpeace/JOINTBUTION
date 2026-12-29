@@ -1,5 +1,6 @@
 # Generated files are compared byte for byte, so a checkout must not change them.
 * text=auto
 *.json text eol=lf
+*.joint text eol=lf
 *.nytx text eol=lf
 *.bat text eol=crlf

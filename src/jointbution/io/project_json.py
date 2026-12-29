@@ -1,4 +1,4 @@
-"""Deterministic UTF-8 JSON adapter for ``.nytx`` schema v10.
+"""Deterministic UTF-8 JSON adapter for project files.
 
 Schema 1 documents migrate missing ``scalar_stiffness`` to ``None``.
 Schema 1 and 2 migrate to ``assessment_input=None``, empty snapshots and
@@ -509,7 +509,10 @@ SNAPSHOT_KEYS = (
     "allowables",
 )
 
-_NYTX_SUFFIX = ".nytx"
+# New projects use the first suffix. Earlier builds wrote the second one with the
+# same content, so such a file can still be opened and saved.
+PROJECT_SUFFIX = ".joint"
+PROJECT_SUFFIXES = (PROJECT_SUFFIX, ".nytx")
 _NYT_SUFFIX = ".nyt"
 
 
@@ -2707,7 +2710,7 @@ def _read_utf8(path: Path) -> str:
 
 
 def load_nytx(path: Path) -> ProjectDocument:
-    """Load and validate a ``.nytx`` file from ``path``."""
+    """Load and validate a project file from ``path``."""
 
     return loads_nytx(_read_utf8(path))
 
@@ -2717,12 +2720,12 @@ def _assert_nytx_target(path: Path) -> None:
     if suffix == _NYT_SUFFIX:
         raise InvalidTargetError(
             "NYT_OVERWRITE_REFUSED",
-            "Refusing to write a .nyt path; save the project as .nytx.",
+            f"Refusing to write a .nyt path; save the project as {PROJECT_SUFFIX}.",
         )
-    if suffix != _NYTX_SUFFIX:
+    if suffix not in PROJECT_SUFFIXES:
         raise InvalidTargetError(
             "INVALID_TARGET_SUFFIX",
-            f"Refusing target suffix {path.suffix!r}; only {_NYTX_SUFFIX} is allowed.",
+            f"Refusing target suffix {path.suffix!r}; use {PROJECT_SUFFIX}.",
         )
     if path.exists() and path.suffix.lower() == _NYT_SUFFIX:
         raise InvalidTargetError(
