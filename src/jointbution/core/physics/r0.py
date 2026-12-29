@@ -23,7 +23,7 @@ R0_METHOD_ID = "r0"
 R0_METHOD_REVISION = "0.1"
 
 # Residual denominators for the unloaded state. They never correct forces.
-# Canonical units: 1 N, 1 mm, 1 N·mm (docs/VALIDACE_A_PLAN.md section 6).
+# Canonical units: 1 N, 1 mm, 1 N·mm.
 _FORCE_RESIDUAL_REF_N = 1.0
 _LENGTH_RESIDUAL_FLOOR_MM = 1.0
 _MOMENT_RESIDUAL_REF_N_MM = 1.0
@@ -156,8 +156,8 @@ def solve_rigid_planar_group(request: RigidPlanarGroupInput) -> RigidPlanarGroup
     finite; identities must be unique and non-empty; every weight must be
     strictly positive.
 
-    Equilibrium residuals are always returned. Residual scales follow
-    ``docs/VALIDACE_A_PLAN.md`` section 6 and are never used to patch the
+    Equilibrium residuals are always returned. Residual scales are stated
+    in the Theory Manual, chapter Load distribution, and are never used to patch the
     fastener forces.
 
     Sources
@@ -166,7 +166,7 @@ def solve_rigid_planar_group(request: RigidPlanarGroupInput) -> RigidPlanarGroup
     page 17 (equal-fastener eccentric group: primary/direct shear plus
     secondary/moment shear, combined as a vector). Weighted
     generalization, sign convention and special cases:
-    ``docs/FYZIKA_A_METODY.md``, sections 2-3, revision 0.1.
+    Theory Manual, chapter Load distribution.
     """
 
     if not isinstance(request, RigidPlanarGroupInput):

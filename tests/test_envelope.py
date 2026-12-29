@@ -167,7 +167,7 @@ def test_empty_envelope_is_not_a_vacuous_pass() -> None:
 
 
 def test_complete_cases_plus_one_unsolved_set_stay_incomplete() -> None:
-    """Harness discriminator: a missing set must not hide behind complete ones."""
+    """A missing set must not hide behind complete ones."""
 
     from jointbution.core import AssessmentCheckSet, AssessmentCompleteness
     from jointbution.core.assessment.envelope import EnvelopeCaseResult, build_envelope

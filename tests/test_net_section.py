@@ -3,7 +3,7 @@
 Section 9.5.2 is the cited worked example. Figure 9-15 and that example
 take the stagger along the load and the spacing across the load. The
 handbook lines ABCDF and ABCEG are the hole sequences B-C-D and B-C-E;
-A, F and G are plate edges, not holes. Owner decision of 2026-10-27:
+A, F and G are plate edges, not holes. Scope:
 sigma_ult is Ftu.
 """
 

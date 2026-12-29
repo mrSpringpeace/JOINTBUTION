@@ -2,8 +2,7 @@
 
 ``public_nasa_mil`` is NASA-STD-5020B fastener shear plus member bearing of
 every stack layer at every fastener. The set also requires edge shear-out of
-every fastener and layer, then net-section tension of every layer. Owner
-decision of 2026-10-27.
+every fastener and layer, then net-section tension of every layer.
 
 The summary is ``summarize_assessment`` of the required checks in report
 order: the set's own checks, then shear-out by fastener and layer, then

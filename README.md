@@ -54,7 +54,7 @@ change; older files are migrated when opened.
 - **No silent defaults** — a missing input leaves the check incomplete, and the
   joint cannot be reported as passed.
 - **Reports** — HTML, PDF and CSV, and a JSON report from the command line.
-- **Examples** — ten projects in *File → Examples*: worked examples of ECSS and
+- **Examples** — eleven projects in *File → Examples*: worked examples of ECSS and
   NASA documents, textbook cases and made-up joints. Each one states its source
   and the expected result.
 - **Project files** — saved as `.joint`, a readable JSON text. Files named
@@ -95,14 +95,18 @@ Then start `JOINTBUTION_GUI.bat`. To build an `.exe`, see
 `assess` prints a JSON report. The exit code is 0 whenever a report is produced;
 the verdict is inside the report.
 
-## Documentation (in Czech)
+## Documentation
 
-- [physics and methods](docs/FYZIKA_A_METODY.md)
-- [architecture and data](docs/ARCHITEKTURA_A_DATA.md)
-- [validation](docs/VALIDACE_A_PLAN.md)
-- [sources](docs/ZDROJE.md) and the [source matrix](docs/ASSESSMENT_SOURCE_MATRIX.md)
-- [material library](libraries/README.md)
-- [rules for the code](AGENTS.md)
+| Manual | What it is for |
+|---|---|
+| [Quick Guide](manuals/JOINTBUTION_1_Quick_Guide.pdf) | one joint from opening to the report, in a quarter of an hour |
+| [User Guide](manuals/JOINTBUTION_2_User_Guide.pdf) | every page, window and field, results, reports, files and the command line |
+| [Worked Examples](manuals/JOINTBUTION_3_Worked_Examples.pdf) | the eleven shipped projects, with hand calculations |
+| [Theory Manual](manuals/JOINTBUTION_4_Theory_Manual.pdf) | equations, sources, limits of the methods and verification |
+
+The numbers and field names in the manuals come from the program itself; see
+[tools/build_manuals.py](tools/build_manuals.py). The content of the material
+library is described, in Czech, in [libraries/README.md](libraries/README.md).
 
 ---
 
@@ -119,9 +123,8 @@ to the limit, so RF ≥ 1 means the check passes.
 
 The tests compare the results with worked examples from the public handbooks,
 hand calculations, and general properties such as equilibrium, rotation of the
-joint and a change of units. The cases are listed in
-[validation](docs/VALIDACE_A_PLAN.md).
-
+joint and a change of units. The main cases are listed in
+the [Theory Manual](manuals/JOINTBUTION_4_Theory_Manual.pdf).
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q --basetemp .pytest_tmp

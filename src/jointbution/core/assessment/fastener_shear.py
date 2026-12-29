@@ -11,13 +11,13 @@ F_su*A_m. D is the nominal shank diameter. A_m is the authored minimum
 minor-diameter area. F_su is the allowable ultimate shear strength.
 
 Eq. 14 (a margin that applies a fitting factor and a factor of safety to a
-limit load) is not this method. Owner decision of 2026-10-26: authored
+limit load) is not this method. Authored
 loads are already ultimate, and the reserve factor is the allowable load
 divided by the shear-plane load. No factor of safety, fitting factor or
 other load multiplier is applied. PASS when that ratio is greater than or
 equal to one, including exact equality.
 
-The equal split of a symmetric double-shear resultant is the owner's
+The equal split of a symmetric double-shear resultant is an
 assumption for a configuration that derive_joint_configuration has already
 classified as symmetric. It is not an equilibrium solution of an asymmetric
 stack. An asymmetric stack stays out of scope and is not split.
@@ -90,7 +90,7 @@ NASA_STD_5020B_SHEAR_SOURCE = AssessmentSource(
     limitations=(
         (
             "Authored loads are ultimate; no factor of safety or fitting "
-            "factor is applied (owner decision 2026-10-26)."
+            "factor is applied."
         ),
         (
             "Rivets use the same area-times-Fsu form with nominal shank "
@@ -942,7 +942,7 @@ def _plane_load(resultant: Quantity, configuration: JointConfiguration) -> Quant
     """Shear demand of one plane. Eq. 12 and Eq. 13 are per shear plane.
 
     Single shear carries the whole ultimate resultant. Symmetric double
-    shear carries half of it on each plane. That split is the owner
+    shear carries half of it on each plane. That split is an
     assumption and is reached only after the stack has been derived as
     symmetric.
     """

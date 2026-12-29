@@ -1,6 +1,6 @@
 """Edge shear-out. ECSS-E-HB-32-23A Rev.1 section 9.3.5, Eq. 9.3.26 and 9.3.27.
 
-Owner decision of 2026-10-27: ultimate reserve factor only, both check sets.
+Scope: ultimate reserve factor only, both check sets.
 The synthetic Fsu of 270 MPa is not a handbook allowable.
 """
 
@@ -297,7 +297,7 @@ def test_two_diameter_limit_counts_the_hole(imperial: bool) -> None:
     checked = _one(with_hole(6.6), claims, load)[0]
     assert checked.check.applicability is AssessmentApplicability.APPLICABLE
     assert checked.edge_distance_ratio == pytest.approx(12.5 / 6.6, rel=1e-12)
-    # The owner's length rule keeps the nominal radius: 12.5 - 3 = 9.5 mm.
+    # The length rule keeps the nominal radius: 12.5 - 3 = 9.5 mm.
     assert checked.allowable_load is not None
     assert checked.allowable_load.value == pytest.approx(2.0 * 9.5 * 2.0 * 270.0, rel=1e-12)
     assert checked.reserve_factor == pytest.approx(10260.0 / 3000.0, rel=1e-12)

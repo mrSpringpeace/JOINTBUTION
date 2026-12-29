@@ -1,8 +1,7 @@
 """Analytic anchors for method R0.
 
-Expected values are the closed-form results from
-``docs/FYZIKA_A_METODY.md`` sections 2-3 and the cases in
-``docs/VALIDACE_A_PLAN.md`` section 2. They are not a second copy of the
+Expected values are the closed-form results of the Theory Manual, chapter Load
+distribution. They are not a second copy of the
 solver implementation.
 """
 

@@ -49,8 +49,7 @@ class AssessmentSummary:
 
     Completeness and verdict are independent: a required fail remains fail
     while another required check can still make the set incomplete
-    (docs/VALIDACE_A_PLAN.md acceptance case S08 and the fail-plus-incomplete
-    discriminator).
+    (Theory Manual, chapter Verdict).
     """
 
     completeness: AssessmentCompleteness
@@ -165,7 +164,7 @@ def summarize_assessment(checks: tuple[AssessmentCheck, ...]) -> AssessmentSumma
 
     Optional pass or fail records are ignored for completeness and verdict.
     A required pass cannot hide a missing required bearing allowable
-    (docs/VALIDACE_A_PLAN.md S08).
+    (Theory Manual, chapter Verdict).
     """
 
     if not isinstance(checks, tuple):

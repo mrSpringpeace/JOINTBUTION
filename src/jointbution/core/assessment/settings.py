@@ -67,10 +67,10 @@ class AssessmentSettings:
             )
 
 
-# Owner product default (2026-10-26): one material value, A/B switched on
+# Product default: one material value, A/B switched on
 # explicitly, and the public NASA/MIL check set. That set keeps today's
 # fastener-shear behaviour and adds member bearing. The serializer always
-# writes this value; it is not omitted. Owner decision 2026-10-27: the
+# writes this value; it is not omitted. The
 # default shear-out length is a_l = e - D/2.
 DEFAULT_ASSESSMENT_SETTINGS = AssessmentSettings(
     AllowableBasisMode.SINGLE_VALUE,

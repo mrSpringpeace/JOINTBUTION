@@ -1,4 +1,4 @@
-"""Figure 9-16 reduction factor. Harness digitization of 2026-10-27.
+"""Figure 9-16 reduction factor. Digitization of 2026-10-27.
 
 ECSS-E-HB-32-23A Rev.1 section 9.3.3.2. Only the solid curve portions are
 stored. The expected table is written out here so a changed ordinate fails.

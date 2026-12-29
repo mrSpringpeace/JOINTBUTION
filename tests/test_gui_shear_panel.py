@@ -131,7 +131,7 @@ def test_tooltip_localizes_known_codes_and_shows_unknown_codes_raw(
     assert "Thread minor area" in english
     assert "mystery_input" in english
     assert "Zero shear load" in english
-    assert "Rivet capacity uses the owner classic method" in english
+    assert "Rivet capacity is Fsu times the shank area" in english
     assert "NOT_A_CODE" in english
     assert "Thread in plane: yes" in english
     assert "Area [mm²]: \n" in english
@@ -144,7 +144,7 @@ def test_tooltip_localizes_known_codes_and_shows_unknown_codes_raw(
     assert "Žádná shodná dovolená Fsu" in czech
     assert "Plocha malého průměru závitu" in czech
     assert "Nulové střihové zatížení" in czech
-    assert "Únosnost nýtu zůstává klasickou metodou vlastníka" in czech
+    assert "Únosnost nýtu je Fsu krát plocha dříku" in czech
     assert "NOT_A_CODE" in czech
     assert "fsu_allowable:not_a_status" in czech
     assert "mystery_input" in czech

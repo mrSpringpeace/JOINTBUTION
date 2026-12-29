@@ -4,3 +4,4 @@
 *.joint text eol=lf
 *.nytx text eol=lf
 *.bat text eol=crlf
+*.pdf binary

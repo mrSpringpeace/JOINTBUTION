@@ -20,6 +20,7 @@ EXAMPLE_NAMES = (
     "nasa_bracket_tension",
     "nasa_preloaded_m12",
     "mil_riveted_lap_joint",
+    "fitting_load_cases",
     "double_shear_bolts",
     "square_group_moment",
     "unequal_stiffness",

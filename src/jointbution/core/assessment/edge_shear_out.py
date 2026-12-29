@@ -26,7 +26,7 @@ is taken towards the edge and the check warns
 ``SHEAR_OUT_FULL_FORCE_ASSUMED``. An authored normal without force
 components is incomplete.
 
-Owner decision of 2026-10-27: ultimate shear-out only, in both check sets,
+Scope: ultimate shear-out only, in both check sets,
 reserve factor only, no factor of safety. A missing Fsu claim falls back
 to 0.6 times one matched Ftu, with ``FSU_ESTIMATED_FROM_FTU``. An ambiguous
 Fsu claim does not fall back. Since 2026-12-29 the estimate can fail the
@@ -99,8 +99,7 @@ ECSS_EDGE_SHEAR_OUT_SOURCE = AssessmentSource(
     limitations=(
         (
             "Ultimate shear-out only, in both check sets. No factor of "
-            "safety is applied. The reserve factor is the only result "
-            "(owner decision 2026-10-27)."
+            "safety is applied. The reserve factor is the only result."
         ),
         (
             "The shear-out length follows the project rule: e minus D/2, "
@@ -302,7 +301,7 @@ class EdgeShearOutResult:
 
     ``fsu_allowable_ids`` names the claim that supplied the stress: the
     matched Fsu claim, or the Ftu claim when Fsu was estimated from it.
-    ``fsu_estimated`` is true only for that owner fallback.
+    ``fsu_estimated`` is true only for that fallback.
     """
 
     fastener_id: str
@@ -850,7 +849,7 @@ class _ResolvedFsu:
 
 
 def _estimated_fsu(claim: AllowableDefinition) -> Quantity:
-    """Owner rule: one matched Ftu supplies Fsu as 0.6 times that Ftu, in MPa."""
+    """Estimate: one matched Ftu supplies Fsu as 0.6 times that Ftu, in MPa."""
 
     ftu_mpa = claim.value.convert_to("MPa")
     return Quantity(
@@ -859,7 +858,7 @@ def _estimated_fsu(claim: AllowableDefinition) -> Quantity:
         provenance=Provenance.DERIVED,
         confidence=ftu_mpa.confidence,
         source=(
-            f"{_METHOD_TRACE}; owner decision 2026-10-27, Fsu taken as 0.6 "
+            f"{_METHOD_TRACE}; estimate, Fsu taken as 0.6 "
             f"times matched Ftu allowable {claim.allowable_id}"
         ),
     )

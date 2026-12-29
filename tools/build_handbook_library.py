@@ -24,7 +24,7 @@ ultimate stress (Fbru) for edge margins e/D = 1.5 and 2.0. Bearing values
 for e/D of 1.5 are not intended for designs of e/D < 1.5. Bearing design
 properties apply to t/D 0.25-0.50. Bearing values are dry-pin values.
 
-Owner decision of 2026-10-26: the transcribed tables are room-temperature
+The transcribed tables are room-temperature
 values. No temperature curve is applied. Every claim is limited to
 288.15 K-303.15 K (15 °C-30 °C). Confidence 1.0 means the magnitude is the
 transcribed table value, not that the handbook edition is current.
@@ -64,7 +64,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[1]
 _BEARING_LIMITATION = (
     "dry-pin bearing value; valid for t/D 0.25-0.50; e/D below 1.5 not covered"
 )
-# Owner decision 2026-10-26. The handbook tables are room-temperature
+# The handbook tables are room-temperature
 # values. No temperature curve is applied. Shared by every profile.
 _ROOM_TEMPERATURE_MIN_K = 288.15
 _ROOM_TEMPERATURE_MAX_K = 303.15

@@ -105,6 +105,7 @@ def test_verdicts() -> None:
         "nasa_bracket_tension": ["pass"],
         "nasa_preloaded_m12": ["pass"],
         "mil_riveted_lap_joint": ["pass", "pass", "pass"],
+        "fitting_load_cases": ["pass"] * 7,
         "double_shear_bolts": ["pass"],
         "overloaded_joint": ["fail"],
     }
@@ -217,3 +218,55 @@ def test_textbook_force_distributions() -> None:
     stiff = _forces("unequal_stiffness")
     assert stiff["F1"] == pytest.approx((0.0, 2000.0), abs=1e-6)
     assert stiff["F2"] == pytest.approx((0.0, 6000.0), abs=1e-6)
+
+
+def test_load_cases_add_up_and_the_envelope_names_the_governing_set() -> None:
+    document = load_example("fitting_load_cases")
+    run = solve_load_sets(document)
+    forces = {
+        entry.load_set_id: {
+            item.fastener_id: (item.qx_n, item.qy_n)
+            for item in entry.bundle.run.result.fasteners
+        }
+        for entry in run.entries
+        if entry.bundle is not None
+    }
+    # Six equal bolts, x = -25 and 25, y = -40, 0 and 40: the sum of r squared is
+    # 6*25**2 + 4*40**2 = 10150 mm2.
+    assert forces["Pull"]["F2"] == pytest.approx((4000.0, 0.0))
+    side = 9000.0 * 60.0 / 10150.0
+    assert forces["Side"]["F2"] == pytest.approx((side * 40.0, 1500.0 + side * 25.0))
+    twist = -300000.0 / 10150.0
+    assert forces["Twist"]["F2"] == pytest.approx((twist * 40.0, twist * 25.0))
+    factors = {
+        "Pull + Side": {"Pull": 1.0, "Side": 1.0},
+        "Pull - Side": {"Pull": 1.0, "Side": -1.0},
+        "All": {"Pull": 1.0, "Side": 0.5, "Lift": 1.0, "Twist": 1.0},
+    }
+    for combination, terms in factors.items():
+        for name, force in forces[combination].items():
+            for axis in (0, 1):
+                expected = sum(factor * forces[case][name][axis] for case, factor in terms.items())
+                assert force[axis] == pytest.approx(expected, abs=1e-6)
+
+    # Every load set is assessed alone; the envelope takes the lowest of them.
+    envelope = assess_load_sets(document, run)
+    lowest: dict[str, tuple[float, str]] = {}
+    for case in envelope.cases:
+        assert case.assessment is not None
+        for check_id, factor in _reserve_factors(case.assessment).items():
+            if check_id not in lowest or factor < lowest[check_id][0]:
+                lowest[check_id] = (factor, case.load_set_id)
+    assert lowest["fastener_shear:F2"][1] == "Pull + Side"
+    assert lowest["fastener_shear:F6"][1] == "Pull - Side"
+    shear = 540.0 * math.pi * 16.0
+    force = math.hypot(*forces["Pull + Side"]["F2"])
+    assert lowest["fastener_shear:F2"][0] == pytest.approx(shear / force)
+    # Fz/6 plus the heel moment on the two far bolts of rows r = 40 and 80 mm.
+    tension = 20000.0 / 6.0 + 2.0e6 * 80.0 / (2.0 * (40.0**2 + 80.0**2))
+    assert tension == pytest.approx(13333.3, abs=0.1)
+    # On equal factors the first load set stays, so Lift comes before All.
+    assert lowest["fastener_tension:F6"] == (pytest.approx(900.0 * 36.6 / tension), "Lift")
+    assert lowest["fastener_interaction:F5"] == (pytest.approx(2.34, abs=0.005), "All")
+    rows = {row.check_id: row for row in envelope.rows}
+    assert rows["fastener_interaction:F5"].governing_load_set_id == "All"

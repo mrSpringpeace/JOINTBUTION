@@ -1005,6 +1005,7 @@ def test_unknown_enum_string_is_rejected_on_check_construction() -> None:
     assert exc_info.value.code == "INVALID_REQUIRED"
 
 
+@pytest.mark.skipif(not MATRIX.exists(), reason="working documents are not in the public tree")
 def test_source_matrix_covers_every_closed_scope_row_and_status() -> None:
     text = MATRIX.read_text(encoding="utf-8")
     kinds = (

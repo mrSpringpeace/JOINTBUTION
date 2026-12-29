@@ -134,6 +134,8 @@ def test_only_an_unchanged_listed_image_is_accepted(tmp_path: Path) -> None:
         "unlisted.png",
         "unlisted.ico",
         "listed.pdf",
+        "unlisted.pdf",
+        "listed.zip",
     )
     for name in names:
         (assets / name).write_bytes(image)
@@ -145,14 +147,16 @@ def test_only_an_unchanged_listed_image_is_accepted(tmp_path: Path) -> None:
         "assets/changed.png": record,
         "assets/no_license.png": {**record, "license": ""},
         "assets/listed.pdf": record,
+        "assets/listed.zip": record,
     }
     (assets / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     refused = [item.relative_path for item in _kinds(scrub.scan_tree(tmp_path), "BINARY")]
     assert refused == [
         "assets/changed.png",
-        "assets/listed.pdf",
+        "assets/listed.zip",
         "assets/no_license.png",
         "assets/unlisted.ico",
+        "assets/unlisted.pdf",
         "assets/unlisted.png",
         "listed.png",
     ]

@@ -1,6 +1,6 @@
 """Fail-closed selection of one sourced allowable claim.
 
-Owner decision of 2026-10-26: a field the subject needs and the claim leaves
+Rules: a field the subject needs and the claim leaves
 None never matches; two fitting claims stay ambiguous; missing design
 temperature is not room temperature; symmetric double shear requires
 identical outer qualifiers and exactly equal thickness. No public standard
@@ -334,7 +334,7 @@ def derive_joint_configuration(
         layers[0].thickness.convert_to("mm").value,
         layers[2].thickness.convert_to("mm").value,
     )
-    # Exact equality is the owner rule; a tolerance would be an unsourced engineering decision.
+    # Exact equality is intended; a tolerance would be an unsourced engineering decision.
     outers_differ = _qualifier_key(outer_members[0]) != _qualifier_key(outer_members[1])
     if outers_differ or outer_thickness_mm[0] != outer_thickness_mm[1]:
         return JointConfigurationDerivation(
@@ -383,8 +383,8 @@ def _require_fastener(
 def _range_contains(window: QuantityRange, subject: Quantity, target_unit: str) -> bool:
     """Inclusive bounds after conversion to ``target_unit``. No tolerance.
 
-    Stored Quantity objects are not rewritten. Exact comparison is the
-    owner rule; a tolerance would be an unsourced engineering decision.
+    Stored Quantity objects are not rewritten. Exact comparison is
+    intended; a tolerance would be an unsourced engineering decision.
     """
 
     lower = window.minimum.convert_to(target_unit).value

@@ -13,5 +13,29 @@
     "sha256": "e2db13bcc8a4a2bfa6fd1946884d456050d525ab4d4d032bac1251d5fc4c8ba4",
     "source": "Drawn by tools/draw_icon.py",
     "license": "Apache-2.0"
+  },
+  "manuals/JOINTBUTION_1_Quick_Guide.pdf": {
+    "sha256": "4e4952d98e5dee8a3d44f8de710d50e2a038f8298a2f3527d0a7839b68e2bf80",
+    "source": "Typeset by tools/build_manuals.py from manuals/src/quick_guide.typ",
+    "sources_sha256": "d5b7546eb2b575ca87f4b246ae97e888916fed862119d29f8c648bec89e775bf",
+    "license": "Apache-2.0"
+  },
+  "manuals/JOINTBUTION_2_User_Guide.pdf": {
+    "sha256": "6e40738c2d01199a993b0c9e35471e5fde4d69fbec247c6c8a867714e77ebb71",
+    "source": "Typeset by tools/build_manuals.py from manuals/src/user_guide.typ",
+    "sources_sha256": "d5b7546eb2b575ca87f4b246ae97e888916fed862119d29f8c648bec89e775bf",
+    "license": "Apache-2.0"
+  },
+  "manuals/JOINTBUTION_3_Worked_Examples.pdf": {
+    "sha256": "4f4a01ce108254d237bfd312b3742758221d2da7e9299d82e0bc6f967c30e403",
+    "source": "Typeset by tools/build_manuals.py from manuals/src/worked_examples.typ",
+    "sources_sha256": "d5b7546eb2b575ca87f4b246ae97e888916fed862119d29f8c648bec89e775bf",
+    "license": "Apache-2.0"
+  },
+  "manuals/JOINTBUTION_4_Theory_Manual.pdf": {
+    "sha256": "e618f17eea0f41bcfdb4f5d098b87daca7cdedbf1b3976dbdf9d1311ada3865a",
+    "source": "Typeset by tools/build_manuals.py from manuals/src/theory_manual.typ",
+    "sources_sha256": "d5b7546eb2b575ca87f4b246ae97e888916fed862119d29f8c648bec89e775bf",
+    "license": "Apache-2.0"
   }
 }

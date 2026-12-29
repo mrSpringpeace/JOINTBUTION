@@ -700,6 +700,113 @@ def mil_riveted_lap_joint() -> ProjectDocument:
     )
 
 
+def fitting_load_cases() -> ProjectDocument:
+    """Four load cases and three combinations on one fitting; made-up numbers."""
+
+    fitting = _member("Fitting", "example aluminium", "example", MaterialFamily.ALUMINIUM_ALLOY)
+    base = replace(fitting, member_id="Base")
+    members, stack, planes = _stack((fitting, 4.0), (base, 4.0))
+    bolt = replace(
+        _bolt("example bolt steel", "example", 8.0),
+        thread_tensile_area=_q(36.6, "mm**2"),
+        preload_max=_q(0.0, "N"),
+        joint_load_fraction=0.2,
+        edge_distances=_edges(L1=16.0, L2=20.0),
+    )
+    points = _grid((-25.0, 25.0), (-40.0, 0.0, 40.0))
+    joint = MetalJointAssessmentInput(
+        members=members,
+        stack_layers=stack,
+        shear_planes=planes,
+        fasteners=tuple(replace(bolt, fastener_id=name) for name, _x, _y in points),
+        design_temperature=_q(ROOM, "K"),
+        net_sections=(_row_section("L1", 112.0, 3), _row_section("L2", 120.0, 3)),
+        heel_axes=(HeelAxisDefinition("Heel", _q(0.0, "mm"), _q(-40.0, "mm"), _q(0.0, "deg")),),
+    )
+    no_lift = OutOfPlaneLoadDefinition(_q(0.0, "N"), _q(0.0, "N*mm"), _q(0.0, "N*mm"))
+    return _document(
+        "example-load-cases",
+        "Fitting with four load cases and three combinations",
+        "Made-up example. The cases Pull, Side, Lift and Twist act alone or combined: "
+        "Pull + Side, Pull - Side with a negative factor, and All = Pull + 0.5 Side + Lift + "
+        "Twist. The forces of a combination are the sum of the forces of its cases times "
+        "their factors; by hand bolt F2 in Pull + Side carries Fx = 4000 + 2128 N and "
+        "Fy = 2830 N, |F| = 6750 N. Lift loads the bolts in tension, F5 and F6 with 3333 + "
+        "10000 = 13333 N. The other cases state zero tension, because an empty one would be a "
+        "missing input. Twist is at 313.15 K, so All states its temperature too. The envelope "
+        "names the governing load set of every check. The least RF is 2.34 in bolts F5 and F6 "
+        "in All, where shear and tension act together.",
+        points,
+        cases=(
+            LoadCaseDefinition(
+                "Pull",
+                "",
+                forces=(_force("Fx", 24000.0, 0.0, 0.0, 0.0),),
+                out_of_plane=no_lift,
+            ),
+            LoadCaseDefinition(
+                "Side",
+                "",
+                forces=(_force("Fy", 0.0, 9000.0, 60.0, 0.0),),
+                out_of_plane=no_lift,
+            ),
+            LoadCaseDefinition(
+                "Lift",
+                "",
+                forces=(_force("None", 0.0, 0.0, 0.0, 0.0),),
+                out_of_plane=OutOfPlaneLoadDefinition(
+                    _q(20000.0, "N"), _q(2000000.0, "N*mm"), _q(0.0, "N*mm")
+                ),
+            ),
+            LoadCaseDefinition(
+                "Twist",
+                "",
+                free_moments=(FreeMomentDefinition("Mz", _q(-300000.0, "N*mm")),),
+                design_temperature=_q(313.15, "K"),
+                out_of_plane=no_lift,
+            ),
+        ),
+        combinations=(
+            LoadCombinationDefinition(
+                "Pull + Side",
+                "",
+                (LoadCombinationTerm("Pull", 1.0), LoadCombinationTerm("Side", 1.0)),
+            ),
+            LoadCombinationDefinition(
+                "Pull - Side",
+                "",
+                (LoadCombinationTerm("Pull", 1.0), LoadCombinationTerm("Side", -1.0)),
+            ),
+            LoadCombinationDefinition(
+                "All",
+                "",
+                (
+                    LoadCombinationTerm("Pull", 1.0),
+                    LoadCombinationTerm("Side", 0.5),
+                    LoadCombinationTerm("Lift", 1.0),
+                    LoadCombinationTerm("Twist", 1.0),
+                ),
+                # The cases differ in temperature, so the combination must state its own.
+                design_temperature=_q(313.15, "K"),
+            ),
+        ),
+        joint=joint,
+        snapshots=(
+            _snapshot(
+                *_sheet_claims(
+                    fitting,
+                    MADE_UP,
+                    ftu=420.0,
+                    fsu=250.0,
+                    bearing={AllowableProperty.FBRU: (620.0, 800.0)},
+                ),
+                _material_claim(bolt, AllowableProperty.FTU, 900.0, MADE_UP),
+                _material_claim(bolt, AllowableProperty.FSU, 540.0, MADE_UP),
+            ),
+        ),
+    )
+
+
 def double_shear_bolts() -> ProjectDocument:
     """A fork and lug: the middle layer takes the whole load, each outer one half."""
 
@@ -832,6 +939,7 @@ BUILDERS = {
     "nasa_bracket_tension": nasa_bracket_tension,
     "nasa_preloaded_m12": nasa_preloaded_m12,
     "mil_riveted_lap_joint": mil_riveted_lap_joint,
+    "fitting_load_cases": fitting_load_cases,
     "double_shear_bolts": double_shear_bolts,
     "square_group_moment": square_group_moment,
     "unequal_stiffness": unequal_stiffness,

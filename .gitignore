@@ -28,6 +28,9 @@ nuitka-crash-report.xml
 Thumbs.db
 desktop.ini
 
+# Working documents, kept on the local disk only
+/docs/
+
 # Private and real project data: never track
 .private/
 private_data/

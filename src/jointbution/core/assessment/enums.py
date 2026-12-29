@@ -105,8 +105,7 @@ class AssessmentCheckSet(StrEnum):
     ``public_nasa_mil`` is NASA-STD-5020B fastener shear plus member bearing
     of every stack layer at every fastener. It also requires edge shear-out
     of every fastener and layer and net-section tension of every layer.
-    Owner decisions of 2026-10-26 and 2026-10-27. The project file names the
-    set, so another set can be added without a silent change of meaning.
+    The project file names the set, so another set can be added without a silent change of meaning.
     """
 
     PUBLIC_NASA_MIL = "public_nasa_mil"
@@ -154,7 +153,7 @@ class JointConfigurationGap(StrEnum):
 class ShearOutLengthRule(StrEnum):
     """How shear-out length ``a_l`` is taken from edge distance.
 
-    Owner decision of 2026-10-27. ECSS-E-HB-32-23A Rev.1 §9.3.5. This
+    ECSS-E-HB-32-23A Rev.1 §9.3.5. This
     enumeration stores the project-wide choice. It does not compute ``a_l``.
     """
 
@@ -165,7 +164,7 @@ class ShearOutLengthRule(StrEnum):
 class NetSectionGeometry(StrEnum):
     """How net-section area is described for one stack layer.
 
-    Owner decision of 2026-10-27. ECSS-E-HB-32-23A Rev.1 §9.3.3. This
+    ECSS-E-HB-32-23A Rev.1 §9.3.3. This
     enumeration stores the author's geometry mode. It does not search
     paths or compute ``A_net``.
     """
@@ -178,7 +177,7 @@ class NetSectionGeometry(StrEnum):
 class NetSectionTensionSource(StrEnum):
     """Where the net-section tension force for one layer comes from.
 
-    Owner decision of 2026-10-27. ECSS-E-HB-32-23A Rev.1 §9.3.3. This
+    ECSS-E-HB-32-23A Rev.1 §9.3.3. This
     enumeration stores the author's choice. It does not sum fastener loads.
     """
 
@@ -189,7 +188,7 @@ class NetSectionTensionSource(StrEnum):
 class NetSectionReductionSource(StrEnum):
     """How ``K_R`` is obtained for net-section tension.
 
-    Owner decision of 2026-10-27. The four curves are ECSS-E-HB-32-23A
+    The four curves are ECSS-E-HB-32-23A
     Rev.1 Figure 9-16. This enumeration stores the author's choice. It
     does not look up ``K_R``.
     """

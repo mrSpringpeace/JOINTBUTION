@@ -1,6 +1,6 @@
 """ECSS Figure 9-16 reduction factor ``K_R`` for net-section tension.
 
-Harness digitization of 2026-10-27 of ECSS-E-HB-32-23A Rev.1 (6 February
+Digitization of 2026-10-27 of ECSS-E-HB-32-23A Rev.1 (6 February
 2023) section 9.3.3.2, Figure 9-16. Only the solid, measured portions of
 the four curves are stored. Dashed extrapolations drawn on the figure are
 not used. The reading accuracy of the digitization is about ±0.01.

@@ -349,7 +349,7 @@ APPLICABILITY_KEYS = (
     "limitations",
 )
 
-# Schema 3 stored the owner's historical basis words. Exact text only:
+# Schema 3 stored historical basis words. Exact text only:
 # no case folding, trimming or fuzzy match. Anything else is data loss
 # if it were dropped to None.
 _SCHEMA3_STATISTICAL_BASIS = {

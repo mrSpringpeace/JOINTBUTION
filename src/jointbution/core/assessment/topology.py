@@ -345,7 +345,7 @@ class FastenerEdgeDistance:
 
     The author states the distance. Optional ``edge_normal_angle`` is the
     outward normal of the nearest part edge in the joint X-Y plane, measured
-    from +X counter-clockwise. Owner decision of 2026-10-27. This record
+    from +X counter-clockwise. This record
     does not look up a bearing allowable, interpolate e/D, project a force
     or compute a bearing stress. A missing angle is incomplete later; the
     whole bearing force is then assumed towards the edge.
@@ -390,7 +390,7 @@ class FastenerEdgeDistance:
 class NetSectionDefinition:
     """Authored net-section geometry, tension source and ``K_R`` for one layer.
 
-    Owner decision of 2026-10-27. ECSS-E-HB-32-23A Rev.1 §9.3.3 and
+    ECSS-E-HB-32-23A Rev.1 §9.3.3 and
     Figure 9-16. This record stores the author's inputs. It does not search
     staggered paths, look up ``K_R`` or compute a reserve factor. A layer
     without a record is incomplete later; it is not filled with a default.

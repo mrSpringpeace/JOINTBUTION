@@ -94,9 +94,9 @@ PROTECTED_ARTIFACT_EXTENSIONS = {".bmp", ".joint", ".nyt", ".nytx", ".out"}
 SYNTHETIC_FIXTURE_DIR = Path("tests") / "fixtures" / "synthetic"
 # Written by tools/build_examples.py; a test compares them with the generator.
 EXAMPLES_DIR = Path("src") / "jointbution" / "examples"
-# Lists the reviewed images: path, SHA-256, source and license.
-LISTED_IMAGE_EXTENSIONS = {".ico", ".png"}
-IMAGE_MANIFEST = Path("assets") / "manifest.json"
+# Lists the reviewed images and manuals: path, SHA-256, source and license.
+LISTED_BINARY_EXTENSIONS = {".ico", ".pdf", ".png"}
+BINARY_MANIFEST = Path("assets") / "manifest.json"
 
 def _windows_abs_path_regex() -> re.Pattern[str]:
     """Build the path pattern at runtime so this file is not a self-hit.
@@ -400,14 +400,14 @@ def scan_internal_only(root: Path) -> list[Finding]:
 def _is_listed_image(root: Path, relative: Path) -> bool:
     """True for an image whose path and bytes match its manifest record.
 
-    A person looks at an image before it is listed, because the scan cannot read
-    text inside it. A changed image has another SHA-256 and is refused again.
+    A person looks at an image or a manual before it is listed, because the scan cannot
+    read text inside it. A changed file has another SHA-256 and is refused again.
     """
 
-    if relative.suffix.lower() not in LISTED_IMAGE_EXTENSIONS:
+    if relative.suffix.lower() not in LISTED_BINARY_EXTENSIONS:
         return False
     try:
-        manifest = json.loads((root / IMAGE_MANIFEST).read_text(encoding="utf-8"))
+        manifest = json.loads((root / BINARY_MANIFEST).read_text(encoding="utf-8"))
         record = manifest[relative.as_posix()]
         listed_hash = record["sha256"]
         described = bool(record["source"]) and bool(record["license"])

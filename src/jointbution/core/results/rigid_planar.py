@@ -55,8 +55,8 @@ class EquilibriumResiduals:
     """Force and moment imbalance of the computed fastener forces.
 
     Absolute residuals are newtons and newton-millimetres. Relative
-    residuals are dimensionless. Scales are the denominators from
-    ``docs/VALIDACE_A_PLAN.md`` section 6; they never alter fastener
+    residuals are dimensionless. Scales are the denominators stated
+    in the Theory Manual, chapter Load distribution; they never alter fastener
     forces.
     """
 

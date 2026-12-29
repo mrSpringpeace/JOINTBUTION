@@ -19,12 +19,12 @@ properties apply for t/D from 0.25 to 0.50 inclusive, where the handbook
 writes ``t/D_h`` on the same page. Outside that interval the check is
 incomplete. The bearing area keeps the fastener diameter.
 
-Owner decision of 2026-10-26: ultimate bearing only, no yield bearing and
+Scope: ultimate bearing only, no yield bearing and
 no default wet-pin reduction. Authored loads are already ultimate. The
 reserve factor is the allowable bearing load divided by the bearing load
 on the layer. PASS when that ratio is greater than or equal to one.
 
-The bearing load follows the owner's equal-split assumption, which is
+The bearing load follows the equal-split assumption, which is
 equilibrium of the fastener only for a stack already derived as symmetric.
 Single shear puts the whole resultant on both layers. Symmetric double
 shear puts half on each outer layer and the whole resultant on the middle
@@ -89,7 +89,7 @@ ECSS_MEMBER_BEARING_SOURCE = AssessmentSource(
     limitations=(
         (
             "Ultimate bearing only. Yield bearing and a wet-pin reduction "
-            "are not applied (owner decision 2026-10-26)."
+            "are not applied."
         ),
         (
             "A thread in the hole has an unknown bearing length, so the "
@@ -103,8 +103,7 @@ ECSS_MEMBER_BEARING_SOURCE = AssessmentSource(
             "extrapolation. e/D is the edge distance over the hole diameter."
         ),
         (
-            "Authored loads are ultimate; no factor of safety is applied "
-            "(owner decision 2026-10-26)."
+            "Authored loads are ultimate; no factor of safety is applied."
         ),
     ),
 )
@@ -633,7 +632,7 @@ def _bearing_load(
 ) -> Quantity:
     """Bearing demand of one layer.
 
-    Equilibrium of the fastener under the owner's equal-split assumption.
+    Equilibrium of the fastener under the equal-split assumption.
     Single shear puts the whole resultant on both layers. Symmetric double
     shear puts half on each outer layer and the whole resultant on the
     middle layer.

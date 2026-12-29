@@ -126,4 +126,4 @@ netiskne místní cestu. Licencovaná knihovna do gitu nevstupuje.
 
 Vložení veřejné knihovny MIL-HDBK-5J a licencované knihovny MMPDS-03 pro
 stejný materiál dává `AMBIGUOUS`. Matcher prioritu zdroje nepřidává; uživatel
-volí, kterou knihovnu vloží. Rozhodnutí vlastníka 2026-10-27.
+volí, kterou knihovnu vloží.

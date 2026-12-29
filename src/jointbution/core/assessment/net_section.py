@@ -13,10 +13,10 @@ stagger along the tension and ``Δv`` is the spacing across it. The angle
 bracket in Eq. 9.3.20 is ``max(x, 0)``.
 
 The section text calls ``sigma_ult`` yield strength. The symbol and the worked
-example use the ultimate strength. Owner decision of 2026-10-27: the stress
+example use the ultimate strength. The stress used
 is Ftu.
 
-``K_R`` is the authored factor, or the harness digitization of Figure 9-16
+``K_R`` is the authored factor, or the digitization of Figure 9-16
 when the author selects a curve. A hole fraction outside the solid curve is
 incomplete. Section 9.5.2 reads curve 1 at 0.12 as approximately 0.9; the
 digitized table returns 0.883.
@@ -29,7 +29,7 @@ The worked example names failure lines ABCDF and ABCEG. On that hole set
 those lines are the fastener sequences B-C-D and B-C-E. A, F and G are the
 plate edges, not extra holes.
 
-Owner decision of 2026-10-27: ultimate net-section tension only, in both
+Scope: ultimate net-section tension only, in both
 check sets, reserve factor only, no factor of safety and no bypass split.
 The tension is either the authored force or the sum of each fastener's
 layer share of its resultant magnitude. That sum is conservative: it does
@@ -102,8 +102,7 @@ ECSS_NET_SECTION_SOURCE = AssessmentSource(
     limitations=(
         (
             "Ultimate tension only, in both check sets. No factor of safety "
-            "is applied. The reserve factor is the only result "
-            "(owner decision 2026-10-27)."
+            "is applied. The reserve factor is the only result."
         ),
         (
             "The section text swaps the names of the stagger and the "
@@ -112,8 +111,7 @@ ECSS_NET_SECTION_SOURCE = AssessmentSource(
         ),
         (
             "The section text calls the stress yield strength. The symbol "
-            "and section 9.5.2 use the ultimate strength. The stress is Ftu "
-            "(owner decision 2026-10-27)."
+            "and section 9.5.2 use the ultimate strength. The stress is Ftu."
         ),
         (
             "A summed fastener tension uses magnitudes of the layer shares. "
@@ -131,7 +129,7 @@ ECSS_NET_SECTION_KR_SOURCE = AssessmentSource(
     title="ECSS-E-HB-32-23A Threaded fasteners handbook",
     revision="1",
     locator=(
-        "section 9.3.3.2, Figure 9-16, harness digitization 2026-10-27 "
+        "section 9.3.3.2, Figure 9-16, digitization 2026-10-27 "
         "(6 February 2023)"
     ),
     public_url=_ECSS_URL,

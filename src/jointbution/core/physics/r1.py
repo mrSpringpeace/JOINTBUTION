@@ -1,8 +1,7 @@
 """R1 scalar-stiffness solver for a rigid planar connector group.
 
-The model and sign convention are defined in ``docs/FYZIKA_A_METODY.md``,
-sections 2 and 4, revision 0.1. Validation anchors are specified in
-``docs/VALIDACE_A_PLAN.md``, section 2. R1 uses physical isotropic connector
+The model and sign convention are defined in the Theory Manual, chapter Load
+distribution. R1 uses physical isotropic connector
 stiffness in N/mm and therefore returns displacements as well as forces.
 """
 
